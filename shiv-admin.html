@@ -396,6 +396,15 @@
                     </a>
                 </div>
             </div>
+            <!-- GLOBAL SOCIAL LINKS (AUTO-ATTACHED IN ALL POSTS) -->
+<div class="panel-card" style="padding:14px 20px; margin-bottom:18px; border-left:5px solid #16a34a;">
+    <strong style="color:#0f2942; font-size:0.95rem;">&#128279; Global WhatsApp & Telegram Links (Auto-Added in Every Job & Service Post)</strong>
+    <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:10px; margin-top:8px; align-items:center;">
+        <input type="text" id="globalWaLink" placeholder="WhatsApp Group Link (https://chat.whatsapp.com/...)" style="margin-bottom:0;">
+        <input type="text" id="globalTgLink" placeholder="Telegram Channel Link (https://t.me/...)" style="margin-bottom:0;">
+        <button type="button" class="btn-green" id="saveSocialGlobalBtn" onclick="saveSiteConfig(false, 'SOCIAL')">Save Links</button>
+    </div>
+</div>
 
             <div class="stats-row">
                 <div class="stat-box"><small>TOTAL LIVE POSTS</small><h2 id="statTotal">0</h2></div>
@@ -432,14 +441,18 @@
 
                 <div class="bulk-bar">
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <input type="checkbox" id="homeSelectAll" onchange="toggleSelectAll('home', this.checked)">
-                        <strong style="font-size:0.88rem; color:#0f2942;">Select All Recent Posts</strong>
+                        <input type="checkbox" id="manageSelectAll" onchange="toggleSelectAll('manage', this.checked)">
+                        <strong style="font-size:0.88rem; color:#0f2942;">Select All Visible Items</strong>
                     </div>
-                    <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('home')">
-                        &#128465; Delete Selected (<span id="homeSelectedCount">0</span>)
-                    </button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:7px 14px;" onclick="removeDuplicatePosts()">
+                            &#128257; Remove Duplicate Posts
+                        </button>
+                        <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('manage')">
+                            &#128465; Delete Selected (<span id="manageSelectedCount">0</span>)
+                        </button>
+                    </div>
                 </div>
-
                 <table>
                     <thead>
                         <tr>
@@ -559,6 +572,13 @@
                     </div>
                 </div>
 
+                <div style="background:#f0fdf4; border:1px solid #86efac; padding:10px 14px; border-radius:7px; margin-bottom:12px; display:flex; align-items:center; gap:10px;">
+    <input type="checkbox" id="pIncludeSocial" checked>
+    <label for="pIncludeSocial" style="font-size:0.86rem; font-weight:700; color:#166534; cursor:pointer;">
+        &#128242; Include WhatsApp Group & Telegram Channel Join Box below Official Links (Untick to remove)
+    </label>
+</div>
+
                 <textarea id="pSummary" rows="2" placeholder="Short Summary (2-3 lines displayed on homepage & social share — external URLs auto-removed on share)..."></textarea>
 
                 <div class="insert-toolbar">
@@ -620,43 +640,92 @@
                 </div>
             </div>
 
-            <!-- TAB 3: DEDICATED ONLINE SERVICE GUIDE STUDIO -->
-            <div id="tab-service" class="panel-card tab-section" style="display:none;">
-                <h3 style="color:#7c3aed;">&#128187; Online Service Studio (Step-by-Step Citizen Service Guide)</h3>
-                <input type="hidden" id="editServiceId">
+            <!-- TAB 3: DEDICATED ONLINE SERVICE GUIDE STUDIO (1,500-WORD ADSENSE EDITION) -->
+<div id="tab-service" class="panel-card tab-section" style="display:none;">
+    <h3 style="color:#7c3aed;">&#128187; Online Service Studio (1,500-Word AdSense Article Builder)</h3>
+    <input type="hidden" id="editServiceId">
 
-                <div class="studio-box">
-                    <h4>1. Service Category & Title</h4>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-                        <select id="osSubCat">
-                            <option value="PAN & Aadhaar Services">PAN & Aadhaar Services</option>
-                            <option value="Ration Card & Civil Supplies">Ration Card & Civil Supplies</option>
-                            <option value="Certificates (Income / Caste / Domicile)">Certificates (Income / Caste / Domicile)</option>
-                            <option value="Passport & Driving Licence (RTO)">Passport & Driving Licence (RTO)</option>
-                            <option value="Digital Gujarat & e-District">Digital Gujarat & e-District Services</option>
-                            <option value="PM Kisan, Ayushman & Pension">PM Kisan, Ayushman Card & Pension</option>
-                        </select>
-                        <input type="text" id="osPortalLink" placeholder="Official Service Portal Link">
-                    </div>
-                    <input type="text" id="osTitle" placeholder="Service Guide Title (e.g., How to Link PAN with Aadhaar Online & Check Status 2026)">
-                </div>
+    <div class="studio-box">
+        <h4>1. Service Category, Title & SEO Slug</h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <select id="osSubCat">
+                <option value="PAN & Aadhaar Services">PAN & Aadhaar Services</option>
+                <option value="Ration Card & Civil Supplies">Ration Card & Civil Supplies</option>
+                <option value="Certificates (Income / Caste / Domicile)">Certificates (Income / Caste / Domicile)</option>
+                <option value="Passport & Driving Licence (RTO)">Passport & Driving Licence (RTO)</option>
+                <option value="Digital Gujarat & e-District">Digital Gujarat & e-District Services</option>
+                <option value="PM Kisan, Ayushman & Pension">PM Kisan, Ayushman Card & Pension</option>
+            </select>
+            <input type="text" id="osPortalLink" placeholder="Official Service Portal Link">
+        </div>
+        <input type="text" id="osTitle" placeholder="Service Guide Title (e.g., How to Link PAN with Aadhaar Online 2026)">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <input type="text" id="osSlug" placeholder="Custom SEO URL Slug (e.g., pan-aadhaar-link-online-2026)">
+            <input type="text" id="osMetaDesc" placeholder="SEO Meta Description (150 chars for Google Search)">
+        </div>
+    </div>
 
-                <div class="studio-box">
-                    <h4>2. Quick Service Summary Box</h4>
-                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
-                        <input type="text" id="osFee" placeholder="Govt Fee (e.g., ₹50 / Free)">
-                        <input type="text" id="osTime" placeholder="Processing Time (e.g., 3 to 7 Days)">
-                        <input type="text" id="osMode" placeholder="Apply Mode (e.g., Online / CSC Center)">
-                    </div>
-                    <textarea id="osDocs" rows="3" placeholder="Required Documents (One per line)..."></textarea>
-                    <textarea id="osSteps" rows="5" placeholder="Step-by-Step Online Process (One step per line)..."></textarea>
-                </div>
-
-                <div style="display:flex; gap:10px;">
-                    <button class="btn-auto-fill" id="publishServiceBtn" style="padding:12px 22px; font-size:0.95rem;" onclick="saveOnlineService()">&#128187; Publish Online Service Guide</button>
-                    <button id="cancelServiceBtn" class="btn-sm btn-del" style="display:none; padding:12px 18px;" onclick="resetServiceStudio()">Cancel</button>
-                </div>
+    <!-- Thumbnail / Banner Image Option -->
+    <div class="banner-studio">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong style="font-size:0.86rem; color:#0f2942;">&#128247; Featured Thumbnail / Banner Image (Auto-Compressed ≤55 KB WebP):</strong>
+            <div style="display:flex; gap:8px;">
+                <label class="btn-sm" style="background:#0f2942; color:white; cursor:pointer; padding:6px 11px;">
+                    Upload Image <input type="file" accept="image/*" style="display:none;" onchange="uploadServiceBanner(event)">
+                </label>
+                <button type="button" class="btn-sm btn-del" onclick="removeServiceBanner()">Remove</button>
             </div>
+        </div>
+        <input type="text" id="osBannerUrl" placeholder="OR Paste Direct Image URL" style="margin-top:8px; margin-bottom:0; background:white;">
+        <img id="osBannerPreview" class="banner-preview-img" alt="Service Banner">
+    </div>
+
+    <div class="studio-box">
+        <h4>2. Quick Overview & Shiv Online Tips Box</h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <input type="text" id="osFee" placeholder="Govt Fee (e.g., ₹50 / Free)">
+            <input type="text" id="osTime" placeholder="Processing Time (e.g., 3 to 7 Days)">
+            <input type="text" id="osMode" placeholder="Apply Mode (e.g., Online / CSC Center)">
+        </div>
+        <textarea id="osTipBox" rows="2" placeholder="💡 Shiv Online Tips Special Highlight Box (Optional — e.g., Form bharta pehla mobile number Aadhaar sathe link rakhvo)..."></textarea>
+        <textarea id="osDocs" rows="2" placeholder="Required Documents (One per line — optional if included in Full Article)..."></textarea>
+        <textarea id="osSteps" rows="3" placeholder="Quick Step-by-Step Summary (One step per line — optional if included in Full Article)..."></textarea>
+    </div>
+
+    <!-- 1,500-Word Rich Article Editor + Formatting Toolbar + Word Counter -->
+    <div class="studio-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h4 style="margin:0;">3. Full Detailed Article / HTML Content (1,500-Word AdSense Editor)</h4>
+            <span id="osWordCountBadge" style="background:#e0e7ff; color:#1e3a8a; padding:3px 10px; border-radius:12px; font-size:0.78rem; font-weight:800;">Words: 0</span>
+        </div>
+        <div class="insert-toolbar">
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('BOLD')"><b>B</b></button>
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('ITALIC')"><i>I</i></button>
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('H2')">+ H2</button>
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('H3')">+ H3</button>
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('LIST')">+ Bullet List</button>
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('LINK')">+ Link</button>
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('TIP')">+ Shiv Tip Box</button>
+            <button type="button" class="tool-chip" onclick="formatServiceEditor('TABLE')">+ Table</button>
+        </div>
+        <textarea id="osFullArticle" rows="12" oninput="updateServiceWordCount()" style="border-radius:0 0 7px 7px;" placeholder="Paste or write your complete 1,500-word detailed article here (Introduction, Eligibility, Exemptions, Common Errors, FAQs)..."></textarea>
+    </div>
+
+    <!-- Social Links Toggle Checkbox -->
+    <div style="background:#f0fdf4; border:1px solid #86efac; padding:10px 14px; border-radius:7px; margin-bottom:14px; display:flex; align-items:center; gap:10px;">
+        <input type="checkbox" id="osIncludeSocial" checked>
+        <label for="osIncludeSocial" style="font-size:0.86rem; font-weight:700; color:#166534; cursor:pointer;">
+            &#128242; Include WhatsApp Group & Telegram Channel Join Box below Portal Link (Untick to remove)
+        </label>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-preview" onclick="previewOnlineService()">&#128065; Live Preview</button>
+        <button type="button" class="btn-amber" onclick="saveOnlineService('draft')">&#128221; Save as Draft</button>
+        <button type="button" class="btn-auto-fill" id="publishServiceBtn" style="padding:12px 22px; font-size:0.95rem;" onclick="saveOnlineService('live')">&#128187; Publish Online Service Guide</button>
+        <button id="cancelServiceBtn" class="btn-sm btn-del" style="display:none; padding:12px 18px;" onclick="resetServiceStudio()">Cancel</button>
+    </div>
+</div>
 
             <!-- TAB 4: DEDICATED LEGAL FORMAT STUDIO (CLEANED & ESSENTIAL FIELDS ONLY) -->
             <div id="tab-legal" class="panel-card tab-section" style="display:none;">
@@ -765,9 +834,14 @@
                 <h3>Auto-Updating Jobs & Call Letters Queue (Pending Approval)</h3>
                 <div class="bulk-bar">
                     <div class="filter-pills" id="draftFilterPills"></div>
-                    <button type="button" class="btn-sm btn-del" style="padding:8px 14px; font-weight:700;" onclick="deleteFilteredDrafts()">
-                        &#128465; Delete All (<span id="deleteCountBadge">0</span>)
-                    </button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:8px 14px; font-weight:700;" onclick="removeDuplicatePosts()">
+                            &#128257; Remove Duplicate Posts
+                        </button>
+                        <button type="button" class="btn-sm btn-del" style="padding:8px 14px; font-weight:700;" onclick="deleteFilteredDrafts()">
+                            &#128465; Delete All (<span id="deleteCountBadge">0</span>)
+                        </button>
+                    </div>
                 </div>
                 <table>
                     <thead><tr><th>Fetched Title</th><th>Category</th><th>Actions</th></tr></thead>
@@ -1194,12 +1268,17 @@
             const bannerImg = document.getElementById('pBannerData').value;
             const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
+            const includeSocial = document.getElementById('pIncludeSocial').checked;
+            const waGroupLink = includeSocial ? document.getElementById('globalWaLink').value.trim() : "";
+            const tgChannelLink = includeSocial ? document.getElementById('globalTgLink').value.trim() : "";
+
             return {
                 id: editId ? Number(editId) : Date.now(),
                 mainCat, subCat, title, date: today,
                 qualification, lastDate, ageLimit, vacancy, extraTopic,
                 examDate, releaseDate, loginReq, examMode, clExtraTopic,
                 actionLink, pdfLink, officialSite,
+                includeSocial, waGroupLink, tgChannelLink,
                 price: "", summary, content, bannerImg, status: 'live'
             };
         }
@@ -1914,6 +1993,8 @@ async function removeDuplicatePosts() {
                     document.getElementById('adHeaderSlot').value = decoded.headerAd || "";
                     document.getElementById('adArticleSlot').value = decoded.articleAd || "";
                     document.getElementById('adSidebarSlot').value = decoded.sidebarAd || "";
+                    document.getElementById('globalWaLink').value = decoded.waGroupLink || "";
+                    document.getElementById('globalTgLink').value = decoded.tgChannelLink || "";
                     if (document.getElementById('adminRazorpayKeyInput')) {
                         document.getElementById('adminRazorpayKeyInput').value = decoded.razorpayKeyId || "";
                     }
@@ -1960,6 +2041,8 @@ async function removeDuplicatePosts() {
             } catch (_) {}
 
             const payloadObj = {
+                waGroupLink: (document.getElementById('globalWaLink')?.value || "").trim(),
+                tgChannelLink: (document.getElementById('globalTgLink')?.value || "").trim(),
                 gaId: document.getElementById('gaMeasurementId').value.trim(),
                 headerAd: document.getElementById('adHeaderSlot').value.trim(),
                 articleAd: document.getElementById('adArticleSlot').value.trim(),
@@ -1981,7 +2064,9 @@ async function removeDuplicatePosts() {
                 const result = await res.json();
                 if (!res.ok) throw new Error(result.message);
                 configSha = result.content.sha;
-                if (customGatewayAlert) {
+                if (customGatewayAlert === 'SOCIAL') {
+                    alert("✅ Global WhatsApp & Telegram links saved!");
+                } else if (customGatewayAlert) {
                     alert("✅ Razorpay / Cashfree Gateway details saved to GitHub! Local testing ke liye terminal me 'git pull origin main' chalayein.");
                 } else {
                     alert(isGaOnly ? "Google Analytics 4 ID saved!" : "AdSense & Store settings saved!");
@@ -2111,55 +2196,32 @@ async function removeDuplicatePosts() {
             document.getElementById('cancelFormItemBtn').style.display = "none";
         }
 
-        async function saveOnlineService() {
+        async function saveOnlineService(postStatus = 'live') {
+            const p = buildServicePostPayload(postStatus);
+            if (!p.title || (!p.serviceMeta.stepsRaw && !p.serviceMeta.fullArticle)) {
+                return alert("Please enter Service Title and Article Content / Steps!");
+            }
             const editId = document.getElementById('editServiceId').value;
-            const subCat = document.getElementById('osSubCat').value;
-            const portalLink = document.getElementById('osPortalLink').value.trim();
-            const title = document.getElementById('osTitle').value.trim();
-            const fee = document.getElementById('osFee').value.trim() || "As per Govt Rules";
-            const procTime = document.getElementById('osTime').value.trim() || "3 to 7 Working Days";
-            const mode = document.getElementById('osMode').value.trim() || "Online / CSC Center";
-            const docsRaw = document.getElementById('osDocs').value.trim();
-            const stepsRaw = document.getElementById('osSteps').value.trim();
-
-            if (!title || !stepsRaw) return alert("Please enter Service Title and Steps!");
-            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-            const docsRows = docsRaw.split('\n').filter(Boolean).map(d => `<tr><td>&#10004; ${d}</td></tr>`).join('');
-            const stepsHtml = stepsRaw.split('\n').filter(Boolean).map((s, idx) => `<p><strong>Step ${idx + 1}:</strong> ${s}</p>`).join('');
-
-            const contentHtml = `<div class="note-box"><strong>Quick Service Summary:</strong> Apply online for ${title}. Govt Fee: ${fee} | Processing Time: ${procTime}.</div><h3>1. Service Overview</h3><table><tr><th>Parameter</th><th>Details</th></tr><tr><td>Govt Fee</td><td>${fee}</td></tr><tr><td>Processing Time</td><td>${procTime}</td></tr><tr><td>Mode</td><td>${mode}</td></tr></table><h3>2. Required Documents</h3><table><tr><th>Documents</th></tr>${docsRows || '<tr><td>Government Photo ID</td></tr>'}</table><h3>3. Step-by-Step Process</h3>${stepsHtml}`;
-
-            const servicePost = {
-                id: editId ? Number(editId) : Date.now(),
-                mainCat: "Online Service Details", subCat, title, date: today,
-                qualification: "All Indian / Gujarat Citizens",
-                serviceMeta: { fee, procTime, mode, docsRaw, stepsRaw },
-                actionLink: portalLink || "index.html", officialSite: portalLink || "index.html", pdfLink: portalLink || "index.html",
-                summary: `Step-by-step guide for ${title}. Required documents, fee (${fee}) & official process.`,
-                content: contentHtml, status: "live"
-            };
-
             const btn = document.getElementById('publishServiceBtn');
-            btn.innerText = "Publishing..."; btn.disabled = true;
-            if (editId) { const idx = posts.findIndex(x => x.id == editId); if (idx !== -1) posts[idx] = servicePost; }
-            else { posts.unshift(servicePost); }
-            await pushToGitHub(`Publish Online Service: ${title}`, servicePost);
+            btn.innerText = postStatus === 'draft' ? "Saving Draft..." : "Publishing..."; btn.disabled = true;
+
+            if (editId) { const idx = posts.findIndex(x => x.id == editId); if (idx !== -1) posts[idx] = p; }
+            else { posts.unshift(p); }
+
+            await pushToGitHub(`${postStatus === 'draft' ? 'Draft' : 'Publish'} Online Service: ${p.title}`, postStatus === 'live' ? p : null);
             btn.innerText = "💻 Publish Online Service Guide"; btn.disabled = false;
-            resetServiceStudio(); refreshStats(); renderHomeRecent(); renderManageTable();
+            resetServiceStudio(); refreshStats(); renderHomeRecent(); renderManageTable(); renderDrafts();
         }
 
         function resetServiceStudio() {
-            document.getElementById('editServiceId').value = "";
-            document.getElementById('osTitle').value = "";
-            document.getElementById('osPortalLink').value = "";
-            document.getElementById('osFee').value = "";
-            document.getElementById('osTime').value = "";
-            document.getElementById('osMode').value = "";
-            document.getElementById('osDocs').value = "";
-            document.getElementById('osSteps').value = "";
+            ['editServiceId','osTitle','osSlug','osMetaDesc','osPortalLink','osFee','osTime','osMode','osTipBox','osDocs','osSteps','osFullArticle'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = "";
+            });
+            removeServiceBanner();
+            document.getElementById('osIncludeSocial').checked = true;
             document.getElementById('cancelServiceBtn').style.display = "none";
+            updateServiceWordCount();
         }
-
         /* =========================================================
            7. CLEAN LEGAL FORMAT STUDIO FUNCTIONS
         ========================================================= */
@@ -2354,13 +2416,23 @@ async function removeDuplicatePosts() {
                 document.getElementById('osSubCat').value = p.subCat;
                 document.getElementById('osTitle').value = p.title;
                 document.getElementById('osPortalLink').value = p.actionLink || "";
+                document.getElementById('osBannerUrl').value = p.bannerImg || "";
+                const osPrev = document.getElementById('osBannerPreview');
+                if (p.bannerImg && osPrev) { osPrev.src = p.bannerImg; osPrev.style.display = 'block'; }
+                else if (osPrev) { osPrev.style.display = 'none'; }
+                document.getElementById('osIncludeSocial').checked = p.includeSocial !== false;
                 if (p.serviceMeta) {
+                    document.getElementById('osSlug').value = p.serviceMeta.slug || p.slug || "";
+                    document.getElementById('osMetaDesc').value = p.serviceMeta.metaDesc || "";
                     document.getElementById('osFee').value = p.serviceMeta.fee || "";
                     document.getElementById('osTime').value = p.serviceMeta.procTime || "";
                     document.getElementById('osMode').value = p.serviceMeta.mode || "";
+                    document.getElementById('osTipBox').value = p.serviceMeta.tipBox || "";
                     document.getElementById('osDocs').value = p.serviceMeta.docsRaw || "";
                     document.getElementById('osSteps').value = p.serviceMeta.stepsRaw || "";
+                    document.getElementById('osFullArticle').value = p.serviceMeta.fullArticle || "";
                 }
+                updateServiceWordCount();
                 document.getElementById('cancelServiceBtn').style.display = "inline-block";
                 return;
             }
@@ -2405,6 +2477,7 @@ async function removeDuplicatePosts() {
             document.getElementById('pLink').value = p.actionLink || "";
             document.getElementById('pPdfLink').value = p.pdfLink || "";
             document.getElementById('pOfficialSite').value = p.officialSite || "";
+            document.getElementById('pIncludeSocial').checked = p.includeSocial !== false;
             document.getElementById('pSummary').value = p.summary || "";
             document.getElementById('pContent').value = p.content || "";
             document.getElementById('pBannerData').value = p.bannerImg || "";
@@ -2437,6 +2510,7 @@ async function removeDuplicatePosts() {
             document.getElementById('pLink').value = "";
             document.getElementById('pPdfLink').value = "";
             document.getElementById('pOfficialSite').value = "";
+            document.getElementById('pIncludeSocial').checked = true;
             document.getElementById('pSummary').value = "";
             document.getElementById('pContent').value = "";
             document.getElementById('cancelEditBtn').style.display = 'none';
@@ -2557,6 +2631,108 @@ async function removeDuplicatePosts() {
             document.getElementById('statForms').innerText = posts.filter(p => p.mainCat === 'Forms').length;
             document.getElementById('statPaid').innerText = posts.filter(p => p.mainCat === 'Legal Format' || p.mainCat === 'Legal Paid Format').length;
         }
+
+        function updateServiceWordCount() {
+    const txt = document.getElementById('osFullArticle').value.replace(/<[^>]*>/g, ' ').trim();
+    const words = txt ? txt.split(/\s+/).length : 0;
+    document.getElementById('osWordCountBadge').innerText = `Words: ${words}`;
+}
+
+function formatServiceEditor(cmd) {
+    const ta = document.getElementById('osFullArticle');
+    const s = ta.selectionStart, e = ta.selectionEnd;
+    const sel = ta.value.substring(s, e) || "Text here";
+    let rep = sel;
+    if (cmd === 'BOLD') rep = `<strong>${sel}</strong>`;
+    else if (cmd === 'ITALIC') rep = `<em>${sel}</em>`;
+    else if (cmd === 'H2') rep = `\n<h2>${sel}</h2>\n`;
+    else if (cmd === 'H3') rep = `\n<h3>${sel}</h3>\n`;
+    else if (cmd === 'LIST') rep = `\n<ul>\n  <li>${sel}</li>\n  <li>Point 2</li>\n</ul>\n`;
+    else if (cmd === 'LINK') { const u = prompt("Enter URL:"); if (!u) return; rep = `<a href="${u}" target="_blank" rel="noopener">${sel}</a>`; }
+    else if (cmd === 'TIP') rep = `\n<div class="note-box"><strong>💡 Shiv Online Tip:</strong> ${sel}</div>\n`;
+    else if (cmd === 'TABLE') rep = `\n<table><tr><th>Point</th><th>Details</th></tr><tr><td>Item 1</td><td>Value 1</td></tr></table>\n`;
+    ta.value = ta.value.substring(0, s) + rep + ta.value.substring(e);
+    updateServiceWordCount();
+}
+
+async function uploadServiceBanner(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const compressed = await compressImageFile(file, 900, 55);
+    document.getElementById('osBannerUrl').value = compressed;
+    const prev = document.getElementById('osBannerPreview');
+    prev.src = compressed; prev.style.display = 'block';
+}
+
+function removeServiceBanner() {
+    document.getElementById('osBannerUrl').value = "";
+    const prev = document.getElementById('osBannerPreview');
+    prev.src = ""; prev.style.display = 'none';
+}
+
+function buildServicePostPayload(postStatus = 'live') {
+    const editId = document.getElementById('editServiceId').value;
+    const subCat = document.getElementById('osSubCat').value;
+    const portalLink = document.getElementById('osPortalLink').value.trim();
+    const title = document.getElementById('osTitle').value.trim();
+    const slug = document.getElementById('osSlug').value.trim();
+    const metaDesc = document.getElementById('osMetaDesc').value.trim();
+    const bannerImg = document.getElementById('osBannerUrl').value.trim();
+    const fee = document.getElementById('osFee').value.trim() || "As per Govt Rules";
+    const procTime = document.getElementById('osTime').value.trim() || "3 to 7 Working Days";
+    const mode = document.getElementById('osMode').value.trim() || "Online / CSC Center";
+    const tipBox = document.getElementById('osTipBox').value.trim();
+    const docsRaw = document.getElementById('osDocs').value.trim();
+    const stepsRaw = document.getElementById('osSteps').value.trim();
+    const fullArticle = document.getElementById('osFullArticle').value.trim();
+    const includeSocial = document.getElementById('osIncludeSocial').checked;
+
+    const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    let finalHtml = `<div class="note-box"><strong>Quick Service Summary:</strong> ${title} | Govt Fee: ${fee} | Processing Time: ${procTime} | Mode: ${mode}</div>`;
+    if (tipBox) finalHtml += `<div class="note-box" style="background:#eff6ff; border-color:#93c5fd; border-left-color:#1d4ed8;"><strong>💡 Shiv Online Tip:</strong> ${tipBox}</div>`;
+    if (docsRaw) {
+        const docsRows = docsRaw.split('\n').filter(Boolean).map(d => `<tr><td>&#10004; ${d}</td></tr>`).join('');
+        finalHtml += `<h3>Required Documents</h3><table><tr><th>Documents</th></tr>${docsRows}</table>`;
+    }
+    if (stepsRaw) {
+        const stepsHtml = stepsRaw.split('\n').filter(Boolean).map((s, idx) => `<p><strong>Step ${idx + 1}:</strong> ${s}</p>`).join('');
+        finalHtml += `<h3>Step-by-Step Process</h3>${stepsHtml}`;
+    }
+    if (fullArticle) finalHtml += `\n${fullArticle}`;
+
+    return {
+        id: editId ? Number(editId) : Date.now(),
+        mainCat: "Online Service Details", subCat, title, slug, date: today,
+        qualification: "All Indian / Gujarat Citizens",
+        bannerImg,
+        includeSocial,
+        waGroupLink: includeSocial ? document.getElementById('globalWaLink').value.trim() : "",
+        tgChannelLink: includeSocial ? document.getElementById('globalTgLink').value.trim() : "",
+        serviceMeta: { fee, procTime, mode, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc },
+        actionLink: portalLink || "index.html", officialSite: portalLink || "index.html", pdfLink: portalLink || "index.html",
+        summary: metaDesc || `Step-by-step guide for ${title}. Required documents, fee (${fee}) & official process.`,
+        content: finalHtml, status: postStatus
+    };
+}
+
+function previewOnlineService() {
+    const p = buildServicePostPayload('live');
+    if (!p.title) return alert("Pehle Service Title bharein!");
+    const imgHtml = p.bannerImg ? `<img src="${p.bannerImg}" class="demo-banner">` : "";
+    const socialHtml = p.includeSocial ? `<tr><td>Social Community</td><td><strong>WhatsApp Group + Telegram Channel Attached ✔</strong></td></tr>` : "";
+    document.getElementById('demoPreviewContent').innerHTML = `
+        <div class="demo-article-card">
+            <span style="background:#7c3aed; color:#fff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:4px;">${p.subCat}</span>
+            <h1>${p.title}</h1>
+            ${imgHtml}
+            <div class="demo-content">${p.content}</div>
+            <div style="margin-top:16px; border:2px solid #0f2942; border-radius:7px; overflow:hidden;">
+                <div style="background:#b91c1c; color:#fff; text-align:center; font-weight:800; padding:8px;">Official Links & Social Box Preview</div>
+                <table style="margin:0;"><tr><td>Official Portal Link</td><td><strong>${p.actionLink}</strong></td></tr>${socialHtml}</table>
+            </div>
+        </div>`;
+    document.getElementById('demoPreviewModal').style.display = 'block';
+}
     </script>
 </body>
 </html>

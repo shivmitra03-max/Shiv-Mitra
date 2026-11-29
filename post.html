@@ -278,14 +278,16 @@
               <td>Official Website Homepage</td>
               <td><a href="${post.officialSite}" target="_blank" rel="noopener" class="action-btn btn-orange">Visit Website &rarr;</a></td>
             </tr>
+            ${(post.includeSocial !== false && (post.waGroupLink || WHATSAPP_CHANNEL_LINK)) ? `
             <tr>
-              <td>Join Official WhatsApp Channel</td>
-              <td><a href="${WHATSAPP_CHANNEL_LINK}" target="_blank" rel="noopener" class="action-btn btn-green">Join WhatsApp &rarr;</a></td>
-            </tr>
+              <td>Join Official WhatsApp Group</td>
+              <td><a href="${post.waGroupLink || WHATSAPP_CHANNEL_LINK}" target="_blank" rel="noopener" class="action-btn btn-green">Join WhatsApp &rarr;</a></td>
+            </tr>` : ""}
+            ${(post.includeSocial !== false && (post.tgChannelLink || TELEGRAM_CHANNEL_LINK)) ? `
             <tr>
               <td>Join Official Telegram Channel</td>
-              <td><a href="${TELEGRAM_CHANNEL_LINK}" target="_blank" rel="noopener" class="action-btn btn-tg">Join Telegram &rarr;</a></td>
-            </tr>
+              <td><a href="${post.tgChannelLink || TELEGRAM_CHANNEL_LINK}" target="_blank" rel="noopener" class="action-btn btn-tg">Join Telegram &rarr;</a></td>
+            </tr>` : ""}
           </table>
         </div>
 
