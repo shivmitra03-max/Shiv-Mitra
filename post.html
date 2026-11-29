@@ -99,7 +99,7 @@
 
 <header class="top-header">
   <div class="header-inner">
-    <a href="index.html" class="brand">Shiv<span>Mitra</span>.in</a>
+    <a href="index.html" class="brand notranslate" translate="no">Shiv<span>Mitra</span>.in</a>
     <nav class="nav-links">
       <a href="index.html">Home</a>
       <a href="index.html#sarkari-jobs">Sarkari Jobs</a>
@@ -128,7 +128,7 @@
   </aside>
 </div>
 
-<footer>
+<footer class="notranslate" translate="no">
   <div style="margin-bottom:8px;">
     <a href="index.html">Home</a> |
     <a href="info.html?page=about">About Us</a> |
@@ -296,14 +296,15 @@
         <div class="post-content">${post.content}</div>
         ${linksBoxHtml}
 
-        <div class="centre-help-box">
-          <div>
-            <h4>&#128187; Shiv Online Center — Ghar Baithe Form Bharwayein!</h4>
-            <p>Online form bharne, Income/Caste Certificate, ya Legal Affidavit ke liye seedha WhatsApp par sampark karein.</p>
-          </div>
-          <a href="https://wa.me/${CENTRE_WHATSAPP_NUMBER}?text=${centreInquiryMsg}" target="_blank" rel="noopener" class="btn-centre-wa">
-            WhatsApp Apply Help &rarr;
-          </a>
+        <div style="margin-top:20px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155;">
+          <strong>&#9888; Important Disclaimer:</strong> શિવ ઓનલાઈન સેન્ટર (ShivMitra.in) પર આપેલી તમામ માહિતી સરકારી જાહેરાત અને સત્તાવાર પોર્ટલ પર આધારિત છે. કોઈ પણ અરજી કરતા કે ફી ભરતા પહેલા સરકારની સત્તાવાર વેબસાઈટ પર નિયમો અને છેલ્લી તારીખની ખરાઈ અવશ્ય કરવી.
+        </div>
+
+        <div style="margin-top:20px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:14px 16px;">
+          <h4 style="color:#1e3a8a; font-size:0.98rem; margin-bottom:8px;">&#128204; Related Updates & Useful Guides</h4>
+          <ul style="margin:0; padding-left:18px; font-size:0.9rem; line-height:1.8;">
+            ${livePosts.filter(x => String(x.id) !== String(post.id)).slice(0, 4).map(r => `<li><a href="post.html?id=${r.id}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${r.title}</a></li>`).join('')}
+          </ul>
         </div>
 
         <div class="share-strip">

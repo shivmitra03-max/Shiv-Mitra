@@ -721,13 +721,37 @@
         <textarea id="osFullArticle" rows="12" oninput="updateServiceWordCount()" style="border-radius:0 0 7px 7px;" placeholder="Paste or write your complete 1,500-word detailed article here (Introduction, Eligibility, Exemptions, Common Errors, FAQs)..."></textarea>
     </div>
 
-    <!-- Social Links Toggle Checkbox -->
-    <div style="background:#f0fdf4; border:1px solid #86efac; padding:10px 14px; border-radius:7px; margin-bottom:14px; display:flex; align-items:center; gap:10px;">
-        <input type="checkbox" id="osIncludeSocial" checked>
-        <label for="osIncludeSocial" style="font-size:0.86rem; font-weight:700; color:#166534; cursor:pointer;">
-            &#128242; Include WhatsApp Group & Telegram Channel Join Box below Portal Link (Untick to remove)
-        </label>
-    </div>
+    <!-- Custom 5-Button Links Control for Service Guide -->
+ <div class="studio-box">
+     <h4>4. Important Links & Social Buttons (Tick Only What You Want to Show):</h4>
+
+     <div style="display:grid; grid-template-columns:28px 190px 1fr; gap:8px; align-items:center; margin-bottom:8px;">
+         <input type="checkbox" id="osChkAction" checked>
+         <input type="text" id="osLblAction" value="Official Service Portal" style="margin-bottom:0; background:white; font-weight:700; font-size:0.82rem;">
+         <input type="text" id="osActionUrl" style="margin-bottom:0; background:white;" placeholder="1. Direct Apply / Link Portal URL (Auto-fills from top if empty)">
+     </div>
+
+     <div style="display:grid; grid-template-columns:28px 190px 1fr; gap:8px; align-items:center; margin-bottom:8px;">
+         <input type="checkbox" id="osChkPdf">
+         <input type="text" id="osLblPdf" value="Official Guidelines / PDF" style="margin-bottom:0; background:white; font-weight:700; font-size:0.82rem;">
+         <input type="text" id="osPdfUrl" style="margin-bottom:0; background:white;" placeholder="2. Optional PDF / Notification URL (Unticked by default)">
+     </div>
+
+     <div style="display:grid; grid-template-columns:28px 190px 1fr; gap:8px; align-items:center; margin-bottom:10px;">
+         <input type="checkbox" id="osChkSite" checked>
+         <input type="text" id="osLblSite" value="Official Website Homepage" style="margin-bottom:0; background:white; font-weight:700; font-size:0.82rem;">
+         <input type="text" id="osSiteUrl" style="margin-bottom:0; background:white;" placeholder="3. Official Department Homepage URL">
+     </div>
+
+     <div style="display:flex; gap:18px; flex-wrap:wrap; background:#f0fdf4; border:1px solid #86efac; padding:9px 12px; border-radius:7px;">
+         <label style="display:flex; align-items:center; gap:7px; font-size:0.84rem; font-weight:700; color:#166534; cursor:pointer;">
+             <input type="checkbox" id="osChkWa" checked> 4. Join Official WhatsApp Group
+         </label>
+         <label style="display:flex; align-items:center; gap:7px; font-size:0.84rem; font-weight:700; color:#0369a1; cursor:pointer;">
+             <input type="checkbox" id="osChkTg" checked> 5. Join Official Telegram Channel
+         </label>
+     </div>
+ </div>
 
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button type="button" class="btn-preview" onclick="previewOnlineService()">&#128065; Live Preview</button>
@@ -2242,11 +2266,18 @@ async function removeDuplicatePosts() {
         }
 
         function resetServiceStudio() {
-            ['editServiceId','osTitle','osSlug','osMetaDesc','osPortalLink','osFee','osTime','osMode','osTipBox','osDocs','osSteps','osFullArticle'].forEach(id => {
+            ['editServiceId','osTitle','osSlug','osMetaDesc','osPortalLink','osFee','osTime','osMode','osTipBox','osDocs','osSteps','osFullArticle','osActionUrl','osPdfUrl','osSiteUrl'].forEach(id => {
                 const el = document.getElementById(id); if (el) el.value = "";
             });
             removeServiceBanner();
-            document.getElementById('osIncludeSocial').checked = true;
+            document.getElementById('osChkAction').checked = true;
+            document.getElementById('osChkPdf').checked = false;
+            document.getElementById('osChkSite').checked = true;
+            document.getElementById('osChkWa').checked = true;
+            document.getElementById('osChkTg').checked = true;
+            document.getElementById('osLblAction').value = "Official Service Portal";
+            document.getElementById('osLblPdf').value = "Official Guidelines / PDF";
+            document.getElementById('osLblSite').value = "Official Website Homepage";
             document.getElementById('cancelServiceBtn').style.display = "none";
             updateServiceWordCount();
         }
@@ -2443,22 +2474,39 @@ async function removeDuplicatePosts() {
                 document.getElementById('editServiceId').value = p.id;
                 document.getElementById('osSubCat').value = p.subCat;
                 document.getElementById('osTitle').value = p.title;
-                document.getElementById('osPortalLink').value = p.actionLink || "";
+                document.getElementById('osPortalLink').value = p.actionLink || p.officialSite || "";
                 document.getElementById('osBannerUrl').value = p.bannerImg || "";
                 const osPrev = document.getElementById('osBannerPreview');
                 if (p.bannerImg && osPrev) { osPrev.src = p.bannerImg; osPrev.style.display = 'block'; }
                 else if (osPrev) { osPrev.style.display = 'none'; }
-                document.getElementById('osIncludeSocial').checked = p.includeSocial !== false;
+
+                const lc = p.linkControls || {};
+                document.getElementById('osChkAction').checked = lc.showAction !== undefined ? lc.showAction : Boolean(p.actionLink);
+                document.getElementById('osChkPdf').checked = lc.showPdf !== undefined ? lc.showPdf : Boolean(p.pdfLink);
+                document.getElementById('osChkSite').checked = lc.showSite !== undefined ? lc.showSite : Boolean(p.officialSite);
+                document.getElementById('osChkWa').checked = lc.showWa !== undefined ? lc.showWa : (p.includeSocial !== false);
+                document.getElementById('osChkTg').checked = lc.showTg !== undefined ? lc.showTg : (p.includeSocial !== false);
+
+                document.getElementById('osLblAction').value = lc.actionLabel || "Official Service Portal";
+                document.getElementById('osLblPdf').value = lc.pdfLabel || "Official Guidelines / PDF";
+                document.getElementById('osLblSite').value = lc.siteLabel || "Official Website Homepage";
+
+                document.getElementById('osActionUrl').value = p.actionLink || "";
+                document.getElementById('osPdfUrl').value = p.pdfLink || "";
+                document.getElementById('osSiteUrl').value = p.officialSite || "";
+
                 if (p.serviceMeta) {
                     document.getElementById('osSlug').value = p.serviceMeta.slug || p.slug || "";
-                    document.getElementById('osMetaDesc').value = p.serviceMeta.metaDesc || "";
+                    document.getElementById('osMetaDesc').value = p.serviceMeta.metaDesc || p.summary || "";
                     document.getElementById('osFee').value = p.serviceMeta.fee || "";
                     document.getElementById('osTime').value = p.serviceMeta.procTime || "";
                     document.getElementById('osMode').value = p.serviceMeta.mode || "";
                     document.getElementById('osTipBox').value = p.serviceMeta.tipBox || "";
                     document.getElementById('osDocs').value = p.serviceMeta.docsRaw || "";
                     document.getElementById('osSteps').value = p.serviceMeta.stepsRaw || "";
-                    document.getElementById('osFullArticle').value = p.serviceMeta.fullArticle || "";
+                    document.getElementById('osFullArticle').value = p.serviceMeta.fullArticle || p.content || "";
+                } else {
+                    document.getElementById('osFullArticle').value = p.content || "";
                 }
                 updateServiceWordCount();
                 document.getElementById('cancelServiceBtn').style.display = "inline-block";
@@ -2502,10 +2550,21 @@ async function removeDuplicatePosts() {
             document.getElementById('clExamMode').value = p.examMode || "";
             document.getElementById('clExtraTopic').value = p.clExtraTopic || "";
 
+            const lc = p.linkControls || {};
+            document.getElementById('chkActionLink').checked = lc.showAction !== undefined ? lc.showAction : true;
+            document.getElementById('chkPdfLink').checked = lc.showPdf !== undefined ? lc.showPdf : true;
+            document.getElementById('chkOfficialSite').checked = lc.showSite !== undefined ? lc.showSite : true;
+            document.getElementById('chkShowWa').checked = lc.showWa !== undefined ? lc.showWa : (p.includeSocial !== false);
+            document.getElementById('chkShowTg').checked = lc.showTg !== undefined ? lc.showTg : (p.includeSocial !== false);
+
+            document.getElementById('lblActionLink').value = lc.actionLabel || "Apply Online";
+            document.getElementById('lblPdfLink').value = lc.pdfLabel || "Official Notification / PDF";
+            document.getElementById('lblOfficialSite').value = lc.siteLabel || "Official Website";
+
             document.getElementById('pLink').value = p.actionLink || "";
             document.getElementById('pPdfLink').value = p.pdfLink || "";
             document.getElementById('pOfficialSite').value = p.officialSite || "";
-            document.getElementById('pIncludeSocial').checked = p.includeSocial !== false;
+
             document.getElementById('pSummary').value = p.summary || "";
             document.getElementById('pContent').value = p.content || "";
             document.getElementById('pBannerData').value = p.bannerImg || "";
@@ -2535,10 +2594,17 @@ async function removeDuplicatePosts() {
             document.getElementById('pBannerData').value = "";
             document.getElementById('bannerSizeInfo').innerText = "";
             document.getElementById('bannerPreview').style.display = 'none';
+            document.getElementById('chkActionLink').checked = true;
+            document.getElementById('chkPdfLink').checked = true;
+            document.getElementById('chkOfficialSite').checked = true;
+            document.getElementById('chkShowWa').checked = true;
+            document.getElementById('chkShowTg').checked = true;
+            document.getElementById('lblActionLink').value = "Apply Online";
+            document.getElementById('lblPdfLink').value = "Official Notification / PDF";
+            document.getElementById('lblOfficialSite').value = "Official Website";
             document.getElementById('pLink').value = "";
             document.getElementById('pPdfLink').value = "";
             document.getElementById('pOfficialSite').value = "";
-            document.getElementById('pIncludeSocial').checked = true;
             document.getElementById('pSummary').value = "";
             document.getElementById('pContent').value = "";
             document.getElementById('cancelEditBtn').style.display = 'none';
