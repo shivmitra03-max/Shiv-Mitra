@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Loading Post... | ShivMitra.in</title>
-  <meta name="description" id="metaDesc" content="Shiv Online Centre (ShivMitra.in) - Official Recruitment, Call Letter & Citizen Service Details." />
+  <meta name="description" id="metaDesc" content="Shiv Online Center (ShivMitra.in) - Official Recruitment, Call Letter & Citizen Service Details." />
   <meta property="og:title" id="ogTitle" content="ShivMitra.in Update" />
   <meta property="og:description" id="ogDesc" content="Check full official details & direct links on ShivMitra.in" />
   <meta property="og:image" id="ogImage" content="" />
@@ -64,7 +64,7 @@
     .btn-orange { background: var(--orange); }
     .btn-tg { background: #0284c7; }
 
-    /* Shiv Online Centre Lead Generation Box */
+    /* Shiv Online Center Lead Generation Box */
     .centre-help-box {
       margin-top: 22px; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
       border: 2px solid #10b981; border-radius: 8px; padding: 16px 18px;
@@ -142,7 +142,7 @@
     <a id="footerTgLink" href="#" target="_blank" rel="noopener" style="background:#0284c7;">Join Telegram Channel</a>
     <a id="footerMailLink" href="mailto:contact@shivmitra.in" style="background:#334155;">Email: contact@shivmitra.in</a>
   </div>
-  <p>&copy; 2026 Shiv Online Centre (ShivMitra.in) — All Rights Reserved.</p>
+  <p>&copy; 2026 Shiv Online Center (ShivMitra.in) — All Rights Reserved.</p>
 </footer>
 
 <script>
@@ -171,7 +171,7 @@
     const catLabel = p.subCat || p.mainCat || "Latest Update";
 
     const lines = [
-      `📢 *${catLabel.toUpperCase()} — SHIV ONLINE CENTRE*`,
+      `📢 *${catLabel.toUpperCase()} — SHIV ONLINE CENTER*`,
       ``,
       `*${p.title}*`,
       ``,
@@ -241,12 +241,44 @@
 
       const shareUrl = encodeURIComponent(window.location.href);
       const shareTitle = encodeURIComponent(post.title);
-      const centreInquiryMsg = encodeURIComponent(`Namaste Shiv Online Centre, mujhe "${post.title}" ke liye online apply / document help chahiye.`);
+      const centreInquiryMsg = encodeURIComponent(`Namaste Shiv Online Center, mujhe "${post.title}" ke liye online apply / document help chahiye.`);
 
       const primaryBtnLabel = post.price ? "Book / Download Now &rarr;" : "Click Here &rarr;";
-      const primaryRowLabel = post.price
+      const defaultPrimaryLabel = post.price
         ? "Apply Online / Instant Download"
         : (post.mainCat === "Call Letter" ? "Download Call Letter / Admit Card" : "Apply Online / Official Portal");
+
+      const lc = post.linkControls || {};
+      const showAction = lc.showAction !== undefined ? lc.showAction : Boolean(post.actionLink);
+      const showPdf = lc.showPdf !== undefined ? lc.showPdf : Boolean(post.pdfLink);
+      const showSite = lc.showSite !== undefined ? lc.showSite : Boolean(post.officialSite);
+      const waUrl = post.waGroupLink || WHATSAPP_CHANNEL_LINK;
+      const tgUrl = post.tgChannelLink || TELEGRAM_CHANNEL_LINK;
+      const showWa = lc.showWa !== undefined ? lc.showWa : (post.includeSocial !== false && Boolean(waUrl));
+      const showTg = lc.showTg !== undefined ? lc.showTg : (post.includeSocial !== false && Boolean(tgUrl));
+
+      let linkRowsHtml = "";
+      if (showAction && post.actionLink) {
+        linkRowsHtml += `<tr><td>${lc.actionLabel || defaultPrimaryLabel}</td><td><a href="${post.actionLink}" target="_blank" rel="noopener" class="action-btn btn-green">${primaryBtnLabel}</a></td></tr>`;
+      }
+      if (showPdf && post.pdfLink) {
+        linkRowsHtml += `<tr><td>${lc.pdfLabel || "Official Notification / PDF / Jaherat"}</td><td><a href="${post.pdfLink}" target="_blank" rel="noopener" class="action-btn btn-blue">View / Download PDF &rarr;</a></td></tr>`;
+      }
+      if (showSite && post.officialSite) {
+        linkRowsHtml += `<tr><td>${lc.siteLabel || "Official Website Homepage"}</td><td><a href="${post.officialSite}" target="_blank" rel="noopener" class="action-btn btn-orange">Visit Website &rarr;</a></td></tr>`;
+      }
+      if (showWa && waUrl) {
+        linkRowsHtml += `<tr><td>Join Official WhatsApp Group</td><td><a href="${waUrl}" target="_blank" rel="noopener" class="action-btn btn-green">Join WhatsApp &rarr;</a></td></tr>`;
+      }
+      if (showTg && tgUrl) {
+        linkRowsHtml += `<tr><td>Join Official Telegram Channel</td><td><a href="${tgUrl}" target="_blank" rel="noopener" class="action-btn btn-tg">Join Telegram &rarr;</a></td></tr>`;
+      }
+
+      const linksBoxHtml = linkRowsHtml ? `
+        <div class="imp-links-wrapper">
+          <div class="imp-links-title">Important Direct Official Links</div>
+          <table class="imp-table">${linkRowsHtml}</table>
+        </div>` : "";
 
       container.innerHTML = `
         <div class="breadcrumb">
@@ -262,38 +294,11 @@
         <h1 class="article-title">${post.title}</h1>
         ${imgHtml}
         <div class="post-content">${post.content}</div>
-
-        <div class="imp-links-wrapper">
-          <div class="imp-links-title">Important Direct Official Links</div>
-          <table class="imp-table">
-            <tr>
-              <td>${primaryRowLabel}</td>
-              <td><a href="${post.actionLink}" target="_blank" rel="noopener" class="action-btn btn-green">${primaryBtnLabel}</a></td>
-            </tr>
-            <tr>
-              <td>Official Notification / PDF / Jaherat</td>
-              <td><a href="${post.pdfLink}" target="_blank" rel="noopener" class="action-btn btn-blue">View / Download PDF &rarr;</a></td>
-            </tr>
-            <tr>
-              <td>Official Website Homepage</td>
-              <td><a href="${post.officialSite}" target="_blank" rel="noopener" class="action-btn btn-orange">Visit Website &rarr;</a></td>
-            </tr>
-            ${(post.includeSocial !== false && (post.waGroupLink || WHATSAPP_CHANNEL_LINK)) ? `
-            <tr>
-              <td>Join Official WhatsApp Group</td>
-              <td><a href="${post.waGroupLink || WHATSAPP_CHANNEL_LINK}" target="_blank" rel="noopener" class="action-btn btn-green">Join WhatsApp &rarr;</a></td>
-            </tr>` : ""}
-            ${(post.includeSocial !== false && (post.tgChannelLink || TELEGRAM_CHANNEL_LINK)) ? `
-            <tr>
-              <td>Join Official Telegram Channel</td>
-              <td><a href="${post.tgChannelLink || TELEGRAM_CHANNEL_LINK}" target="_blank" rel="noopener" class="action-btn btn-tg">Join Telegram &rarr;</a></td>
-            </tr>` : ""}
-          </table>
-        </div>
+        ${linksBoxHtml}
 
         <div class="centre-help-box">
           <div>
-            <h4>&#128187; Shiv Online Centre — Ghar Baithe Form Bharwayein!</h4>
+            <h4>&#128187; Shiv Online Center — Ghar Baithe Form Bharwayein!</h4>
             <p>Online form bharne, Income/Caste Certificate, ya Legal Affidavit ke liye seedha WhatsApp par sampark karein.</p>
           </div>
           <a href="https://wa.me/${CENTRE_WHATSAPP_NUMBER}?text=${centreInquiryMsg}" target="_blank" rel="noopener" class="btn-centre-wa">

@@ -559,20 +559,35 @@
                 </div>
 
                 <div class="studio-box">
-                    <h4>Direct Official Portal & PDF Links (Shown ONLY Inside Website Article, Never in Social Share):</h4>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-                        <input type="text" id="pLink" style="background:white;" placeholder="1. Apply Online / Call Letter Direct Link">
-                        <input type="text" id="pPdfLink" style="background:white;" placeholder="2. Official Notification / Exam Notice PDF Link">
-                        <input type="text" id="pOfficialSite" style="background:white; margin-bottom:0; grid-column: span 2;" placeholder="3. Official Website Homepage (e.g., https://ojas.gujarat.gov.in/)">
+                    <h4>Important Direct Official Links & Social Buttons (Tick Only What You Want to Show):</h4>
+                    
+                    <div style="display:grid; grid-template-columns:28px 180px 1fr; gap:8px; align-items:center; margin-bottom:8px;">
+                        <input type="checkbox" id="chkActionLink" checked>
+                        <input type="text" id="lblActionLink" value="Apply Online" style="margin-bottom:0; background:white; font-weight:700; font-size:0.82rem;">
+                        <input type="text" id="pLink" style="margin-bottom:0; background:white;" placeholder="1. Apply Online / Call Letter Direct URL">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:28px 180px 1fr; gap:8px; align-items:center; margin-bottom:8px;">
+                        <input type="checkbox" id="chkPdfLink" checked>
+                        <input type="text" id="lblPdfLink" value="Official Notification / PDF" style="margin-bottom:0; background:white; font-weight:700; font-size:0.82rem;">
+                        <input type="text" id="pPdfLink" style="margin-bottom:0; background:white;" placeholder="2. Notification / Jaherat PDF URL">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:28px 180px 1fr; gap:8px; align-items:center; margin-bottom:10px;">
+                        <input type="checkbox" id="chkOfficialSite" checked>
+                        <input type="text" id="lblOfficialSite" value="Official Website" style="margin-bottom:0; background:white; font-weight:700; font-size:0.82rem;">
+                        <input type="text" id="pOfficialSite" style="margin-bottom:0; background:white;" placeholder="3. Official Website Homepage URL (e.g., https://ojas.gujarat.gov.in/)">
+                    </div>
+
+                    <div style="display:flex; gap:18px; flex-wrap:wrap; background:#f0fdf4; border:1px solid #86efac; padding:9px 12px; border-radius:7px;">
+                        <label style="display:flex; align-items:center; gap:7px; font-size:0.84rem; font-weight:700; color:#166534; cursor:pointer;">
+                            <input type="checkbox" id="chkShowWa" checked> 4. Join Official WhatsApp Group
+                        </label>
+                        <label style="display:flex; align-items:center; gap:7px; font-size:0.84rem; font-weight:700; color:#0369a1; cursor:pointer;">
+                            <input type="checkbox" id="chkShowTg" checked> 5. Join Official Telegram Channel
+                        </label>
                     </div>
                 </div>
-
-                <div style="background:#f0fdf4; border:1px solid #86efac; padding:10px 14px; border-radius:7px; margin-bottom:12px; display:flex; align-items:center; gap:10px;">
-    <input type="checkbox" id="pIncludeSocial" checked>
-    <label for="pIncludeSocial" style="font-size:0.86rem; font-weight:700; color:#166534; cursor:pointer;">
-        &#128242; Include WhatsApp Group & Telegram Channel Join Box below Official Links (Untick to remove)
-    </label>
-</div>
 
                 <textarea id="pSummary" rows="2" placeholder="Short Summary (2-3 lines displayed on homepage & social share — external URLs auto-removed on share)..."></textarea>
 
@@ -1257,17 +1272,27 @@
             const examMode = document.getElementById('clExamMode').value.trim();
             const clExtraTopic = document.getElementById('clExtraTopic').value.trim();
 
-            const actionLink = document.getElementById('pLink').value.trim();
-            const pdfLink = document.getElementById('pPdfLink').value.trim();
-            const officialSite = document.getElementById('pOfficialSite').value.trim();
+            const showAction = document.getElementById('chkActionLink').checked;
+            const showPdf = document.getElementById('chkPdfLink').checked;
+            const showSite = document.getElementById('chkOfficialSite').checked;
+            const showWa = document.getElementById('chkShowWa').checked;
+            const showTg = document.getElementById('chkShowTg').checked;
+
+            const actionLabel = document.getElementById('lblActionLink').value.trim() || "Apply Online";
+            const pdfLabel = document.getElementById('lblPdfLink').value.trim() || "Official Notification / PDF";
+            const siteLabel = document.getElementById('lblOfficialSite').value.trim() || "Official Website";
+
+            const actionLink = showAction ? document.getElementById('pLink').value.trim() : "";
+            const pdfLink = showPdf ? document.getElementById('pPdfLink').value.trim() : "";
+            const officialSite = showSite ? document.getElementById('pOfficialSite').value.trim() : "";
+
             const summary = document.getElementById('pSummary').value.trim();
             const content = document.getElementById('pContent').value.trim();
             const bannerImg = document.getElementById('pBannerData').value;
             const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-            const includeSocial = document.getElementById('pIncludeSocial').checked;
-            const waGroupLink = includeSocial ? document.getElementById('globalWaLink').value.trim() : "";
-            const tgChannelLink = includeSocial ? document.getElementById('globalTgLink').value.trim() : "";
+            const waGroupLink = showWa ? document.getElementById('globalWaLink').value.trim() : "";
+            const tgChannelLink = showTg ? document.getElementById('globalTgLink').value.trim() : "";
 
             return {
                 id: editId ? Number(editId) : Date.now(),
@@ -1275,7 +1300,8 @@
                 qualification, lastDate, ageLimit, vacancy, extraTopic,
                 examDate, releaseDate, loginReq, examMode, clExtraTopic,
                 actionLink, pdfLink, officialSite,
-                includeSocial, waGroupLink, tgChannelLink,
+                linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
+                includeSocial: (showWa || showTg), waGroupLink, tgChannelLink,
                 price: "", summary, content, bannerImg, status: 'live'
             };
         }
@@ -1295,11 +1321,14 @@
                 ? (p.examDate ? `Exam Date: ${p.examDate}` : '')
                 : (p.qualification ? `Qualification: ${p.qualification}` : '');
 
-            const linksRows = `
-                <tr><td>Apply Online / Direct Portal</td><td><strong>${p.actionLink || 'Not Added'}</strong></td></tr>
-                <tr><td>Official Notification / PDF</td><td><strong>${p.pdfLink || 'Not Added'}</strong></td></tr>
-                <tr><td>Official Website</td><td><strong>${p.officialSite || 'Not Added'}</strong></td></tr>
-            `;
+            const lc = p.linkControls || {};
+            let rows = [];
+            if (lc.showAction && p.actionLink) rows.push(`<tr><td>${lc.actionLabel}</td><td><strong>${p.actionLink}</strong></td></tr>`);
+            if (lc.showPdf && p.pdfLink) rows.push(`<tr><td>${lc.pdfLabel}</td><td><strong>${p.pdfLink}</strong></td></tr>`);
+            if (lc.showSite && p.officialSite) rows.push(`<tr><td>${lc.siteLabel}</td><td><strong>${p.officialSite}</strong></td></tr>`);
+            if (lc.showWa) rows.push(`<tr><td>Join Official WhatsApp Group</td><td><strong>Enabled ✔</strong></td></tr>`);
+            if (lc.showTg) rows.push(`<tr><td>Join Official Telegram Channel</td><td><strong>Enabled ✔</strong></td></tr>`);
+            const linksRows = rows.length ? rows.join('') : `<tr><td colspan="2">No external links selected for this post.</td></tr>`;
 
             document.getElementById('demoPreviewContent').innerHTML = `
                 <div class="demo-article-card">
@@ -1318,7 +1347,7 @@
                     </div>
                     <div class="demo-content">${p.content}</div>
                     <div style="margin-top:18px; border:2px solid #0f2942; border-radius:7px; overflow:hidden;">
-                        <div style="background:#b91c1c; color:#fff; text-align:center; font-weight:800; padding:8px; font-size:0.92rem;">Important Direct Official Links Preview</div>
+                        <div style="background:#b91c1c; color:#fff; text-align:center; font-weight:800; padding:8px; font-size:0.92rem;">Selected Official Links Preview</div>
                         <table style="margin:0;">${linksRows}</table>
                     </div>
                 </div>
@@ -2675,7 +2704,7 @@ function removeServiceBanner() {
 function buildServicePostPayload(postStatus = 'live') {
     const editId = document.getElementById('editServiceId').value;
     const subCat = document.getElementById('osSubCat').value;
-    const portalLink = document.getElementById('osPortalLink').value.trim();
+    const topPortal = document.getElementById('osPortalLink').value.trim();
     const title = document.getElementById('osTitle').value.trim();
     const slug = document.getElementById('osSlug').value.trim();
     const metaDesc = document.getElementById('osMetaDesc').value.trim();
@@ -2687,7 +2716,24 @@ function buildServicePostPayload(postStatus = 'live') {
     const docsRaw = document.getElementById('osDocs').value.trim();
     const stepsRaw = document.getElementById('osSteps').value.trim();
     const fullArticle = document.getElementById('osFullArticle').value.trim();
-    const includeSocial = document.getElementById('osIncludeSocial').checked;
+
+    const showAction = document.getElementById('osChkAction').checked;
+    const showPdf = document.getElementById('osChkPdf').checked;
+    const showSite = document.getElementById('osChkSite').checked;
+    const showWa = document.getElementById('osChkWa').checked;
+    const showTg = document.getElementById('osChkTg').checked;
+
+    const actionLabel = document.getElementById('osLblAction').value.trim() || "Official Service Portal";
+    const pdfLabel = document.getElementById('osLblPdf').value.trim() || "Official Guidelines / PDF";
+    const siteLabel = document.getElementById('osLblSite').value.trim() || "Official Website Homepage";
+
+    const rawAction = document.getElementById('osActionUrl').value.trim() || topPortal;
+    const rawPdf = document.getElementById('osPdfUrl').value.trim();
+    const rawSite = document.getElementById('osSiteUrl').value.trim() || topPortal;
+
+    const actionLink = showAction ? rawAction : "";
+    const pdfLink = showPdf ? rawPdf : "";
+    const officialSite = showSite ? rawSite : "";
 
     const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     let finalHtml = `<div class="note-box"><strong>Quick Service Summary:</strong> ${title} | Govt Fee: ${fee} | Processing Time: ${procTime} | Mode: ${mode}</div>`;
@@ -2707,11 +2753,12 @@ function buildServicePostPayload(postStatus = 'live') {
         mainCat: "Online Service Details", subCat, title, slug, date: today,
         qualification: "All Indian / Gujarat Citizens",
         bannerImg,
-        includeSocial,
-        waGroupLink: includeSocial ? document.getElementById('globalWaLink').value.trim() : "",
-        tgChannelLink: includeSocial ? document.getElementById('globalTgLink').value.trim() : "",
+        linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
+        includeSocial: (showWa || showTg),
+        waGroupLink: showWa ? document.getElementById('globalWaLink').value.trim() : "",
+        tgChannelLink: showTg ? document.getElementById('globalTgLink').value.trim() : "",
         serviceMeta: { fee, procTime, mode, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc },
-        actionLink: portalLink || "index.html", officialSite: portalLink || "index.html", pdfLink: portalLink || "index.html",
+        actionLink, officialSite, pdfLink,
         summary: metaDesc || `Step-by-step guide for ${title}. Required documents, fee (${fee}) & official process.`,
         content: finalHtml, status: postStatus
     };
@@ -2721,7 +2768,13 @@ function previewOnlineService() {
     const p = buildServicePostPayload('live');
     if (!p.title) return alert("Pehle Service Title bharein!");
     const imgHtml = p.bannerImg ? `<img src="${p.bannerImg}" class="demo-banner">` : "";
-    const socialHtml = p.includeSocial ? `<tr><td>Social Community</td><td><strong>WhatsApp Group + Telegram Channel Attached ✔</strong></td></tr>` : "";
+    const lc = p.linkControls || {};
+    let rows = [];
+    if (lc.showAction && p.actionLink) rows.push(`<tr><td>${lc.actionLabel}</td><td><strong>${p.actionLink}</strong></td></tr>`);
+    if (lc.showPdf && p.pdfLink) rows.push(`<tr><td>${lc.pdfLabel}</td><td><strong>${p.pdfLink}</strong></td></tr>`);
+    if (lc.showSite && p.officialSite) rows.push(`<tr><td>${lc.siteLabel}</td><td><strong>${p.officialSite}</strong></td></tr>`);
+    if (lc.showWa) rows.push(`<tr><td>Join Official WhatsApp Group</td><td><strong>Enabled ✔</strong></td></tr>`);
+    if (lc.showTg) rows.push(`<tr><td>Join Official Telegram Channel</td><td><strong>Enabled ✔</strong></td></tr>`);
     document.getElementById('demoPreviewContent').innerHTML = `
         <div class="demo-article-card">
             <span style="background:#7c3aed; color:#fff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:4px;">${p.subCat}</span>
@@ -2729,8 +2782,8 @@ function previewOnlineService() {
             ${imgHtml}
             <div class="demo-content">${p.content}</div>
             <div style="margin-top:16px; border:2px solid #0f2942; border-radius:7px; overflow:hidden;">
-                <div style="background:#b91c1c; color:#fff; text-align:center; font-weight:800; padding:8px;">Official Links & Social Box Preview</div>
-                <table style="margin:0;"><tr><td>Official Portal Link</td><td><strong>${p.actionLink}</strong></td></tr>${socialHtml}</table>
+                <div style="background:#b91c1c; color:#fff; text-align:center; font-weight:800; padding:8px;">Selected Official Links Preview</div>
+                <table style="margin:0;">${rows.join('') || '<tr><td>No external links selected.</td></tr>'}</table>
             </div>
         </div>`;
     document.getElementById('demoPreviewModal').style.display = 'block';
