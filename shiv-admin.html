@@ -833,13 +833,16 @@
             <div id="tab-auto" class="panel-card tab-section" style="display:none;">
                 <h3>Auto-Updating Jobs & Call Letters Queue (Pending Approval)</h3>
                 <div class="bulk-bar">
-                    <div class="filter-pills" id="draftFilterPills"></div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <input type="checkbox" id="manageSelectAll" onchange="toggleSelectAll('manage', this.checked)">
+                        <strong style="font-size:0.88rem; color:#0f2942;">Select All Visible Items</strong>
+                    </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:8px 14px; font-weight:700;" onclick="removeDuplicatePosts()">
+                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:7px 14px;" onclick="removeDuplicatePosts()">
                             &#128257; Remove Duplicate Posts
                         </button>
-                        <button type="button" class="btn-sm btn-del" style="padding:8px 14px; font-weight:700;" onclick="deleteFilteredDrafts()">
-                            &#128465; Delete All (<span id="deleteCountBadge">0</span>)
+                        <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('manage')">
+                            &#128465; Delete Selected (<span id="manageSelectedCount">0</span>)
                         </button>
                     </div>
                 </div>
@@ -2100,8 +2103,10 @@ async function removeDuplicatePosts() {
         function renderHomeRecent() {
             const tbody = document.getElementById('homeRecentTableBody');
             if (!tbody) return;
-            document.getElementById('homeSelectAll').checked = false;
-            document.getElementById('homeSelectedCount').innerText = "0";
+            const homeSel = document.getElementById('homeSelectAll');
+            const homeCnt = document.getElementById('homeSelectedCount');
+            if (homeSel) homeSel.checked = false;
+            if (homeCnt) homeCnt.innerText = "0";
 
             const live = posts.filter(p => p.status !== 'draft').slice(0, 8);
             if (live.length === 0) {
@@ -2523,11 +2528,14 @@ async function removeDuplicatePosts() {
             renderHomeRecent(); renderManageTable(); renderDrafts(); refreshStats();
         }
 
-        function renderManageTable() {
+       function renderManageTable() {
             const tbody = document.getElementById('postsTableBody');
+            if (!tbody) return;
             tbody.innerHTML = "";
-            document.getElementById('manageSelectAll').checked = false;
-            document.getElementById('manageSelectedCount').innerText = "0";
+            const mSel = document.getElementById('manageSelectAll');
+            const mCnt = document.getElementById('manageSelectedCount');
+            if (mSel) mSel.checked = false;
+            if (mCnt) mCnt.innerText = "0";
 
             const list = posts.filter(p => {
                 if (p.status === 'draft') return false;
@@ -2560,7 +2568,7 @@ async function removeDuplicatePosts() {
                     </tr>`;
             });
         }
-
+        
         function setDraftFilter(cat) { currentDraftFilter = cat; renderDrafts(); }
         function getFilteredDraftsList(allDrafts) {
             if (currentDraftFilter === 'ALL') return allDrafts;
