@@ -829,18 +829,19 @@
                 </div>
             </div>
 
-            <!-- TAB 5: AUTO-JOBS SERVER QUEUE -->
+           <!-- TAB 5: AUTO-JOBS SERVER QUEUE -->
             <div id="tab-auto" class="panel-card tab-section" style="display:none;">
                 <h3>Auto-Updating Jobs & Call Letters Queue (Pending Approval)</h3>
                 <div class="bulk-bar">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <input type="checkbox" id="homeSelectAll" onchange="toggleSelectAll('home', this.checked)">
-                        <strong style="font-size:0.88rem; color:#0f2942;">Select All Recent Posts</strong>
+                    <div class="filter-pills" id="draftFilterPills"></div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:8px 14px; font-weight:700;" onclick="removeDuplicatePosts()">
+                            &#128257; Remove Duplicate Posts
+                        </button>
+                        <button type="button" class="btn-sm btn-del" style="padding:8px 14px; font-weight:700;" onclick="deleteFilteredDrafts()">
+                            &#128465; Delete All (<span id="deleteCountBadge">0</span>)
+                        </button>
                     </div>
-                    <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('home')">
-                        &#128465; Delete Selected (<span id="homeSelectedCount">0</span>)
-                    </button>
-                </div>
                 </div>
                 <table>
                     <thead><tr><th>Fetched Title</th><th>Category</th><th>Actions</th></tr></thead>
