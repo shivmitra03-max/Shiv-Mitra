@@ -504,8 +504,20 @@
       setGoogTransCookie(saved);
     }
   })();
+
+  setInterval(() => {
+    document.querySelectorAll('table').forEach(tbl => {
+      if (!tbl.parentElement.classList.contains('table-scroll-wrap')) {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-scroll-wrap';
+        wrap.style.cssText = 'width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:12px 0; display:block;';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      }
+    });
+  }, 500);
+
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
 </body>
 </html>

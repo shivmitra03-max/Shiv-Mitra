@@ -960,31 +960,27 @@
 
     <!-- SOCIAL SHARE PREVIEW MODAL (WHATSAPP + TELEGRAM + SHARE BOTH) -->
     <div id="waShareModal" class="modal-overlay">
-        <div class="wa-share-card">
-            <div class="modal-top-bar" style="background:#0f2942; border-bottom-color:#38bdf8;">
-                <strong>&#128242; Social Share Preview (WhatsApp & Telegram)</strong>
-                <button type="button" class="btn-sm btn-del" onclick="closeWaShareModal()">&#10005;</button>
+    <div class="wa-share-card" style="max-width:440px; text-align:center; overflow:hidden;">
+        <div class="modal-top-bar" style="background:#16a34a; border-bottom:3px solid #15803d;">
+            <strong>&#9989; Website Upload Status</strong>
+            <button type="button" class="btn-sm btn-del" onclick="closeWaShareModal()">&#10005;</button>
+        </div>
+        <div style="padding:28px 22px; background:#f0fdf4;">
+            <div style="width:64px; height:64px; background:#16a34a; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 14px; box-shadow:0 4px 12px rgba(22,163,74,0.35);">
+                &#10004;
             </div>
-            <div style="padding:20px;">
-                <div id="waBannerPreviewWrap" style="text-align:center; margin-bottom:12px;"></div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <p style="font-size:0.82rem; color:#0f2942; font-weight:700;">Share Message Preview (Editable — No Apply/PDF Links):</p>
-                    <button type="button" class="btn-sm" style="background:#e2e8f0; color:#0f2942;" onclick="resetSharePreviewText()">&#8635; Reset Text</button>
-                </div>
-                <textarea class="wa-preview-box" id="waMessagePreview"></textarea>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
-                    <button type="button" class="btn-wa" id="modalBtnWa" onclick="shareToWhatsApp()">&#128994; Share on WhatsApp</button>
-                    <button type="button" class="btn-tg" id="modalBtnTg" onclick="shareToTelegram()">&#128309; Share on Telegram</button>
-                </div>
-                <div style="display:flex; gap:10px; margin-top:10px;">
-                    <button type="button" class="btn-both" id="modalBtnBoth" style="flex:1;" onclick="shareToBothSocial()">&#128640; Share on Both (WhatsApp + Telegram)</button>
-                    <button type="button" class="btn-sm" style="background:#0f2942; color:#fff; padding:11px 16px;" onclick="copyWaMessage()">&#128203; Copy</button>
-                </div>
-                <p id="waShareHint" style="font-size:0.76rem; color:#15803d; font-weight:600; margin-top:10px; line-height:1.45;"></p>
-            </div>
+            <h3 style="color:#15803d; font-size:1.35rem; font-weight:800; margin-bottom:8px;">
+                Successfully Uploaded to Website!
+            </h3>
+            <p style="color:#166534; font-size:0.92rem; line-height:1.5; margin-bottom:20px;">
+                Aapki post safaltapoorvak <strong>ShivMitra.in</strong> par live upload ho gayi hai.
+            </p>
+            <button type="button" onclick="closeWaShareModal()" style="background:#16a34a; color:#fff; border:none; padding:11px 28px; border-radius:8px; font-size:0.95rem; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(22,163,74,0.3);">
+                OK, Done
+            </button>
         </div>
     </div>
-
+</div>
     <script>
         const SITE_DOMAIN = "https://shivmitra.in";
 
