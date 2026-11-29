@@ -439,19 +439,14 @@
                     </div>
                 </div>
 
-                <div class="bulk-bar">
+                    <div class="bulk-bar">
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <input type="checkbox" id="manageSelectAll" onchange="toggleSelectAll('manage', this.checked)">
-                        <strong style="font-size:0.88rem; color:#0f2942;">Select All Visible Items</strong>
+                        <input type="checkbox" id="homeSelectAll" onchange="toggleSelectAll('home', this.checked)">
+                        <strong style="font-size:0.88rem; color:#0f2942;">Select All Recent Posts</strong>
                     </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:7px 14px;" onclick="removeDuplicatePosts()">
-                            &#128257; Remove Duplicate Posts
-                        </button>
-                        <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('manage')">
-                            &#128465; Delete Selected (<span id="manageSelectedCount">0</span>)
-                        </button>
-                    </div>
+                    <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('home')">
+                        &#128465; Delete Selected (<span id="homeSelectedCount">0</span>)
+                    </button>
                 </div>
                 <table>
                     <thead>
@@ -833,16 +828,13 @@
             <div id="tab-auto" class="panel-card tab-section" style="display:none;">
                 <h3>Auto-Updating Jobs & Call Letters Queue (Pending Approval)</h3>
                 <div class="bulk-bar">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <input type="checkbox" id="manageSelectAll" onchange="toggleSelectAll('manage', this.checked)">
-                        <strong style="font-size:0.88rem; color:#0f2942;">Select All Visible Items</strong>
-                    </div>
+                    <div class="filter-pills" id="draftFilterPills"></div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:7px 14px;" onclick="removeDuplicatePosts()">
+                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:8px 14px; font-weight:700;" onclick="removeDuplicatePosts()">
                             &#128257; Remove Duplicate Posts
                         </button>
-                        <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('manage')">
-                            &#128465; Delete Selected (<span id="manageSelectedCount">0</span>)
+                        <button type="button" class="btn-sm btn-del" style="padding:8px 14px; font-weight:700;" onclick="deleteFilteredDrafts()">
+                            &#128465; Delete All (<span id="deleteCountBadge">0</span>)
                         </button>
                     </div>
                 </div>
@@ -877,12 +869,14 @@
                         <input type="checkbox" id="manageSelectAll" onchange="toggleSelectAll('manage', this.checked)">
                         <strong style="font-size:0.88rem; color:#0f2942;">Select All Visible Items</strong>
                     </div>
-                    <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('manage')">
-                    <button type="button" onclick="removeDuplicatePosts()" style="background:#d97706; color:#fff; border:none; padding:8px 14px; border-radius:6px; font-weight:700; cursor:pointer; margin-left:8px;">
-  &#128465; Remove Duplicate Posts
-</button>
-                        &#128465; Delete Selected (<span id="manageSelectedCount">0</span>)
-                    </button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:7px 14px;" onclick="removeDuplicatePosts()">
+                            &#128257; Remove Duplicate Posts
+                        </button>
+                        <button type="button" class="btn-sm btn-del" style="padding:7px 14px;" onclick="deleteSelectedPosts('manage')">
+                            &#128465; Delete Selected (<span id="manageSelectedCount">0</span>)
+                        </button>
+                    </div>
                 </div>
                 <table>
                     <thead>
@@ -2568,7 +2562,7 @@ async function removeDuplicatePosts() {
                     </tr>`;
             });
         }
-        
+
         function setDraftFilter(cat) { currentDraftFilter = cat; renderDrafts(); }
         function getFilteredDraftsList(allDrafts) {
             if (currentDraftFilter === 'ALL') return allDrafts;
