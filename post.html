@@ -16,20 +16,25 @@
       --card: #ffffff; --border: #cbd5e1; --text: #1e293b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); line-height: 1.65; }
 
     .top-header { background: var(--navy); color: #fff; padding: 14px 20px; border-bottom: 3px solid #38bdf8; }
     .header-inner { max-width: 1140px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .brand { font-size: 1.5rem; font-weight: 900; color: #fff; text-decoration: none; }
     .brand span { color: #38bdf8; }
-    .nav-links a { color: #e2e8f0; text-decoration: none; margin-left: 16px; font-size: 0.9rem; font-weight: 700; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 700; }
     .nav-links a:hover { color: #38bdf8; }
 
-    .container { max-width: 1140px; margin: 20px auto; padding: 0 14px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
-    @media (max-width: 880px) { .container { grid-template-columns: 1fr; } }
+    .container { max-width: 1140px; margin: 20px auto; padding: 0 14px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+    @media (max-width: 880px) {
+      .container { grid-template-columns: minmax(0, 1fr); padding: 0 10px; margin: 12px auto; }
+      .article-box { padding: 15px 13px !important; }
+      h1.article-title { font-size: 1.28rem !important; }
+    }
 
-    .article-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 10px; background: #f8fafc; padding: 6px 10px; border-radius: 5px; border: 1px solid #e2e8f0; }
+    .article-box { min-width: 0; max-width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .breadcrumb { font-size: 0.84rem; color: #64748b; margin-bottom: 10px; background: #f8fafc; padding: 6px 10px; border-radius: 5px; border: 1px solid #e2e8f0; word-wrap: break-word; }
     .breadcrumb a { color: var(--blue); text-decoration: none; font-weight: 600; }
 
     .meta-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
@@ -37,16 +42,41 @@
     .date-tag { font-size: 0.85rem; color: #475569; font-weight: 600; }
     .price-tag { background: #dcfce7; color: var(--green); font-size: 0.85rem; font-weight: 800; padding: 3px 10px; border-radius: 4px; border: 1px solid #86efac; }
 
-    h1.article-title { font-size: 1.6rem; color: #0f172a; line-height: 1.35; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--navy); }
+    h1.article-title { font-size: 1.6rem; color: #0f172a; line-height: 1.35; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--navy); word-wrap: break-word; }
     .featured-img { width: 100%; max-height: 380px; object-fit: contain; background: #f8fafc; border-radius: 6px; margin-bottom: 18px; border: 1px solid var(--border); }
 
+    .post-content { min-width: 0; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
     .post-content .note-box { background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308; padding: 13px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.96rem; }
     .post-content p { margin-bottom: 14px; font-size: 0.98rem; }
-    .post-content h3 { background: var(--navy); color: #fff; padding: 9px 14px; font-size: 1.05rem; border-radius: 5px 5px 0 0; margin-top: 22px; margin-bottom: 0; }
-    .post-content table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 0.94rem; }
-    .post-content th, .post-content td { border: 1px solid var(--border); padding: 10px 13px; text-align: left; vertical-align: top; }
-    .post-content th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
-    .post-content tr:nth-child(even) { background: #f8fafc; }
+    .post-content h2, .post-content h3 { background: var(--navy); color: #fff; padding: 9px 14px; font-size: 1.05rem; border-radius: 5px 5px 0 0; margin-top: 22px; margin-bottom: 0; }
+    .post-content ul, .post-content ol { padding-left: 20px; margin-bottom: 14px; }
+
+    /* Mobile Scrollable Table Wrapper (Sirf Table Scroll Hoga, Page Shrink Nahi Hoga) */
+    .table-scroll-box {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 5px 5px;
+    }
+    .table-scroll-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0 !important;
+      font-size: 0.92rem;
+    }
+    .table-scroll-box th, .table-scroll-box td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .table-scroll-box th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+    .table-scroll-box tr:nth-child(even) { background: #f8fafc; }
+    .table-scroll-box.wide-table th, .table-scroll-box.wide-table td { white-space: nowrap; }
+
     .post-content .inline-media img { max-width: 100%; height: auto; border-radius: 6px; margin: 12px 0; border: 1px solid var(--border); }
     .post-content .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 14px 0; border-radius: 8px; }
     .post-content .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
@@ -64,24 +94,12 @@
     .btn-orange { background: var(--orange); }
     .btn-tg { background: #0284c7; }
 
-    /* Shiv Online Center Lead Generation Box */
-    .centre-help-box {
-      margin-top: 22px; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      border: 2px solid #10b981; border-radius: 8px; padding: 16px 18px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    }
-    .centre-help-box h4 { color: #065f46; font-size: 1.02rem; margin-bottom: 4px; }
-    .centre-help-box p { font-size: 0.88rem; color: #047857; margin: 0; }
-    .btn-centre-wa {
-      background: #059669; color: #fff; padding: 10px 16px; border-radius: 6px;
-      text-decoration: none; font-weight: 800; font-size: 0.88rem; white-space: nowrap;
-    }
-
     .share-strip { margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .share-btn { padding: 8px 15px; border-radius: 5px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; }
     .wa-bg { background: #16a34a; }
     .tg-bg { background: #0284c7; }
 
+    aside { min-width: 0; }
     .side-widget { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
     .side-header { background: var(--navy); color: #fff; padding: 10px 14px; font-weight: 800; font-size: 0.98rem; }
     .side-list { list-style: none; padding: 8px 14px; }
@@ -146,16 +164,10 @@
 </footer>
 
 <script>
-  // =========================================================================
-  // APNE ASLI LINKS AUR EMAIL ID YAHAN PASTE KAREIN (SIRF IN 4 LINES MEIN)
-  // =========================================================================
-  const CENTRE_WHATSAPP_NUMBER = "919999999999"; // 91 + 10 digit WhatsApp number
   const WHATSAPP_CHANNEL_LINK  = "https://chat.whatsapp.com/LKj02hAszYg4sQsgo9WiQX";
   const TELEGRAM_CHANNEL_LINK  = "https://t.me/+4Wt4gq7K_UszMzA1";
   const OFFICIAL_EMAIL_ID      = "shivmitra03@gmail.com";
-  // =========================================================================
 
-  // Footer ke links ko automatically upar wale config se set karein
   document.getElementById("footerWaLink").href = WHATSAPP_CHANNEL_LINK;
   document.getElementById("footerTgLink").href = TELEGRAM_CHANNEL_LINK;
   const mailEl = document.getElementById("footerMailLink");
@@ -203,6 +215,21 @@
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fullText)}`, '_blank', 'noopener');
   }
 
+  function wrapTablesForMobileScroll(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('table').forEach(tbl => {
+      if (tbl.parentElement && tbl.parentElement.classList.contains('table-scroll-box')) return;
+      const box = document.createElement('div');
+      box.className = 'table-scroll-box';
+      const colCount = tbl.querySelectorAll('tr:first-child th, tr:first-child td').length;
+      if (colCount >= 3) {
+        box.classList.add('wide-table');
+      }
+      tbl.parentNode.insertBefore(box, tbl);
+      box.appendChild(tbl);
+    });
+  }
+
   async function renderSinglePost() {
     const params = new URLSearchParams(window.location.search);
     const idParam = params.get("id");
@@ -228,10 +255,24 @@
 
       currentLoadedPost = post;
 
-      document.title = `${post.title} | ShivMitra.in`;
-      document.getElementById("metaDesc").setAttribute("content", post.summary || post.title);
-      document.getElementById("ogTitle").setAttribute("content", post.title);
-      document.getElementById("ogDesc").setAttribute("content", post.summary || post.title);
+      document.title = `${post.seoTitle || post.title} | ShivMitra.in`;
+      document.getElementById("metaDesc").setAttribute("content", post.metaDesc || post.summary || post.title);
+      document.getElementById("ogTitle").setAttribute("content", post.seoTitle || post.title);
+      document.getElementById("ogDesc").setAttribute("content", post.metaDesc || post.summary || post.title);
+
+      if (post.tags || post.focusKeyword) {
+        let kwTag = document.querySelector('meta[name="keywords"]');
+        if (!kwTag) {
+          kwTag = document.createElement('meta');
+          kwTag.name = 'keywords';
+          document.head.appendChild(kwTag);
+        }
+        kwTag.setAttribute('content', [post.focusKeyword, post.tags].filter(Boolean).join(', '));
+      }
+
+      if (post.bannerImg) {
+        document.getElementById("ogImage").setAttribute("content", post.bannerImg);
+      }
       if (post.bannerImg) {
         document.getElementById("ogImage").setAttribute("content", post.bannerImg);
       }
@@ -241,7 +282,6 @@
 
       const shareUrl = encodeURIComponent(window.location.href);
       const shareTitle = encodeURIComponent(post.title);
-      const centreInquiryMsg = encodeURIComponent(`Namaste Shiv Online Center, mujhe "${post.title}" ke liye online apply / document help chahiye.`);
 
       const primaryBtnLabel = post.price ? "Book / Download Now &rarr;" : "Click Here &rarr;";
       const defaultPrimaryLabel = post.price
@@ -293,7 +333,7 @@
 
         <h1 class="article-title">${post.title}</h1>
         ${imgHtml}
-        <div class="post-content">${post.content}</div>
+        <div class="post-content" id="articleBodyContent">${post.content}</div>
         ${linksBoxHtml}
 
         <div style="margin-top:20px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155;">
@@ -313,6 +353,9 @@
           <a href="https://t.me/share/url?url=${shareUrl}&text=${shareTitle}" target="_blank" rel="noopener" class="share-btn tg-bg">Telegram</a>
         </div>
       `;
+
+      // Post render hote hi saare tables ko mobile scrollable box mein wrap karein
+      wrapTablesForMobileScroll(document.getElementById("articleBodyContent"));
     } catch (e) {
       container.innerHTML = `<p>Unable to load post details. Please refresh the page.</p>`;
     }
@@ -323,22 +366,15 @@
 
 <!-- Floating Auto-Translate Switcher (EN / GU / HI) -->
 <style>
-  /* Google Translate ki top ugly bar aur tooltip ko hide rakhne ke liye */
   .goog-te-banner-frame.skiptranslate,
   iframe.skiptranslate,
   #goog-gt-tt,
   .goog-te-balloon-frame {
     display: none !important;
   }
-  body {
-    top: 0px !important;
-  }
-  .goog-text-highlight {
-    background-color: transparent !important;
-    box-shadow: none !important;
-  }
+  body { top: 0px !important; }
+  .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
 
-  /* Bottom-Left Floating Language Switcher */
   #shivLangWidget {
     position: fixed !important;
     bottom: 20px !important;
@@ -360,10 +396,6 @@
     gap: 8px;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .lang-main-btn:hover {
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
   }
   .lang-menu-popup {
     display: none;
@@ -377,9 +409,7 @@
     box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
     overflow: hidden;
   }
-  .lang-menu-popup.open {
-    display: block;
-  }
+  .lang-menu-popup.open { display: block; }
   .lang-option {
     width: 100%;
     background: none;
@@ -395,19 +425,13 @@
     gap: 10px;
     cursor: pointer;
   }
-  .lang-option:last-child {
-    border-bottom: none;
-  }
-  .lang-option:hover,
-  .lang-option.active {
-    background: #eff6ff;
-    color: #1d4ed8;
-  }
+  .lang-option:last-child { border-bottom: none; }
+  .lang-option:hover, .lang-option.active { background: #eff6ff; color: #1d4ed8; }
 </style>
 
 <div id="google_translate_element" style="display:none;"></div>
 
-<div id="shivLangWidget" class="notranslate" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
+<div id="shivLangWidget" class="notranslate">
   <div class="lang-menu-popup" id="langMenuPopup">
     <button type="button" class="lang-option" data-lang="en" onclick="changeSiteLanguage('en')">
       <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
@@ -504,19 +528,6 @@
       setGoogTransCookie(saved);
     }
   })();
-
-  setInterval(() => {
-    document.querySelectorAll('table').forEach(tbl => {
-      if (!tbl.parentElement.classList.contains('table-scroll-wrap')) {
-        const wrap = document.createElement('div');
-        wrap.className = 'table-scroll-wrap';
-        wrap.style.cssText = 'width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:12px 0; display:block;';
-        tbl.parentNode.insertBefore(wrap, tbl);
-        wrap.appendChild(tbl);
-      }
-    });
-  }, 500);
-
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>

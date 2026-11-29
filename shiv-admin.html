@@ -590,6 +590,40 @@
                 </div>
 
                 <textarea id="pSummary" rows="2" placeholder="Short Summary (2-3 lines displayed on homepage & social share — external URLs auto-removed on share)..."></textarea>
+                <!-- SHIV ONLINE TIP (JOBS / YOJANA / CALL LETTER) -->
+<div class="studio-box" style="background:#eff6ff; border:1px solid #93c5fd; margin-bottom:12px;">
+    <label style="font-size:0.8rem; font-weight:800; color:#1e3a8a; display:block; margin-bottom:5px;">
+        &#128161; Shiv Online Tip (Highlighted Expert Advice on Post Page):
+    </label>
+    <input type="text" id="pTipBox" style="background:white; margin-bottom:0;" placeholder="e.g., Form bharva mate OTR (One Time Registration) pehle thi ready rakho ane last date ni rah na jovo.">
+</div>
+                <!-- SEO SETTINGS STUDIO (GOOGLE SEARCH RANKING) -->
+<div class="studio-box" style="background:#f8fafc; border:1px solid #93c5fd;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h4 style="margin:0; color:#1e3a8a;">&#128269; SEO Settings — ShivMitra.in (Google Search Optimization)</h4>
+        <button type="button" class="btn-auto-fill" style="background:#1d4ed8;" onclick="autoGenerateSeoFields()">&#10024; Auto-Fill SEO From Title</button>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+            <label style="font-size:0.75rem; font-weight:700; color:#475569;">SEO Title (Google Search Heading):</label>
+            <input type="text" id="pSeoTitle" style="background:white;" placeholder="e.g., Gujarat Police LRD Recruitment 2026 – 12,752 Vacancies">
+        </div>
+        <div>
+            <label style="font-size:0.75rem; font-weight:700; color:#475569;">Focus Keyword:</label>
+            <input type="text" id="pFocusKeyword" style="background:white;" placeholder="e.g., Gujarat Police LRD Recruitment 2026">
+        </div>
+        <div>
+            <label style="font-size:0.75rem; font-weight:700; color:#475569;">URL Slug (English Words Only):</label>
+            <input type="text" id="pSeoSlug" style="background:white; font-family:monospace;" placeholder="e.g., gujarat-police-lrd-recruitment-2026">
+        </div>
+        <div>
+            <label style="font-size:0.75rem; font-weight:700; color:#475569;">SEO Tags (Comma Separated):</label>
+            <input type="text" id="pSeoTags" style="background:white;" placeholder="e.g., LRD Bharti 2026, Gujarat Police Bharti, Police Constable">
+        </div>
+    </div>
+    <label style="font-size:0.75rem; font-weight:700; color:#475569;">Meta Description (150–160 Characters for Google):</label>
+    <textarea id="pMetaDesc" rows="2" style="background:white; margin-bottom:0;" placeholder="e.g., Gujarat Police LRD Recruitment 2026-27 mate 12,752 jagyao par bharti. Laykat, umar, pagar, dod, pariksha ane online arji ni sampurna mahiti jano."></textarea>
+</div>
 
                 <div class="insert-toolbar">
                     <span style="font-size:0.75rem; font-weight:700; color:#475569; align-self:center; margin-right:4px;">Insert Anywhere:</span>
@@ -671,8 +705,33 @@
         </div>
         <input type="text" id="osTitle" placeholder="Service Guide Title (e.g., How to Link PAN with Aadhaar Online 2026)">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-            <input type="text" id="osSlug" placeholder="Custom SEO URL Slug (e.g., pan-aadhaar-link-online-2026)">
-            <input type="text" id="osMetaDesc" placeholder="SEO Meta Description (150 chars for Google Search)">
+            <!-- SEO SETTINGS STUDIO FOR ONLINE SERVICE -->
+        <div class="studio-box" style="background:#f8fafc; border:1px solid #c4b5fd; margin-top:10px; margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <h4 style="margin:0; color:#6d28d9;">&#128269; SEO Settings — ShivMitra.in (Google Search Optimization)</h4>
+                <button type="button" class="btn-auto-fill" style="background:#6d28d9;" onclick="autoGenerateServiceSeo()">&#10024; Auto-Fill SEO From Title</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">SEO Title (Google Search Heading):</label>
+                    <input type="text" id="osSeoTitle" style="background:white;" placeholder="e.g., How to Link PAN with Aadhaar Online 2026">
+                </div>
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">Focus Keyword:</label>
+                    <input type="text" id="osFocusKeyword" style="background:white;" placeholder="e.g., PAN Aadhaar Link Online 2026">
+                </div>
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">URL Slug (English Words Only):</label>
+                    <input type="text" id="osSlug" style="background:white; font-family:monospace;" placeholder="e.g., pan-aadhaar-link-online-2026">
+                </div>
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">SEO Tags (Comma Separated):</label>
+                    <input type="text" id="osSeoTags" style="background:white;" placeholder="e.g., PAN Aadhaar Link, Income Tax Portal, Online Service">
+                </div>
+            </div>
+            <label style="font-size:0.75rem; font-weight:700; color:#475569;">Meta Description (150–160 Characters for Google):</label>
+            <textarea id="osMetaDesc" rows="2" style="background:white; margin-bottom:0;" placeholder="e.g., Step-by-step guide to link PAN card with Aadhaar online in 2026. Check fee, required documents, status check & direct portal link."></textarea>
+        </div>
         </div>
     </div>
 
@@ -1315,11 +1374,22 @@
 
             const summary = document.getElementById('pSummary').value.trim();
             const content = document.getElementById('pContent').value.trim();
+           const tipBox = document.getElementById('pTipBox')?.value.trim() || "";
+            let finalContent = content.replace(/\n?<div[^>]*><strong>(?:&#128161;|💡)\s*(?:Shiv Online Tip:|SHIV ONLINE CENTER Tip:)<\/strong>[\s\S]*?<\/div>/gi, '').trim();
+            if (tipBox) {
+                finalContent += `\n<div style="background:#eff6ff; border-left:4px solid #1d4ed8; padding:12px 15px; border-radius:6px; margin-top:16px; color:#1e3a8a;"><strong>&#128161; Shiv Online Tip:</strong> ${tipBox}</div>`;
+            }
             const bannerImg = document.getElementById('pBannerData').value;
             const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
             const waGroupLink = showWa ? document.getElementById('globalWaLink').value.trim() : "";
             const tgChannelLink = showTg ? document.getElementById('globalTgLink').value.trim() : "";
+
+            const seoTitle = document.getElementById('pSeoTitle')?.value.trim() || title;
+            const focusKeyword = document.getElementById('pFocusKeyword')?.value.trim() || "";
+            const slug = document.getElementById('pSeoSlug')?.value.trim() || "";
+            const tags = document.getElementById('pSeoTags')?.value.trim() || "";
+            const metaDesc = document.getElementById('pMetaDesc')?.value.trim() || summary; 
 
             return {
                 id: editId ? Number(editId) : Date.now(),
@@ -1329,7 +1399,8 @@
                 actionLink, pdfLink, officialSite,
                 linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
                 includeSocial: (showWa || showTg), waGroupLink, tgChannelLink,
-                price: "", summary, content, bannerImg, status: 'live'
+                price: "", summary, content: finalContent, tipBox, bannerImg, status: 'live',
+                seoTitle, focusKeyword, slug, tags, metaDesc
             };
         }
 
@@ -2300,7 +2371,7 @@ async function removeDuplicatePosts() {
         }
 
         function resetServiceStudio() {
-            ['editServiceId','osTitle','osSlug','osMetaDesc','osPortalLink','osFee','osTime','osMode','osTipBox','osDocs','osSteps','osFullArticle','osActionUrl','osPdfUrl','osSiteUrl'].forEach(id => {
+            ['editServiceId','osTitle','osSeoTitle','osFocusKeyword','osSlug','osSeoTags','osMetaDesc','osPortalLink','osFee','osTime','osMode','osTipBox','osDocs','osSteps','osFullArticle','osActionUrl','osPdfUrl','osSiteUrl'].forEach(id => {
                 const el = document.getElementById(id); if (el) el.value = "";
             });
             removeServiceBanner();
@@ -2541,6 +2612,9 @@ async function removeDuplicatePosts() {
 
                 if (p.serviceMeta) {
                     document.getElementById('osSlug').value = p.serviceMeta.slug || p.slug || "";
+                    document.getElementById('osSeoTitle').value = p.seoTitle || p.serviceMeta.seoTitle || p.title || "";
+                    document.getElementById('osFocusKeyword').value = p.focusKeyword || p.serviceMeta.focusKeyword || "";
+                    document.getElementById('osSeoTags').value = p.tags || p.serviceMeta.tags || "";
                     document.getElementById('osMetaDesc').value = p.serviceMeta.metaDesc || p.summary || "";
                     document.getElementById('osFee').value = p.serviceMeta.fee || "";
                     document.getElementById('osTime').value = p.serviceMeta.procTime || "";
@@ -2550,6 +2624,11 @@ async function removeDuplicatePosts() {
                     document.getElementById('osSteps').value = p.serviceMeta.stepsRaw || "";
                     document.getElementById('osFullArticle').value = p.serviceMeta.fullArticle || p.content || "";
                 } else {
+                    document.getElementById('osSeoTitle').value = p.seoTitle || p.title || "";
+                    document.getElementById('osFocusKeyword').value = p.focusKeyword || "";
+                    document.getElementById('osSlug').value = p.slug || "";
+                    document.getElementById('osSeoTags').value = p.tags || "";
+                    document.getElementById('osMetaDesc').value = p.metaDesc || p.summary || "";
                     document.getElementById('osFullArticle').value = p.content || "";
                 }
                 updateServiceWordCount();
@@ -2611,6 +2690,13 @@ async function removeDuplicatePosts() {
 
             document.getElementById('pSummary').value = p.summary || "";
             document.getElementById('pContent').value = p.content || "";
+            document.getElementById('pTipBox').value = p.tipBox || "";
+            document.getElementById('pSeoTitle').value = p.seoTitle || p.title || "";
+            document.getElementById('pFocusKeyword').value = p.focusKeyword || "";
+            document.getElementById('pSeoSlug').value = p.slug || "";
+            document.getElementById('pSeoTags').value = p.tags || "";
+            document.getElementById('pMetaDesc').value = p.metaDesc || p.summary || "";
+
             document.getElementById('pBannerData').value = p.bannerImg || "";
             document.getElementById('bannerSizeInfo').innerText = "";
             const prev = document.getElementById('bannerPreview');
@@ -2651,6 +2737,12 @@ async function removeDuplicatePosts() {
             document.getElementById('pOfficialSite').value = "";
             document.getElementById('pSummary').value = "";
             document.getElementById('pContent').value = "";
+            document.getElementById('pTipBox').value = "";
+            document.getElementById('pSeoTitle').value = "";
+            document.getElementById('pFocusKeyword').value = "";
+            document.getElementById('pSeoSlug').value = "";
+            document.getElementById('pSeoTags').value = "";
+            document.getElementById('pMetaDesc').value = "";
             document.getElementById('cancelEditBtn').style.display = 'none';
         }
 
@@ -2818,6 +2910,9 @@ function buildServicePostPayload(postStatus = 'live') {
     const title = document.getElementById('osTitle').value.trim();
     const slug = document.getElementById('osSlug').value.trim();
     const metaDesc = document.getElementById('osMetaDesc').value.trim();
+    const seoTitle = document.getElementById('osSeoTitle')?.value.trim() || title;
+    const focusKeyword = document.getElementById('osFocusKeyword')?.value.trim() || "";
+    const tags = document.getElementById('osSeoTags')?.value.trim() || "";
     const bannerImg = document.getElementById('osBannerUrl').value.trim();
     const fee = document.getElementById('osFee').value.trim() || "As per Govt Rules";
     const procTime = document.getElementById('osTime').value.trim() || "3 to 7 Working Days";
@@ -2861,13 +2956,14 @@ function buildServicePostPayload(postStatus = 'live') {
     return {
         id: editId ? Number(editId) : Date.now(),
         mainCat: "Online Service Details", subCat, title, slug, date: today,
+        seoTitle, focusKeyword, tags, metaDesc,
         qualification: "All Indian / Gujarat Citizens",
         bannerImg,
         linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
         includeSocial: (showWa || showTg),
         waGroupLink: showWa ? document.getElementById('globalWaLink').value.trim() : "",
         tgChannelLink: showTg ? document.getElementById('globalTgLink').value.trim() : "",
-        serviceMeta: { fee, procTime, mode, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc },
+        serviceMeta: { fee, procTime, mode, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc, seoTitle, focusKeyword, tags },
         actionLink, officialSite, pdfLink,
         summary: metaDesc || `Step-by-step guide for ${title}. Required documents, fee (${fee}) & official process.`,
         content: finalHtml, status: postStatus
@@ -2897,6 +2993,72 @@ function previewOnlineService() {
             </div>
         </div>`;
     document.getElementById('demoPreviewModal').style.display = 'block';
+}
+
+function autoGenerateSeoFields() {
+            const title = document.getElementById('pTitle').value.trim();
+            if (!title) return alert("Pehle Post Title likhein!");
+            const subCat = document.getElementById('pSubCat').value;
+            const qual = document.getElementById('pQualification').value.trim();
+            const lastDt = document.getElementById('pLastDate').value.trim();
+
+            if (!document.getElementById('pSeoTitle').value.trim()) {
+                document.getElementById('pSeoTitle').value = title;
+            }
+            if (!document.getElementById('pFocusKeyword').value.trim()) {
+                document.getElementById('pFocusKeyword').value = title.split(':')[0].trim();
+            }
+            if (!document.getElementById('pSeoSlug').value.trim()) {
+                const cleanSlug = title.toLowerCase()
+                    .replace(/[^a-z0-9\s-]/g, '')
+                    .trim()
+                    .replace(/\s+/g, '-')
+                    .slice(0, 65);
+                document.getElementById('pSeoSlug').value = cleanSlug || `post-${Date.now()}`;
+            }
+            if (!document.getElementById('pSeoTags').value.trim()) {
+                document.getElementById('pSeoTags').value = `${subCat}, ${title.split(':')[0].trim()}, Gujarat Bharti 2026, ShivMitra.in`;
+            }
+            if (!document.getElementById('pMetaDesc').value.trim()) {
+                const descParts = [title];
+                if (qual) descParts.push(`Qualification: ${qual}`);
+                if (lastDt) descParts.push(`Last Date: ${lastDt}`);
+                descParts.push("Apply online, eligibility, age limit & official PDF details on ShivMitra.in.");
+                document.getElementById('pMetaDesc').value = descParts.join(' | ').slice(0, 160);
+            }
+        }
+
+        function autoGenerateServiceSeo() {
+    const title = document.getElementById('osTitle').value.trim();
+    if (!title) return alert("Pehle Service Guide Title likhein!");
+    const subCat = document.getElementById('osSubCat').value;
+    const fee = document.getElementById('osFee').value.trim();
+    const procTime = document.getElementById('osTime').value.trim();
+
+    if (!document.getElementById('osSeoTitle').value.trim()) {
+        document.getElementById('osSeoTitle').value = title;
+    }
+    if (!document.getElementById('osFocusKeyword').value.trim()) {
+        document.getElementById('osFocusKeyword').value = title.split(':')[0].split('?')[0].trim();
+    }
+    if (!document.getElementById('osSlug').value.trim()) {
+        const cleanSlug = title.toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .trim()
+            .replace(/\s+/g, '-')
+            .slice(0, 65);
+        document.getElementById('osSlug').value = cleanSlug || `service-${Date.now()}`;
+    }
+    if (!document.getElementById('osSeoTags').value.trim()) {
+        document.getElementById('osSeoTags').value = `${subCat}, ${title.split(':')[0].split('?')[0].trim()}, Online Process 2026, ShivMitra.in`;
+    }
+    if (!document.getElementById('osMetaDesc').value.trim()) {
+        const parts = [title];
+        if (fee) parts.push(`Fee: ${fee}`);
+        if (procTime) parts.push(`Time: ${procTime}`);
+        parts.push("Required documents, step-by-step online process & official portal link on ShivMitra.in.");
+        document.getElementById('osMetaDesc').value = parts.join(' | ').slice(0, 160);
+    }
 }
     </script>
 </body>
