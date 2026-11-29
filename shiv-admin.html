@@ -603,10 +603,11 @@
                 <textarea id="pContent" rows="9" style="border-radius:0 0 7px 7px;" placeholder="Write your full article details here..."></textarea>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <button type="button" class="btn-preview" onclick="openDemoPreview()">&#128065; Demo Preview Before Publish</button>
-                    <button type="button" class="btn-green" id="publishBtn" onclick="openDemoPreview(true)">&#128640; Preview & Publish Live</button>
-                    <button id="cancelEditBtn" class="btn-sm btn-del" style="display:none; padding:11px 18px;" onclick="resetForm()">Cancel Edit</button>
-                </div>
+    <button type="button" class="btn-preview" onclick="openDemoPreview()">&#128065; Demo Preview</button>
+    <button type="button" class="btn-sm" id="saveDraftBtn" style="background:#f59e0b; color:#fff; padding:11px 18px; font-weight:700; border-radius:8px; cursor:pointer;" onclick="savePostAsDraft()">&#128221; Save Draft</button>
+    <button type="button" class="btn-green" id="publishBtn" onclick="savePost()">&#128640; Publish Live</button>
+    <button id="cancelEditBtn" class="btn-sm btn-del" style="display:none; padding:11px 18px;" onclick="resetForm()">Cancel Edit</button>
+</div>
             </div>
 
             <!-- TAB 2: DEDICATED FORMS UPLOAD STUDIO -->
@@ -978,6 +979,12 @@
             <button type="button" onclick="closeWaShareModal()" style="background:#16a34a; color:#fff; border:none; padding:11px 28px; border-radius:8px; font-size:0.95rem; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(22,163,74,0.3);">
                 OK, Done
             </button>
+            <!-- Hidden elements to prevent JS null errors -->
+            <div style="display:none;">
+                <div id="waBannerPreviewWrap"></div>
+                <textarea id="waMessagePreview"></textarea>
+                <p id="waShareHint"></p>
+            </div>
         </div>
     </div>
 </div>
@@ -1326,6 +1333,52 @@
             };
         }
 
+        async function directPublishJobPost() {
+            const p = getDraftFormObject();
+            if (!p.title || !p.summary || !p.content) {
+                alert("Pehle Post Title, Short Summary aur Full Content bharein!");
+                return;
+            }
+            if (typeof confirmAndPublish === 'function') {
+                await confirmAndPublish();
+            } else if (typeof publishPost === 'function') {
+                await publishPost();
+            }
+        }
+async function savePost() {
+            const p = getDraftFormObject();
+            if (!p.title || !p.summary || !p.content) {
+                alert("Pehle Post Title, Short Summary aur Full Content bharein!");
+                return;
+            }
+
+            const editId = document.getElementById('editPostId').value;
+            const btn = document.getElementById('publishBtn');
+            btn.innerText = "Publishing Live...";
+            btn.disabled = true;
+
+            let savedPostObj = null;
+            if (editId) {
+                const idx = posts.findIndex(x => x.id == editId);
+                if (idx !== -1) {
+                    posts[idx] = { ...posts[idx], ...p, id: Number(editId), status: 'live' };
+                    savedPostObj = posts[idx];
+                }
+            } else {
+                p.status = 'live';
+                savedPostObj = p;
+                posts.unshift(savedPostObj);
+            }
+
+            await pushToGitHub(`Publish post: ${p.title}`, savedPostObj);
+            btn.innerText = "🚀 Publish Live";
+            btn.disabled = false;
+            resetForm();
+            refreshStats();
+            renderHomeRecent();
+            renderManageTable();
+            renderDrafts();
+        }
         function openDemoPreview(highlightPublish = false) {
             const p = getDraftFormObject();
             if (!p.title || !p.summary || !p.content) {
@@ -1487,26 +1540,11 @@
             return lines.join('\n');
         }
 
-        function openWaShareModal(postObj, preferredPlatform = 'MODAL') {
+       function openWaShareModal(postObj, preferredPlatform = 'MODAL') {
             activeSharePost = postObj;
-            document.getElementById('waMessagePreview').value = buildSocialPostMessage(postObj);
-
-            const bannerWrap = document.getElementById('waBannerPreviewWrap');
-            if (postObj.bannerImg) {
-                bannerWrap.innerHTML = `<img src="${postObj.bannerImg}" alt="Poster" style="max-height:150px; border-radius:8px; border:1px solid #cbd5e1;">`;
-            } else {
-                bannerWrap.innerHTML = `<span style="font-size:0.78rem; color:#64748b;">(No banner attached — full details & ShivMitra.in link will be shared)</span>`;
-            }
-
-            document.getElementById('modalBtnWa').style.outline = preferredPlatform === 'WA' ? '3px solid #0f2942' : 'none';
-            document.getElementById('modalBtnTg').style.outline = preferredPlatform === 'TG' ? '3px solid #0f2942' : 'none';
-            document.getElementById('modalBtnBoth').style.outline = preferredPlatform === 'BOTH' ? '3px solid #0f2942' : 'none';
-
-            document.getElementById('waShareHint').innerText =
-                "✔ Apply Link ane Jaherat PDF Link automatically remove kari deva ma aavya che. Upar message check/edit kari ne share button dabavo.";
-            document.getElementById('waShareModal').style.display = 'block';
+            const modal = document.getElementById('waShareModal');
+            if (modal) modal.style.display = 'block';
         }
-
         function resetSharePreviewText() {
             if (!activeSharePost) return;
             document.getElementById('waMessagePreview').value = buildSocialPostMessage(activeSharePost);
@@ -2426,29 +2464,39 @@ async function removeDuplicatePosts() {
             textarea.value = textarea.value.substring(0, start) + snippet + textarea.value.substring(start);
         }
 
-        async function savePost() {
+        async function directPublishJobPost() {
+            await savePost();
+        }
+
+        async function savePostAsDraft() {
             const p = getDraftFormObject();
-            if (!p.title || !p.summary || !p.content) return alert("Title, Summary, and Content are required!");
+            if (!p.title) {
+                alert("Pehle Post Title bharein!");
+                return;
+            }
+            const btn = document.getElementById('saveDraftBtn');
+            btn.innerText = 'Saving Draft...';
+            btn.disabled = true;
 
             const editId = document.getElementById('editPostId').value;
-            const btn = document.getElementById('publishBtn');
-            btn.innerText = "Publishing Live..."; btn.disabled = true;
-
-            let savedPostObj = null;
             if (editId) {
                 const idx = posts.findIndex(x => x.id == editId);
                 if (idx !== -1) {
-                    posts[idx] = { ...posts[idx], ...p, id: Number(editId), status: 'live' };
-                    savedPostObj = posts[idx];
+                    posts[idx] = { ...posts[idx], ...p, id: Number(editId), status: 'draft' };
                 }
             } else {
-                savedPostObj = p;
-                posts.unshift(savedPostObj);
+                p.status = 'draft';
+                posts.unshift(p);
             }
 
-            await pushToGitHub(`Publish post: ${p.title}`, savedPostObj);
-            btn.innerText = "🚀 Preview & Publish Live"; btn.disabled = false;
-            resetForm(); refreshStats(); renderHomeRecent(); renderManageTable();
+            await pushToGitHub(`Save Draft: ${p.title}`);
+            btn.innerText = '📝 Save Draft';
+            btn.disabled = false;
+            resetForm();
+            refreshStats();
+            renderDrafts();
+            renderManageTable();
+            alert('✅ Post safaltapoorvak Drafts mein save ho gayi hai!');
         }
 
         function editPost(id) {
