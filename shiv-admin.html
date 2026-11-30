@@ -1275,11 +1275,15 @@
                const staticPages = ["", "forms.html", "info.html?page=about", "info.html?page=contact", "info.html?page=privacy", "info.html?page=disclaimer", "info.html?page=terms"];
 
                 const urls = staticPages.map(sp => {
-                    const loc = sp ? `${SITE_DOMAIN}/${sp}` : SITE_DOMAIN;
-                    return `  <url><loc>${loc}</loc><lastmod>${todayIso}</lastmod><priority>0.9</priority></url>`;
+                    const loc = sp ? `${SITE_DOMAIN}/${sp}` : `${SITE_DOMAIN}/`;
+                    const prio = sp === "" ? "1.0" : "0.9";
+                    return `  <url><loc>${loc.replace(/&/g, '&amp;')}</loc><lastmod>${todayIso}</lastmod><priority>${prio}</priority></url>`;
                 });
                 livePosts.forEach(p => {
-                    if (p.id) urls.push(`  <url><loc>${getSmartShareUrl(p)}</loc><lastmod>${todayIso}</lastmod><priority>0.8</priority></url>`);
+                    if (p.id) {
+                        const postLoc = getSmartShareUrl(p).replace(/&/g, '&amp;');
+                        urls.push(`  <url><loc>${postLoc}</loc><lastmod>${todayIso}</lastmod><priority>0.8</priority></url>`);
+                    }
                 });
 
                 const xmlStr = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`;
@@ -1430,19 +1434,7 @@
                 seoTitle, focusKeyword, slug, tags, metaDesc
             };
         }
-
-        async function directPublishJobPost() {
-            const p = getDraftFormObject();
-            if (!p.title || !p.summary || !p.content) {
-                alert("Pehle Post Title, Short Summary aur Full Content bharein!");
-                return;
-            }
-            if (typeof confirmAndPublish === 'function') {
-                await confirmAndPublish();
-            } else if (typeof publishPost === 'function') {
-                await publishPost();
-            }
-        }
+        
 async function savePost() {
             const p = getDraftFormObject();
             if (!p.title || !p.summary || !p.content) {
@@ -1639,10 +1631,50 @@ async function savePost() {
         }
 
        function openWaShareModal(postObj, preferredPlatform = 'MODAL') {
+            if (!postObj) return;
             activeSharePost = postObj;
+
+            const msgBox = document.getElementById('waMessagePreview');
+            if (msgBox) msgBox.value = buildSocialPostMessage(postObj);
+
+            const bannerWrap = document.getElementById('waBannerPreviewWrap');
+            if (bannerWrap) {
+                bannerWrap.innerHTML = postObj.bannerImg
+                    ? `<img src="${postObj.bannerImg}" alt="Poster" style="max-height:130px; border-radius:8px; border:1px solid #cbd5e1;">`
+                    : '';
+            }
+
+            const btnWa = document.getElementById('modalBtnWa');
+            const btnTg = document.getElementById('modalBtnTg');
+            const btnBoth = document.getElementById('modalBtnBoth');
+            const heading = document.getElementById('waModalHeading');
+
+            if (preferredPlatform === 'WA') {
+                heading.innerHTML = '&#128172; WhatsApp Share Preview';
+                btnWa.style.display = 'block';
+                btnTg.style.display = 'none';
+                btnBoth.style.display = 'none';
+            } else if (preferredPlatform === 'TG') {
+                heading.innerHTML = '&#9992; Telegram Share Preview';
+                btnWa.style.display = 'none';
+                btnTg.style.display = 'block';
+                btnBoth.style.display = 'none';
+            } else if (preferredPlatform === 'BOTH') {
+                heading.innerHTML = '&#128640; WhatsApp & Telegram Share Preview';
+                btnWa.style.display = 'block';
+                btnTg.style.display = 'block';
+                btnBoth.style.display = 'block';
+            } else {
+                heading.innerHTML = '&#128242; Social Share Preview (WhatsApp & Telegram)';
+                btnWa.style.display = 'block';
+                btnTg.style.display = 'block';
+                btnBoth.style.display = 'block';
+            }
+
             const modal = document.getElementById('waShareModal');
             if (modal) modal.style.display = 'block';
         }
+
         function resetSharePreviewText() {
             if (!activeSharePost) return;
             document.getElementById('waMessagePreview').value = buildSocialPostMessage(activeSharePost);

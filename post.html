@@ -123,7 +123,7 @@
       <a href="index.html#sarkari-jobs">Sarkari Jobs</a>
       <a href="index.html#call-letters">Call Letters</a>
       <a href="index.html#sarkari-yojana">Yojana</a>
-      <a href="index.html#legal-services">Services & Formats</a>
+      <a href="forms.html">Forms Directory</a>
     </nav>
   </div>
 </header>
@@ -140,8 +140,16 @@
     </div>
 
     <div class="side-widget">
-      <div class="side-header" style="background:#6d28d9;">Online Services & Paid Formats</div>
+      <div class="side-header" style="background:#6d28d9;">Online Service Guides</div>
       <ul class="side-list" id="sidebarServices"><li>Loading...</li></ul>
+    </div>
+
+    <div class="side-widget">
+      <div class="side-header" style="background:#0d9488;">Forms Directory (Free PDF)</div>
+      <ul class="side-list" id="sidebarForms"><li>Loading...</li></ul>
+      <div style="padding:9px 14px; background:#f0fdfa; border-top:1px solid #ccfbf1; text-align:center;">
+        <a href="forms.html" style="color:#0f766e; font-size:0.84rem; font-weight:800; text-decoration:none;">View All Govt & Bank Forms &#8594;</a>
+      </div>
     </div>
   </aside>
 </div>
@@ -164,9 +172,9 @@
 </footer>
 
 <script>
-  const WHATSAPP_CHANNEL_LINK  = "https://chat.whatsapp.com/CQD994D6bTH9Rqpoh8CtO5";
-  const TELEGRAM_CHANNEL_LINK  = "https://t.me/+4Wt4gq7K_UszMzA1";
-  const OFFICIAL_EMAIL_ID      = "shivmitra03@gmail.com";
+  let WHATSAPP_CHANNEL_LINK  = "https://chat.whatsapp.com/CQD994D6bTH9Rqpoh8CtO5";
+  let TELEGRAM_CHANNEL_LINK  = "https://t.me/+4Wt4gq7K_UszMzA1";
+  const OFFICIAL_EMAIL_ID    = "shivmitra03@gmail.com";
 
   document.getElementById("footerWaLink").href = WHATSAPP_CHANNEL_LINK;
   document.getElementById("footerTgLink").href = TELEGRAM_CHANNEL_LINK;
@@ -236,23 +244,54 @@
     const container = document.getElementById("postContainer");
 
     try {
+      const adRes = await fetch(`ads.json?t=${Date.now()}`);
+      if (adRes.ok) {
+        const cfg = await adRes.json();
+        if (cfg.waGroupLink) {
+          WHATSAPP_CHANNEL_LINK = cfg.waGroupLink;
+          document.getElementById("footerWaLink").href = cfg.waGroupLink;
+        }
+        if (cfg.tgChannelLink) {
+          TELEGRAM_CHANNEL_LINK = cfg.tgChannelLink;
+          document.getElementById("footerTgLink").href = cfg.tgChannelLink;
+        }
+      }
+    } catch (_) {}
+
+    try {
       const res = await fetch(`posts.json?t=${Date.now()}`);
       const allPosts = await res.json();
       const livePosts = allPosts.filter(p => p.status === "live" || !p.status);
 
+      // 1. Top Box: Sirf Jobs, Call Letters & Sarkari Yojana
+      const jobPosts = livePosts.filter(p =>
+        p.mainCat === "Jobs" || p.mainCat === "Call Letter" || p.mainCat === "Sarkari Yojana"
+      );
       document.getElementById("sidebarLatest").innerHTML =
-        livePosts.slice(0, 8).map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>No posts available</li>";
+        jobPosts.slice(0, 6).map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>No jobs available</li>";
 
-      const services = livePosts.filter(p => Boolean(p.price) || (p.subCat || "").toLowerCase().includes("service") || (p.subCat || "").toLowerCase().includes("legal"));
+      // 2. Middle Purple Box: Sirf Online Service Guides
+      const services = livePosts.filter(p =>
+        p.mainCat === "Online Service Details" || (p.subCat || "").toLowerCase().includes("service")
+      );
       document.getElementById("sidebarServices").innerHTML =
-        services.slice(0, 6).map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>Visit Home for all services</li>";
+        services.slice(0, 5).map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>No service guides yet</li>";
+
+      // 3. Bottom Teal Box: Sirf Forms Directory (Direct forms.html par khulega)
+      const formsList = livePosts.filter(p =>
+        p.mainCat === "Forms" || (p.subCat || "").toLowerCase().includes("form")
+      );
+      const sidebarFormsEl = document.getElementById("sidebarForms");
+      if (sidebarFormsEl) {
+        sidebarFormsEl.innerHTML =
+          formsList.slice(0, 5).map(f => `<li><a href="forms.html?form=${f.id}">&#9656; ${f.title}</a></li>`).join("") || "<li>No forms uploaded yet</li>";
+      }
 
       const post = livePosts.find(p => String(p.id) === String(idParam)) || livePosts[0];
       if (!post) {
         container.innerHTML = `<h2>Post Not Found</h2><p><a href="index.html">&larr; Back to Home</a></p>`;
         return;
       }
-
       currentLoadedPost = post;
 
       document.title = `${post.seoTitle || post.title} | ShivMitra.in`;
@@ -273,9 +312,6 @@
       if (post.bannerImg) {
         document.getElementById("ogImage").setAttribute("content", post.bannerImg);
       }
-      if (post.bannerImg) {
-        document.getElementById("ogImage").setAttribute("content", post.bannerImg);
-      }
 
       const imgHtml = post.bannerImg ? `<img src="${post.bannerImg}" alt="${post.title}" class="featured-img" />` : "";
       const priceBadge = post.price ? `<span class="price-tag">Fee / Charge: ${post.price}</span>` : "";
@@ -292,8 +328,8 @@
       const showAction = lc.showAction !== undefined ? lc.showAction : Boolean(post.actionLink);
       const showPdf = lc.showPdf !== undefined ? lc.showPdf : Boolean(post.pdfLink);
       const showSite = lc.showSite !== undefined ? lc.showSite : Boolean(post.officialSite);
-      const waUrl = post.waGroupLink || WHATSAPP_CHANNEL_LINK;
-      const tgUrl = post.tgChannelLink || TELEGRAM_CHANNEL_LINK;
+      const waUrl = WHATSAPP_CHANNEL_LINK || post.waGroupLink;
+      const tgUrl = TELEGRAM_CHANNEL_LINK || post.tgChannelLink;
       const showWa = lc.showWa !== undefined ? lc.showWa : (post.includeSocial !== false && Boolean(waUrl));
       const showTg = lc.showTg !== undefined ? lc.showTg : (post.includeSocial !== false && Boolean(tgUrl));
 
@@ -357,6 +393,18 @@
       // Post render hote hi saare tables ko mobile scrollable box mein wrap karein
       wrapTablesForMobileScroll(document.getElementById("articleBodyContent"));
 
+      // ads.json se aayi WhatsApp & Telegram link ko sabhi links par priority dein
+      if (WHATSAPP_CHANNEL_LINK) {
+        document.querySelectorAll('#footerWaLink, #footerWaGroupLink, #topWaGroupLink, a[href*="chat.whatsapp.com"], a[href*="whatsapp.com/channel"]').forEach(a => {
+          a.href = WHATSAPP_CHANNEL_LINK;
+        });
+      }
+      if (TELEGRAM_CHANNEL_LINK) {
+        document.querySelectorAll('#footerTgLink, #topTgLink, a[href*="t.me"]').forEach(a => {
+          if (!a.href.includes('t.me/share/url')) a.href = TELEGRAM_CHANNEL_LINK;
+        });
+      }
+
       // Saare external official links par automatic target="_blank" aur rel="nofollow noopener" lagayein
       container.querySelectorAll("a[href^='http']").forEach(link => {
         if (!link.href.includes(window.location.hostname)) {
@@ -404,7 +452,9 @@
     gap: 8px;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
+  .lang-main-btn:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25); }
   .lang-menu-popup {
     display: none;
     position: absolute;
@@ -417,7 +467,6 @@
     box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
     overflow: hidden;
   }
-  .lang-menu-popup.open { display: block; }
   .lang-option {
     width: 100%;
     background: none;
@@ -439,7 +488,7 @@
 
 <div id="google_translate_element" style="display:none;"></div>
 
-<div id="shivLangWidget" class="notranslate">
+<div id="shivLangWidget" class="notranslate" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
   <div class="lang-menu-popup" id="langMenuPopup">
     <button type="button" class="lang-option" data-lang="en" onclick="changeSiteLanguage('en')">
       <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
@@ -472,13 +521,22 @@
   }
 
   function toggleLangMenu(e) {
-    e.stopPropagation();
-    document.getElementById('langMenuPopup').classList.toggle('open');
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const popup = document.getElementById('langMenuPopup');
+    if (popup) {
+      popup.style.display = (popup.style.display === 'block') ? 'none' : 'block';
+    }
   }
 
-  document.addEventListener('click', function () {
+  document.addEventListener('click', function (e) {
+    const widget = document.getElementById('shivLangWidget');
     const popup = document.getElementById('langMenuPopup');
-    if (popup) popup.classList.remove('open');
+    if (popup && widget && !widget.contains(e.target)) {
+      popup.style.display = 'none';
+    }
   });
 
   function updateLangButtonUI(lang) {
@@ -491,8 +549,11 @@
       hi: { flag: inSvg, code: 'HI' }
     };
     const info = map[lang] || map.en;
-    document.getElementById('activeLangFlag').innerHTML = info.flag;
-    document.getElementById('activeLangCode').textContent = info.code;
+    const flagEl = document.getElementById('activeLangFlag');
+    const codeEl = document.getElementById('activeLangCode');
+    if (flagEl) flagEl.innerHTML = info.flag;
+    if (codeEl) codeEl.textContent = info.code;
+
     document.querySelectorAll('.lang-option').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
@@ -503,39 +564,59 @@
     const host = window.location.hostname;
     if (val) {
       document.cookie = `googtrans=${val}; path=/`;
-      if (host && host !== 'localhost') {
+      if (host && host !== 'localhost' && host !== '127.0.0.1') {
         document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
       }
     } else {
       document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      if (host && host !== 'localhost') {
+      if (host && host !== 'localhost' && host !== '127.0.0.1') {
         document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
       }
+    }
+  }
+
+  function triggerGoogleTranslateCombo(lang, retries = 10) {
+    const selectEl = document.querySelector('.goog-te-combo');
+    if (selectEl) {
+      selectEl.value = lang;
+      selectEl.dispatchEvent(new Event('change'));
+    } else if (retries > 0) {
+      setTimeout(() => triggerGoogleTranslateCombo(lang, retries - 1), 300);
+    } else if (window.location.protocol !== 'file:') {
+      window.location.reload();
+    } else {
+      alert("Language translate live website (shivmitra.in) ya localhost server par kaam karega!");
     }
   }
 
   function changeSiteLanguage(lang) {
     localStorage.setItem('shiv_site_lang', lang);
     updateLangButtonUI(lang);
-    document.getElementById('langMenuPopup').classList.remove('open');
-    setGoogTransCookie(lang);
+    const popup = document.getElementById('langMenuPopup');
+    if (popup) popup.style.display = 'none';
 
-    const selectEl = document.querySelector('.goog-te-combo');
-    if (selectEl) {
-      selectEl.value = lang;
-      selectEl.dispatchEvent(new Event('change'));
+    setGoogTransCookie(lang);
+    if (lang === 'en') {
+      const selectEl = document.querySelector('.goog-te-combo');
+      if (selectEl && selectEl.value !== 'en') {
+        selectEl.value = 'en';
+        selectEl.dispatchEvent(new Event('change'));
+      } else if (window.location.protocol !== 'file:') {
+        window.location.reload();
+      }
     } else {
-      window.location.reload();
+      triggerGoogleTranslateCombo(lang);
     }
   }
 
-  (function initSavedLanguage() {
+  document.addEventListener('DOMContentLoaded', function () {
     const saved = localStorage.getItem('shiv_site_lang') || 'en';
     updateLangButtonUI(saved);
     if (saved !== 'en') {
       setGoogTransCookie(saved);
+      triggerGoogleTranslateCombo(saved);
     }
-  })();
+  });
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>

@@ -408,8 +408,16 @@
                 const res = await fetch(`ads.json?t=${Date.now()}`);
                 if (!res.ok) return;
                 const cfg = await res.json();
-                if (cfg.waGroupLink) document.getElementById("footerWaGroupLink").href = cfg.waGroupLink;
-                if (cfg.tgChannelLink) document.getElementById("footerTgLink").href = cfg.tgChannelLink;
+              if (cfg.waGroupLink) {
+                document.querySelectorAll('#topWaGroupLink, #footerWaGroupLink, #footerWaLink, a[href*="chat.whatsapp.com"], a[href*="whatsapp.com/channel"]').forEach(a => {
+                a.href = cfg.waGroupLink;
+                });
+                }
+if (cfg.tgChannelLink) {
+  document.querySelectorAll('#topTgLink, #footerTgLink, a[href*="t.me"]').forEach(a => {
+    if (!a.href.includes('t.me/share/url')) a.href = cfg.tgChannelLink;
+  });
+}
 
                 if (cfg.headerAd && cfg.headerAd.trim()) {
                     const hBox = document.getElementById('adHeaderContainer');
@@ -550,7 +558,6 @@
         box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
         overflow: hidden;
       }
-      .lang-menu-popup.open { display: block; }
       .lang-option {
         width: 100%;
         background: none;
@@ -605,13 +612,22 @@
       }
 
       function toggleLangMenu(e) {
-        e.stopPropagation();
-        document.getElementById('langMenuPopup').classList.toggle('open');
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        const popup = document.getElementById('langMenuPopup');
+        if (popup) {
+          popup.style.display = (popup.style.display === 'block') ? 'none' : 'block';
+        }
       }
 
-      document.addEventListener('click', function () {
+      document.addEventListener('click', function (e) {
+        const widget = document.getElementById('shivLangWidget');
         const popup = document.getElementById('langMenuPopup');
-        if (popup) popup.classList.remove('open');
+        if (popup && widget && !widget.contains(e.target)) {
+          popup.style.display = 'none';
+        }
       });
 
       function updateLangButtonUI(lang) {
@@ -624,8 +640,11 @@
           hi: { flag: inSvg, code: 'HI' }
         };
         const info = map[lang] || map.en;
-        document.getElementById('activeLangFlag').innerHTML = info.flag;
-        document.getElementById('activeLangCode').textContent = info.code;
+        const flagEl = document.getElementById('activeLangFlag');
+        const codeEl = document.getElementById('activeLangCode');
+        if (flagEl) flagEl.innerHTML = info.flag;
+        if (codeEl) codeEl.textContent = info.code;
+
         document.querySelectorAll('.lang-option').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.lang === lang);
         });
@@ -636,39 +655,59 @@
         const host = window.location.hostname;
         if (val) {
           document.cookie = `googtrans=${val}; path=/`;
-          if (host && host !== 'localhost') {
+          if (host && host !== 'localhost' && host !== '127.0.0.1') {
             document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
           }
         } else {
           document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-          if (host && host !== 'localhost') {
-            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
+          if (host && host !== 'localhost' && host !== '127.0.0.1') {
+            document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
           }
+        }
+      }
+
+      function triggerGoogleTranslateCombo(lang, retries = 10) {
+        const selectEl = document.querySelector('.goog-te-combo');
+        if (selectEl) {
+          selectEl.value = lang;
+          selectEl.dispatchEvent(new Event('change'));
+        } else if (retries > 0) {
+          setTimeout(() => triggerGoogleTranslateCombo(lang, retries - 1), 300);
+        } else if (window.location.protocol !== 'file:') {
+          window.location.reload();
+        } else {
+          alert("Language translate live website (shivmitra.in) ya localhost server par kaam karega!");
         }
       }
 
       function changeSiteLanguage(lang) {
         localStorage.setItem('shiv_site_lang', lang);
         updateLangButtonUI(lang);
-        document.getElementById('langMenuPopup').classList.remove('open');
-        setGoogTransCookie(lang);
+        const popup = document.getElementById('langMenuPopup');
+        if (popup) popup.style.display = 'none';
 
-        const selectEl = document.querySelector('.goog-te-combo');
-        if (selectEl) {
-          selectEl.value = lang;
-          selectEl.dispatchEvent(new Event('change'));
+        setGoogTransCookie(lang);
+        if (lang === 'en') {
+          const selectEl = document.querySelector('.goog-te-combo');
+          if (selectEl && selectEl.value !== 'en') {
+            selectEl.value = 'en';
+            selectEl.dispatchEvent(new Event('change'));
+          } else if (window.location.protocol !== 'file:') {
+            window.location.reload();
+          }
         } else {
-          window.location.reload();
+          triggerGoogleTranslateCombo(lang);
         }
       }
 
-      (function initSavedLanguage() {
+      document.addEventListener('DOMContentLoaded', function () {
         const saved = localStorage.getItem('shiv_site_lang') || 'en';
         updateLangButtonUI(saved);
         if (saved !== 'en') {
           setGoogTransCookie(saved);
+          triggerGoogleTranslateCombo(saved);
         }
-      })();
+      });
     </script>
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
