@@ -3,8 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Government, Bank & Citizen Forms Directory - ShivMitra.in</title>
+    <title>All Government, Bank & Citizen Forms Directory (Free PDF Download) - ShivMitra.in</title>
+    <meta name="description" content="Download free printable Government & Bank forms in PDF format on ShivMitra.in — Aadhaar Card, PAN Form 49A, Ration Card, Income & Caste Certificate, Bank Account Opening, KYC, Loan & RTO forms.">
+    <meta name="keywords" content="Sarkari Forms PDF, Bank KYC Form PDF, SBI Account Opening Form, PAN Card Form 49A, Aadhaar Update Form, Income Certificate Form Gujarat, ShivMitra.in">
+    <link rel="canonical" href="https://shivmitra.in/forms.html">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- SEO & Google Rich Snippet FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are all Government and Bank forms on ShivMitra.in completely free to download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, all citizen service forms, government application forms, and bank KYC/account opening forms listed in the ShivMitra.in Forms Directory are 100% free to download in printable PDF format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which documents are required with Bank Account Opening and KYC forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For Bank Account Opening, Re-KYC, or Loan forms, applicants generally need self-attested copies of Aadhaar Card, PAN Card (or Form 60), two recent passport-size photographs, and an address proof."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I print and fill out downloaded government or bank PDF forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Print the downloaded PDF on clean A4-size white paper, fill all details in CAPITAL BLOCK LETTERS using a black or blue ballpoint pen, avoid overwriting, and attach self-attested supporting documents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I submit Income, Caste, or Non-Creamy Layer certificate forms in Gujarat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Completed certificate forms along with Talati/Mamlatdar verification documents, ration card, and income/caste proofs can be submitted at your nearest Jan Seva Kendra, Mamlatdar Office, or Gram Panchayat Digital Seva portal."
+          }
+        }
+      ]
+    }
+    </script>
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background: #f1f5f9; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; }
@@ -24,14 +70,14 @@
         /* Hero Banner */
         .hero {
             background: linear-gradient(120deg, #0d9488 0%, #0f2942 100%);
-            color: white; padding: 42px 20px 48px; text-align: center;
+            color: white; padding: 40px 20px 46px; text-align: center;
         }
-        .hero h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; }
-        .hero p { font-size: 0.9rem; color: #e2e8f0; max-width: 620px; margin: 0 auto 22px; line-height: 1.5; }
+        .hero h1 { font-size: 1.78rem; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+        .hero p { font-size: 0.92rem; color: #e2e8f0; max-width: 720px; margin: 0 auto 22px; line-height: 1.55; }
 
         /* Search + Dropdown Filter Bar */
         .filter-bar-wrap {
-            max-width: 820px; margin: 0 auto; display: grid;
+            max-width: 840px; margin: 0 auto; display: grid;
             grid-template-columns: 1.3fr 1fr; gap: 12px;
         }
         .filter-bar-wrap input, .filter-bar-wrap select {
@@ -42,14 +88,31 @@
         .filter-bar-wrap select { font-weight: 700; cursor: pointer; }
 
         /* Main Container */
-        .container { max-width: 1020px; width: 100%; margin: 26px auto 40px; padding: 0 18px; flex: 1; }
+        .container { max-width: 1040px; width: 100%; margin: 24px auto 44px; padding: 0 18px; flex: 1; }
 
-        .pills-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+        /* Quick Category Chips */
+        .quick-chips-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+        }
+        .chips-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .q-chip {
+            background: white; border: 1px solid #cbd5e1; color: #334155;
+            padding: 7px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; transition: all 0.16s ease;
+        }
+        .q-chip:hover { border-color: #0d9488; color: #0f766e; }
+        .q-chip.active { background: #0f2942; color: white; border-color: #0f2942; }
+
         .count-pill {
             background: #0d9488; color: white; padding: 7px 15px; border-radius: 20px;
             font-size: 0.82rem; font-weight: 800;
         }
 
+        /* AdSense Dynamic Slot Box */
+        .ad-slot-wrap { display: none; margin: 16px 0; text-align: center; overflow: hidden; }
+
+        /* Forms Table */
         .table-card {
             background: white; border-radius: 10px; overflow: hidden;
             box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;
@@ -75,6 +138,61 @@
         }
         .btn-download:hover { background: #15803d; }
 
+        /* High-Value Editorial Guide & Checklist Section */
+        .guide-section {
+            background: white; border-radius: 12px; padding: 26px 28px; margin-top: 28px;
+            border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        }
+        .guide-section h2 {
+            color: #0f2942; font-size: 1.25rem; font-weight: 800; margin-bottom: 10px;
+            padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+        }
+        .guide-section p {
+            color: #334155; font-size: 0.92rem; line-height: 1.65; margin-bottom: 14px;
+        }
+        .guide-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0;
+        }
+        .guide-box {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px;
+        }
+        .guide-box.bank-box { border-left: 4px solid #1d4ed8; background: #eff6ff; }
+        .guide-box.govt-box { border-left: 4px solid #0d9488; background: #f0fdfa; }
+        .guide-box h3 { font-size: 1rem; color: #0f2942; margin-bottom: 10px; font-weight: 800; }
+        .guide-box ul { padding-left: 18px; color: #1e293b; font-size: 0.88rem; line-height: 1.6; }
+        .guide-box li { margin-bottom: 6px; }
+
+        .steps-banner {
+            background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308;
+            padding: 15px 18px; border-radius: 8px; margin-top: 14px;
+        }
+        .steps-banner h4 { color: #854d0e; font-size: 0.95rem; margin-bottom: 6px; }
+        .steps-banner ol { padding-left: 18px; color: #334155; font-size: 0.88rem; line-height: 1.6; }
+
+        /* FAQ Accordion */
+        .faq-card {
+            background: white; border-radius: 12px; padding: 24px 28px; margin-top: 22px;
+            border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        }
+        .faq-card h2 {
+            color: #0f2942; font-size: 1.2rem; font-weight: 800; margin-bottom: 14px;
+        }
+        details.faq-item {
+            border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px;
+            background: #f8fafc; overflow: hidden;
+        }
+        details.faq-item summary {
+            padding: 13px 16px; font-weight: 700; font-size: 0.92rem; color: #0f2942;
+            cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+        }
+        details.faq-item summary::-webkit-details-marker { display: none; }
+        details.faq-item summary::after { content: "+"; font-size: 1.2rem; color: #0d9488; font-weight: 800; }
+        details.faq-item[open] summary::after { content: "−"; }
+        details.faq-item p {
+            padding: 0 16px 14px; font-size: 0.88rem; color: #334155; line-height: 1.6;
+            border-top: 1px solid #e2e8f0; padding-top: 10px; background: white;
+        }
+
         /* Footer */
         footer {
             background: #0b1f33; color: #cbd5e1; text-align: center;
@@ -86,9 +204,11 @@
         .footer-social { margin: 12px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
         .footer-social a { padding: 6px 14px; border-radius: 5px; color: #fff; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
 
-        @media (max-width: 700px) {
+        @media (max-width: 768px) {
             .filter-bar-wrap { grid-template-columns: 1fr; }
+            .guide-grid { grid-template-columns: 1fr; }
             th:nth-child(3), td:nth-child(3) { display: none; }
+            .guide-section, .faq-card { padding: 20px 16px; }
         }
     </style>
 </head>
@@ -107,10 +227,10 @@
 
     <section class="hero">
         <h1>All Government, Bank & Citizen Forms Directory</h1>
-        <p>Download printable Aadhaar, PAN, Ration Card, Income/Caste Certificate & Bank KYC Forms in 1-Click.</p>
+        <p>Download verified, printable PDF forms for Aadhaar Card, PAN Card (49A), Ration Card, Income & Caste Certificates, RTO Driving Licence, and Bank Account Opening / KYC in one click.</p>
         <div class="filter-bar-wrap">
-            <input type="text" id="formSearchInput" placeholder="Search form (e.g., Aadhaar, PAN 49A, Income Certificate)..." oninput="filterAndRenderForms()">
-            <select id="formCategoryDropdown" onchange="filterAndRenderForms()">
+            <input type="text" id="formSearchInput" placeholder="Search form (e.g., Aadhaar, PAN 49A, SBI KYC, Income Certificate)..." oninput="filterAndRenderForms()">
+            <select id="formCategoryDropdown" onchange="syncChipsWithDropdown(); filterAndRenderForms();">
                 <option value="ALL">All Form Categories (Show All)</option>
                 <option value="Aadhaar Card Forms">Aadhaar Card Forms</option>
                 <option value="PAN Card Forms">PAN Card Forms</option>
@@ -127,10 +247,23 @@
     </section>
 
     <main class="container">
-        <div class="pills-row">
+        <!-- AdSense Header Slot (Auto-loads from ads.json) -->
+        <div id="adHeaderContainer" class="ad-slot-wrap"></div>
+
+        <!-- Quick Category Filter Chips + Counter -->
+        <div class="quick-chips-bar">
+            <div class="chips-group" id="quickCategoryChips">
+                <button type="button" class="q-chip active" data-cat="ALL" onclick="selectQuickCategory('ALL', this)">All Forms</button>
+                <button type="button" class="q-chip" data-cat="Bank Account, KYC & Loan Forms" onclick="selectQuickCategory('Bank Account, KYC & Loan Forms', this)">Bank & KYC Forms</button>
+                <button type="button" class="q-chip" data-cat="Aadhaar Card Forms" onclick="selectQuickCategory('Aadhaar Card Forms', this)">Aadhaar Forms</button>
+                <button type="button" class="q-chip" data-cat="PAN Card Forms" onclick="selectQuickCategory('PAN Card Forms', this)">PAN Card Forms</button>
+                <button type="button" class="q-chip" data-cat="Certificates (Caste / Income / Domicile)" onclick="selectQuickCategory('Certificates (Caste / Income / Domicile)', this)">Certificates</button>
+                <button type="button" class="q-chip" data-cat="Ration Card & Civil Supplies" onclick="selectQuickCategory('Ration Card & Civil Supplies', this)">Ration Card</button>
+            </div>
             <span class="count-pill" id="formsCountBadge">All Forms (0)</span>
         </div>
 
+        <!-- Forms Directory Table -->
         <div class="table-card">
             <table>
                 <thead>
@@ -146,6 +279,79 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- AdSense In-Article Slot (Auto-loads from ads.json) -->
+        <div id="adArticleContainer" class="ad-slot-wrap"></div>
+
+        <!-- HIGH-VALUE RESOURCE GUIDE & DOCUMENT CHECKLIST (FOR CITIZENS & ADSENSE VALUE) -->
+        <section class="guide-section">
+            <h2>Complete Guide to Filling Government & Bank Application Forms</h2>
+            <p>
+                <strong>Shiv Online Center (ShivMitra.in)</strong> provides an organized digital repository of essential printable application forms used across India and Gujarat. Whether you are applying for a new savings bank account, updating your bank KYC details, requesting a PAN card correction (Form 49A / CSF), or submitting an application for Income, Caste, Non-Creamy Layer, or Domicile certificates at a Jan Seva Kendra, downloading the latest official PDF format saves time and prevents application rejection.
+            </p>
+
+            <div class="guide-grid">
+                <div class="guide-box bank-box">
+                    <h3>&#127974; Bank Account, KYC & Loan Forms Checklist</h3>
+                    <ul>
+                        <li><strong>Identity & Tax Proof:</strong> Self-attested photocopy of PAN Card (mandatory for regular savings/current accounts and fixed deposits; Form 60 if PAN is unavailable).</li>
+                        <li><strong>Address & Biometric Proof:</strong> Aadhaar Card, Passport, Voter ID, or Driving Licence matching the current residential address.</li>
+                        <li><strong>Photographs & Specimen Signature:</strong> 2 recent passport-size color photographs and consistent signatures across all boxes.</li>
+                        <li><strong>NEFT / RTGS / Cheque Book & Loan Forms:</strong> Double-check the 11-digit IFSC code, account number, and mobile number linked for SMS alerts before submitting at the branch.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-box govt-box">
+                    <h3>&#127963; Sarkari Citizen & Certificate Forms Checklist</h3>
+                    <ul>
+                        <li><strong>Aadhaar & PAN Correction Forms:</strong> Fill spelling, date of birth, or address details strictly as per your supporting Gazette, School Leaving Certificate (LC), or Birth Certificate.</li>
+                        <li><strong>Income & Caste Certificates (Gujarat):</strong> Attach Ration Card copy, Talati-cum-Mantri / Mamlatdar income report, electricity bill, and self-declaration affidavit where required.</li>
+                        <li><strong>Ration Card & Civil Supplies:</strong> Include Aadhaar copies of all family members, marriage/birth certificate for name addition, and surrender certificate for transfer.</li>
+                        <li><strong>RTO & Driving Licence Forms:</strong> Attach Form 1 (Self-Declaration of Physical Fitness) or Form 1A (Medical Certificate for applicants above 40 years / commercial licences).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="steps-banner">
+                <h4>&#9989; 4 Important Rules Before Printing & Submitting Any Form</h4>
+                <ol>
+                    <li><strong>Print on Clean A4 Paper:</strong> Always print downloaded PDF forms at 100% scale on crisp white A4 sheets so barcodes and boxes remain clearly readable.</li>
+                    <li><strong>Use Capital Block Letters:</strong> Fill names, addresses, and email IDs in neat <strong>BLOCK LETTERS</strong> using a black or blue ballpoint pen without overwriting or whitener.</li>
+                    <li><strong>Self-Attest Every Photocopy:</strong> Sign across all attached ID/address photocopies ("Self-Attested") and carry original documents for counter verification.</li>
+                    <li><strong>Collect Acknowledgment Receipt:</strong> After submitting your form at a Bank branch, Post Office, CSC, or Mamlatdar office, always keep the stamped acknowledgment slip for status tracking.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
+        <section class="faq-card">
+            <h2>Frequently Asked Questions (FAQs) — Forms Directory</h2>
+
+            <details class="faq-item" open>
+                <summary>1. Are all Government and Bank forms on ShivMitra.in completely free to download?</summary>
+                <p>Yes. Every citizen service form, government application form, and bank KYC/account opening form listed in the ShivMitra.in Forms Directory is 100% free to download and print without any registration.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>2. Which documents are required with Bank Account Opening and Re-KYC forms?</summary>
+                <p>For Bank Account Opening, Re-KYC, or Loan applications (SBI, Bank of Baroda, HDFC, ICICI, etc.), you generally need self-attested copies of your Aadhaar Card, PAN Card (or Form 60), two recent passport-size photographs, and valid address proof.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>3. Which pen color should I use to fill out official government and bank forms?</summary>
+                <p>Use a standard <strong>black or dark blue ballpoint pen</strong>. Avoid gel pens, fountain pens, or pencils, as ink smudges or faded writing can cause scanning issues at banks and government offices.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>4. Where do I submit Income, Caste, or Non-Creamy Layer certificate forms in Gujarat?</summary>
+                <p>After filling the form and attaching required proofs (Ration Card, Aadhaar, School LC, Talati income report), submit it at your nearest <strong>Jan Seva Kendra, Mamlatdar Office, Taluka Panchayat, or Gram Panchayat (e-Gram)</strong> center.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>5. What if a specific form I need is not listed in the directory yet?</summary>
+                <p>We regularly update the ShivMitra.in Forms Directory with new banking, RTO, scholarship, and citizen forms. You can also send us the form name via our <a href="info.html?page=contact" style="color:#1d4ed8; font-weight:700;">Contact Us</a> page and we will upload it promptly.</p>
+            </details>
+        </section>
     </main>
 
     <footer class="notranslate" translate="no">
@@ -160,14 +366,14 @@
         <div class="footer-social">
             <a id="footerWaGroupLink" href="#" target="_blank" rel="noopener" style="background:#16a34a;">Join WhatsApp Group</a>
             <a id="footerTgLink" href="#" target="_blank" rel="noopener" style="background:#0284c7;">Join Telegram Channel</a>
-            <a id="footerMailLink" href="mailto:support@shivmitra.in" style="background:#334155;">Email: support@shivmitra.in</a>
+            <a id="footerMailLink" href="mailto:shivmitra03@gmail.com" style="background:#334155;">Email: shivmitra03@gmail.com</a>
         </div>
         <div>&copy; 2026 Shiv Online Center (ShivMitra.in) — Official Forms & Citizen Services Portal</div>
     </footer>
 
     <script>
         // =========================================================================
-        // APNE ASLI LINKS AUR EMAIL ID YAHAN PASTE KAREIN (SIRF IN 3 LINES MEIN)
+        // OFFICIAL SOCIAL & EMAIL LINKS
         // =========================================================================
         const WHATSAPP_GROUP_LINK   = "https://chat.whatsapp.com/CQD994D6bTH9Rqpoh8CtO5";
         const TELEGRAM_CHANNEL_LINK = "https://t.me/+4Wt4gq7K_UszMzA1";
@@ -183,7 +389,43 @@
         let allForms = [];
         let highlightedFormId = "";
 
+        function selectQuickCategory(catValue, btnEl) {
+            document.getElementById('formCategoryDropdown').value = catValue;
+            document.querySelectorAll('.q-chip').forEach(c => c.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            filterAndRenderForms();
+        }
+
+        function syncChipsWithDropdown() {
+            const currentVal = document.getElementById('formCategoryDropdown').value;
+            document.querySelectorAll('.q-chip').forEach(c => {
+                c.classList.toggle('active', c.dataset.cat === currentVal);
+            });
+        }
+
+        async function loadAdSlotsConfig() {
+            try {
+                const res = await fetch(`ads.json?t=${Date.now()}`);
+                if (!res.ok) return;
+                const cfg = await res.json();
+                if (cfg.waGroupLink) document.getElementById("footerWaGroupLink").href = cfg.waGroupLink;
+                if (cfg.tgChannelLink) document.getElementById("footerTgLink").href = cfg.tgChannelLink;
+
+                if (cfg.headerAd && cfg.headerAd.trim()) {
+                    const hBox = document.getElementById('adHeaderContainer');
+                    hBox.innerHTML = cfg.headerAd;
+                    hBox.style.display = 'block';
+                }
+                if (cfg.articleAd && cfg.articleAd.trim()) {
+                    const aBox = document.getElementById('adArticleContainer');
+                    aBox.innerHTML = cfg.articleAd;
+                    aBox.style.display = 'block';
+                }
+            } catch (_) {}
+        }
+
         async function loadFormsDirectory() {
+            loadAdSlotsConfig();
             const urlParams = new URLSearchParams(window.location.search);
             const preselectedCat = urlParams.get('cat');
             highlightedFormId = urlParams.get('form') || "";
@@ -193,6 +435,7 @@
                 for (let opt of dropdown.options) {
                     if (opt.value.toLowerCase() === preselectedCat.toLowerCase()) {
                         dropdown.value = opt.value;
+                        syncChipsWithDropdown();
                         break;
                     }
                 }
@@ -225,7 +468,6 @@
                 return matchCat && matchText;
             });
 
-            // Bring clicked form from homepage to the very top
             if (highlightedFormId) {
                 filtered.sort((a, b) => (String(a.id) === String(highlightedFormId) ? -1 : String(b.id) === String(highlightedFormId) ? 1 : 0));
             }
@@ -262,190 +504,173 @@
     </script>
 
     <!-- Floating Auto-Translate Switcher (EN / GU / HI) -->
-<style>
-  /* Google Translate ki top ugly bar aur tooltip ko hide rakhne ke liye */
-  .goog-te-banner-frame.skiptranslate,
-  iframe.skiptranslate,
-  #goog-gt-tt,
-  .goog-te-balloon-frame {
-    display: none !important;
-  }
-  body {
-    top: 0px !important;
-  }
-  .goog-text-highlight {
-    background-color: transparent !important;
-    box-shadow: none !important;
-  }
-
-  /* Bottom-Left Floating Language Switcher */
-  #shivLangWidget {
-    position: fixed !important;
-    bottom: 20px !important;
-    left: 20px !important;
-    z-index: 2147483647 !important;
-    display: block !important;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-  }
-  .lang-main-btn {
-    background: #ffffff;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 8px 13px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .lang-main-btn:hover {
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
-  }
-  .lang-menu-popup {
-    display: none;
-    position: absolute;
-    bottom: 46px;
-    left: 0;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    min-width: 165px;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
-    overflow: hidden;
-  }
-  .lang-menu-popup.open {
-    display: block;
-  }
-  .lang-option {
-    width: 100%;
-    background: none;
-    border: none;
-    border-bottom: 1px solid #f1f5f9;
-    padding: 10px 14px;
-    text-align: left;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #1e293b;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-  }
-  .lang-option:last-child {
-    border-bottom: none;
-  }
-  .lang-option:hover,
-  .lang-option.active {
-    background: #eff6ff;
-    color: #1d4ed8;
-  }
-</style>
-
-<div id="google_translate_element" style="display:none;"></div>
-
-<div id="shivLangWidget" class="notranslate" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
-  <div class="lang-menu-popup" id="langMenuPopup">
-    <button type="button" class="lang-option" data-lang="en" onclick="changeSiteLanguage('en')">
-      <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
-      <span>English (EN)</span>
-    </button>
-    <button type="button" class="lang-option" data-lang="gu" onclick="changeSiteLanguage('gu')">
-      <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
-      <span>ગુજરાતી (GU)</span>
-    </button>
-    <button type="button" class="lang-option" data-lang="hi" onclick="changeSiteLanguage('hi')">
-      <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
-      <span>हिन्दी (HI)</span>
-    </button>
-  </div>
-
-  <button type="button" class="lang-main-btn" id="langToggleBtn" onclick="toggleLangMenu(event)">
-    <span id="activeLangFlag" style="display:inline-flex; align-items:center;"></span>
-    <span id="activeLangCode">EN</span>
-    <span style="font-size:0.75rem; color:#475569;">&#9650;</span>
-  </button>
-</div>
-
-<script>
-  function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-      pageLanguage: 'en',
-      includedLanguages: 'en,gu,hi',
-      autoDisplay: false
-    }, 'google_translate_element');
-  }
-
-  function toggleLangMenu(e) {
-    e.stopPropagation();
-    document.getElementById('langMenuPopup').classList.toggle('open');
-  }
-
-  document.addEventListener('click', function () {
-    const popup = document.getElementById('langMenuPopup');
-    if (popup) popup.classList.remove('open');
-  });
-
-  function updateLangButtonUI(lang) {
-    const ukSvg = '<svg width="24" height="16" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
-    const inSvg = '<svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>';
-
-    const map = {
-      en: { flag: ukSvg, code: 'EN' },
-      gu: { flag: inSvg, code: 'GU' },
-      hi: { flag: inSvg, code: 'HI' }
-    };
-    const info = map[lang] || map.en;
-    document.getElementById('activeLangFlag').innerHTML = info.flag;
-    document.getElementById('activeLangCode').textContent = info.code;
-    document.querySelectorAll('.lang-option').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.lang === lang);
-    });
-  }
-
-  function setGoogTransCookie(lang) {
-    const val = lang === 'en' ? '' : `/en/${lang}`;
-    const host = window.location.hostname;
-    if (val) {
-      document.cookie = `googtrans=${val}; path=/`;
-      if (host && host !== 'localhost') {
-        document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
+    <style>
+      .goog-te-banner-frame.skiptranslate,
+      iframe.skiptranslate,
+      #goog-gt-tt,
+      .goog-te-balloon-frame {
+        display: none !important;
       }
-    } else {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      if (host && host !== 'localhost') {
-        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
+      body { top: 0px !important; }
+      .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
+
+      #shivLangWidget {
+        position: fixed !important;
+        bottom: 20px !important;
+        left: 20px !important;
+        z-index: 2147483647 !important;
+        display: block !important;
+        font-family: 'Segoe UI', system-ui, sans-serif;
       }
-    }
-  }
+      .lang-main-btn {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px 13px;
+        font-size: 0.92rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .lang-main-btn:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25); }
+      .lang-menu-popup {
+        display: none;
+        position: absolute;
+        bottom: 46px;
+        left: 0;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        min-width: 165px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+        overflow: hidden;
+      }
+      .lang-menu-popup.open { display: block; }
+      .lang-option {
+        width: 100%;
+        background: none;
+        border: none;
+        border-bottom: 1px solid #f1f5f9;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .lang-option:last-child { border-bottom: none; }
+      .lang-option:hover, .lang-option.active { background: #eff6ff; color: #1d4ed8; }
+    </style>
 
-  function changeSiteLanguage(lang) {
-    localStorage.setItem('shiv_site_lang', lang);
-    updateLangButtonUI(lang);
-    document.getElementById('langMenuPopup').classList.remove('open');
-    setGoogTransCookie(lang);
+    <div id="google_translate_element" style="display:none;"></div>
 
-    const selectEl = document.querySelector('.goog-te-combo');
-    if (selectEl) {
-      selectEl.value = lang;
-      selectEl.dispatchEvent(new Event('change'));
-    } else {
-      window.location.reload();
-    }
-  }
+    <div id="shivLangWidget" class="notranslate" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
+      <div class="lang-menu-popup" id="langMenuPopup">
+        <button type="button" class="lang-option" data-lang="en" onclick="changeSiteLanguage('en')">
+          <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
+          <span>English (EN)</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="gu" onclick="changeSiteLanguage('gu')">
+          <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
+          <span>ગુજરાતી (GU)</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="hi" onclick="changeSiteLanguage('hi')">
+          <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
+          <span>हिन्दी (HI)</span>
+        </button>
+      </div>
 
-  (function initSavedLanguage() {
-    const saved = localStorage.getItem('shiv_site_lang') || 'en';
-    updateLangButtonUI(saved);
-    if (saved !== 'en') {
-      setGoogTransCookie(saved);
-    }
-  })();
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+      <button type="button" class="lang-main-btn" id="langToggleBtn" onclick="toggleLangMenu(event)">
+        <span id="activeLangFlag" style="display:inline-flex; align-items:center;"></span>
+        <span id="activeLangCode">EN</span>
+        <span style="font-size:0.75rem; color:#475569;">&#9650;</span>
+      </button>
+    </div>
+
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,gu,hi',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+
+      function toggleLangMenu(e) {
+        e.stopPropagation();
+        document.getElementById('langMenuPopup').classList.toggle('open');
+      }
+
+      document.addEventListener('click', function () {
+        const popup = document.getElementById('langMenuPopup');
+        if (popup) popup.classList.remove('open');
+      });
+
+      function updateLangButtonUI(lang) {
+        const ukSvg = '<svg width="24" height="16" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
+        const inSvg = '<svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>';
+
+        const map = {
+          en: { flag: ukSvg, code: 'EN' },
+          gu: { flag: inSvg, code: 'GU' },
+          hi: { flag: inSvg, code: 'HI' }
+        };
+        const info = map[lang] || map.en;
+        document.getElementById('activeLangFlag').innerHTML = info.flag;
+        document.getElementById('activeLangCode').textContent = info.code;
+        document.querySelectorAll('.lang-option').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+      }
+
+      function setGoogTransCookie(lang) {
+        const val = lang === 'en' ? '' : `/en/${lang}`;
+        const host = window.location.hostname;
+        if (val) {
+          document.cookie = `googtrans=${val}; path=/`;
+          if (host && host !== 'localhost') {
+            document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
+          }
+        } else {
+          document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+          if (host && host !== 'localhost') {
+            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
+          }
+        }
+      }
+
+      function changeSiteLanguage(lang) {
+        localStorage.setItem('shiv_site_lang', lang);
+        updateLangButtonUI(lang);
+        document.getElementById('langMenuPopup').classList.remove('open');
+        setGoogTransCookie(lang);
+
+        const selectEl = document.querySelector('.goog-te-combo');
+        if (selectEl) {
+          selectEl.value = lang;
+          selectEl.dispatchEvent(new Event('change'));
+        } else {
+          window.location.reload();
+        }
+      }
+
+      (function initSavedLanguage() {
+        const saved = localStorage.getItem('shiv_site_lang') || 'en';
+        updateLangButtonUI(saved);
+        if (saved !== 'en') {
+          setGoogTransCookie(saved);
+        }
+      })();
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>
