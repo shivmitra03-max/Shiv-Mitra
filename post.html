@@ -356,6 +356,14 @@
 
       // Post render hote hi saare tables ko mobile scrollable box mein wrap karein
       wrapTablesForMobileScroll(document.getElementById("articleBodyContent"));
+
+      // Saare external official links par automatic target="_blank" aur rel="nofollow noopener" lagayein
+      container.querySelectorAll("a[href^='http']").forEach(link => {
+        if (!link.href.includes(window.location.hostname)) {
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "nofollow noopener noreferrer");
+        }
+      });
     } catch (e) {
       container.innerHTML = `<p>Unable to load post details. Please refresh the page.</p>`;
     }
