@@ -1018,35 +1018,61 @@
         </div>
     </div>
 
-    <!-- SOCIAL SHARE PREVIEW MODAL (WHATSAPP + TELEGRAM + SHARE BOTH) -->
-    <div id="waShareModal" class="modal-overlay">
-    <div class="wa-share-card" style="max-width:440px; text-align:center; overflow:hidden;">
-        <div class="modal-top-bar" style="background:#16a34a; border-bottom:3px solid #15803d;">
-            <strong>&#9989; Website Upload Status</strong>
-            <button type="button" class="btn-sm btn-del" onclick="closeWaShareModal()">&#10005;</button>
-        </div>
-        <div style="padding:28px 22px; background:#f0fdf4;">
-            <div style="width:64px; height:64px; background:#16a34a; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 14px; box-shadow:0 4px 12px rgba(22,163,74,0.35);">
-                &#10004;
+   <!-- 1. UPLOAD SUCCESS POPUP (PUBLISH KE BAAD DIKHEGA) -->
+    <div id="uploadSuccessModal" class="modal-overlay">
+        <div class="wa-share-card" style="max-width:440px; text-align:center; overflow:hidden;">
+            <div class="modal-top-bar" style="background:#16a34a; border-bottom:3px solid #15803d;">
+                <strong>&#9989; Website Upload Status</strong>
+                <button type="button" class="btn-sm btn-del" onclick="document.getElementById('uploadSuccessModal').style.display='none'">&#10005;</button>
             </div>
-            <h3 style="color:#15803d; font-size:1.35rem; font-weight:800; margin-bottom:8px;">
-                Successfully Uploaded to Website!
-            </h3>
-            <p style="color:#166534; font-size:0.92rem; line-height:1.5; margin-bottom:20px;">
-                Aapki post safaltapoorvak <strong>ShivMitra.in</strong> par live upload ho gayi hai.
-            </p>
-            <button type="button" onclick="closeWaShareModal()" style="background:#16a34a; color:#fff; border:none; padding:11px 28px; border-radius:8px; font-size:0.95rem; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(22,163,74,0.3);">
-                OK, Done
-            </button>
-            <!-- Hidden elements to prevent JS null errors -->
-            <div style="display:none;">
-                <div id="waBannerPreviewWrap"></div>
-                <textarea id="waMessagePreview"></textarea>
-                <p id="waShareHint"></p>
+            <div style="padding:28px 22px; background:#f0fdf4;">
+                <div style="width:64px; height:64px; background:#16a34a; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 14px; box-shadow:0 4px 12px rgba(22,163,74,0.35);">
+                    &#10004;
+                </div>
+                <h3 style="color:#15803d; font-size:1.35rem; font-weight:800; margin-bottom:8px;">
+                    Successfully Uploaded to Website!
+                </h3>
+                <p style="color:#166534; font-size:0.92rem; line-height:1.5; margin-bottom:20px;">
+                    Aapki post safaltapoorvak <strong>ShivMitra.in</strong> par live upload ho gayi hai.
+                </p>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <button type="button" onclick="document.getElementById('uploadSuccessModal').style.display='none'" style="background:#16a34a; color:#fff; border:none; padding:11px 24px; border-radius:8px; font-size:0.95rem; font-weight:700; cursor:pointer;">
+                        OK, Done
+                    </button>
+                    <button type="button" onclick="document.getElementById('uploadSuccessModal').style.display='none'; openWaShareModal(activeSharePost, 'MODAL');" style="background:#0f2942; color:#fff; border:none; padding:11px 20px; border-radius:8px; font-size:0.9rem; font-weight:700; cursor:pointer;">
+                        &#128242; Share Now (WA / TG)
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-</div>
+
+    <!-- 2. SOCIAL SHARE PREVIEW MODAL (WA / TG / BOTH BUTTONS KE LIYE) -->
+    <div id="waShareModal" class="modal-overlay">
+        <div class="wa-share-card">
+            <div class="modal-top-bar">
+                <strong id="waModalHeading">&#128242; Social Share Preview (WhatsApp & Telegram)</strong>
+                <button type="button" class="btn-sm btn-del" onclick="closeWaShareModal()">&#10005; Close</button>
+            </div>
+            <div style="padding:18px 20px;">
+                <div id="waBannerPreviewWrap" style="margin-bottom:10px; text-align:center;"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <label style="font-size:0.82rem; font-weight:700; color:#0f2942;">Edit Share Message Before Sending:</label>
+                    <button type="button" class="btn-sm" style="background:#e2e8f0; color:#0f172a;" onclick="resetSharePreviewText()">&#8635; Reset Text</button>
+                </div>
+                <textarea id="waMessagePreview" class="wa-preview-box"></textarea>
+                <p id="waShareHint" style="font-size:0.76rem; color:#64748b; margin-top:6px;">
+                    Direct apply/PDF links hidden — users will visit ShivMitra.in for full details.
+                </p>
+                <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+                    <button type="button" class="btn-wa" id="modalBtnWa" style="flex:1;" onclick="shareToWhatsApp()">&#128172; WhatsApp Share</button>
+                    <button type="button" class="btn-tg" id="modalBtnTg" style="flex:1;" onclick="shareToTelegram()">&#9992; Telegram Share</button>
+                    <button type="button" class="btn-both" id="modalBtnBoth" style="flex:1;" onclick="shareToBothSocial()">&#128640; Share Both</button>
+                    <button type="button" class="btn-sm" style="background:#334155; color:#fff; padding:11px 14px;" onclick="copyWaMessage()">&#128203; Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script>
         const SITE_DOMAIN = "https://shivmitra.in";
 
@@ -1249,11 +1275,15 @@
                const staticPages = ["", "forms.html", "info.html?page=about", "info.html?page=contact", "info.html?page=privacy", "info.html?page=disclaimer", "info.html?page=terms"];
 
                 const urls = staticPages.map(sp => {
-                    const loc = sp ? `${SITE_DOMAIN}/${sp}` : SITE_DOMAIN;
-                    return `  <url><loc>${loc}</loc><lastmod>${todayIso}</lastmod><priority>0.9</priority></url>`;
+                    const loc = sp ? `${SITE_DOMAIN}/${sp}` : `${SITE_DOMAIN}/`;
+                    const prio = sp === "" ? "1.0" : "0.9";
+                    return `  <url><loc>${loc.replace(/&/g, '&amp;')}</loc><lastmod>${todayIso}</lastmod><priority>${prio}</priority></url>`;
                 });
                 livePosts.forEach(p => {
-                    if (p.id) urls.push(`  <url><loc>${getSmartShareUrl(p)}</loc><lastmod>${todayIso}</lastmod><priority>0.8</priority></url>`);
+                    if (p.id) {
+                        const postLoc = getSmartShareUrl(p).replace(/&/g, '&amp;');
+                        urls.push(`  <url><loc>${postLoc}</loc><lastmod>${todayIso}</lastmod><priority>0.8</priority></url>`);
+                    }
                 });
 
                 const xmlStr = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`;
@@ -1303,7 +1333,8 @@
                 document.getElementById('syncStatus').innerText = `(Synced ✔ ${posts.length} items)`;
 
                 if (postForShare) {
-                    openWaShareModal(postForShare);
+                    activeSharePost = postForShare;
+                    document.getElementById('uploadSuccessModal').style.display = 'block';
                 } else {
                     alert("Success! Saved & updated.");
                 }
@@ -1403,19 +1434,7 @@
                 seoTitle, focusKeyword, slug, tags, metaDesc
             };
         }
-
-        async function directPublishJobPost() {
-            const p = getDraftFormObject();
-            if (!p.title || !p.summary || !p.content) {
-                alert("Pehle Post Title, Short Summary aur Full Content bharein!");
-                return;
-            }
-            if (typeof confirmAndPublish === 'function') {
-                await confirmAndPublish();
-            } else if (typeof publishPost === 'function') {
-                await publishPost();
-            }
-        }
+        
 async function savePost() {
             const p = getDraftFormObject();
             if (!p.title || !p.summary || !p.content) {
@@ -1612,10 +1631,50 @@ async function savePost() {
         }
 
        function openWaShareModal(postObj, preferredPlatform = 'MODAL') {
+            if (!postObj) return;
             activeSharePost = postObj;
+
+            const msgBox = document.getElementById('waMessagePreview');
+            if (msgBox) msgBox.value = buildSocialPostMessage(postObj);
+
+            const bannerWrap = document.getElementById('waBannerPreviewWrap');
+            if (bannerWrap) {
+                bannerWrap.innerHTML = postObj.bannerImg
+                    ? `<img src="${postObj.bannerImg}" alt="Poster" style="max-height:130px; border-radius:8px; border:1px solid #cbd5e1;">`
+                    : '';
+            }
+
+            const btnWa = document.getElementById('modalBtnWa');
+            const btnTg = document.getElementById('modalBtnTg');
+            const btnBoth = document.getElementById('modalBtnBoth');
+            const heading = document.getElementById('waModalHeading');
+
+            if (preferredPlatform === 'WA') {
+                heading.innerHTML = '&#128172; WhatsApp Share Preview';
+                btnWa.style.display = 'block';
+                btnTg.style.display = 'none';
+                btnBoth.style.display = 'none';
+            } else if (preferredPlatform === 'TG') {
+                heading.innerHTML = '&#9992; Telegram Share Preview';
+                btnWa.style.display = 'none';
+                btnTg.style.display = 'block';
+                btnBoth.style.display = 'none';
+            } else if (preferredPlatform === 'BOTH') {
+                heading.innerHTML = '&#128640; WhatsApp & Telegram Share Preview';
+                btnWa.style.display = 'block';
+                btnTg.style.display = 'block';
+                btnBoth.style.display = 'block';
+            } else {
+                heading.innerHTML = '&#128242; Social Share Preview (WhatsApp & Telegram)';
+                btnWa.style.display = 'block';
+                btnTg.style.display = 'block';
+                btnBoth.style.display = 'block';
+            }
+
             const modal = document.getElementById('waShareModal');
             if (modal) modal.style.display = 'block';
         }
+
         function resetSharePreviewText() {
             if (!activeSharePost) return;
             document.getElementById('waMessagePreview').value = buildSocialPostMessage(activeSharePost);
