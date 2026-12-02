@@ -647,44 +647,76 @@
 
             <!-- TAB 2: DEDICATED FORMS UPLOAD STUDIO -->
             <div id="tab-forms" class="panel-card tab-section" style="display:none;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:16px;">
-                    <h3 style="border:none; margin:0; padding:0; color:#0d9488;">&#128196; Forms Upload Studio (Fast GitHub /uploads/ Storage)</h3>
-                    <a href="forms.html" target="_blank" class="btn-sm" style="background:#0f2942; color:white; text-decoration:none;">View Forms Directory &#8599;</a>
-                </div>
-                <input type="hidden" id="editFormItemId">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:16px;">
+        <h3 style="border:none; margin:0; padding:0; color:#0d9488;">&#128196; Forms Upload Studio (Fast GitHub /uploads/ Storage)</h3>
+        <a href="forms.html" target="_blank" class="btn-sm" style="background:#0f2942; color:white; text-decoration:none;">View Forms Directory &#8599;</a>
+    </div>
+    <input type="hidden" id="editFormItemId">
 
-                <div class="studio-box">
-                    <h4>1. Select Form Category</h4>
-                    <select id="fmSubCat">
-                        <option value="Aadhaar Card Forms">Aadhaar Card Forms (Enrollment, Update, Address Change)</option>
-                        <option value="PAN Card Forms">PAN Card Forms (Form 49A, Correction, NRI)</option>
-                        <option value="Ration Card & Civil Supplies">Ration Card & Civil Supplies Forms</option>
-                        <option value="Certificates (Caste / Income / Domicile)">Certificates (Caste, Income, Non-Creamy Layer, Domicile)</option>
-                        <option value="Birth, Death & Marriage Registration">Birth, Death & Marriage Registration Forms</option>
-                        <option value="Bank Account, KYC & Loan Forms">Bank Account Opening, KYC, RTGS/NEFT & Loan Forms</option>
-                        <option value="Driving Licence & RTO Forms">Driving Licence & RTO Forms (Form 2, 4, 29, 30)</option>
-                        <option value="Passport & Voter ID Forms">Passport & Voter ID (EPIC) Forms</option>
-                        <option value="Scholarship & Pension Forms">Scholarship, Vrudh Pension & Vidhva Sahay Forms</option>
-                        <option value="Other Forms">Other Miscellaneous Forms</option>
-                    </select>
+    <div class="studio-box">
+        <h4>1. Select Form Section &amp; Category</h4>
+        <select id="fmSubCat">
+            <optgroup label="Bank, KYC &amp; Loan Forms">
+                <option value="Bank Account, KYC &amp; Loan Forms">Bank Account, KYC &amp; Loan Forms</option>
+            </optgroup>
+            <optgroup label="Government &amp; Citizen Forms">
+                <option value="Aadhaar Card Forms">Aadhaar Card Forms</option>
+                <option value="PAN Card Forms">PAN Card Forms</option>
+                <option value="Ration Card &amp; Civil Supplies">Ration Card &amp; Civil Supplies</option>
+                <option value="Certificates (Caste / Income / Domicile)">Certificates (Caste / Income / Domicile)</option>
+                <option value="Birth, Death &amp; Marriage Registration">Birth, Death &amp; Marriage Registration</option>
+                <option value="Driving Licence &amp; RTO Forms">Driving Licence &amp; RTO Forms</option>
+                <option value="Passport &amp; Voter ID Forms">Passport &amp; Voter ID Forms</option>
+                <option value="Scholarship &amp; Pension Forms">Scholarship &amp; Pension Forms</option>
+                <option value="Other Forms">Other Forms</option>
+            </optgroup>
+        </select>
 
-                    <h4>2. Form Title (Only Title Needed)</h4>
-                    <input type="text" id="fmTitle" placeholder="Enter Exact Form Title (e.g., PAN Card Correction Form 49A PDF 2026)">
+        <h4>2. Form Title &amp; Optional Short Note / Required Docs</h4>
+        <input type="text" id="fmTitle" placeholder="Enter Exact Form Title (e.g., SBI / Bank Re-KYC Form or PAN 49A Form)">
+        <input type="text" id="fmReqDocs" placeholder="Optional Required Docs / Note (e.g., Aadhaar, PAN/Form 60, 2 Photos — optional)" style="margin-bottom:0;">
 
-                    <h4>3. Upload Form File (PDF, Word, Excel, JPG, PNG, ZIP — Saved to /uploads/)</h4>
-                    <label class="file-upload-zone" style="border-color:#0d9488; background:#f0fdfa;">
-                        <strong style="color:#0f766e;">&#128228; Click to Upload Form File (.pdf, .doc, .docx, .xls, .xlsx, .jpg, .png, .zip)</strong>
-                        <input type="file" id="fmFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip" style="display:none;" onchange="handleFormFileUpload(event)">
-                    </label>
-                    <div id="fmUploadedChip"></div>
-                    <input type="text" id="fmDirectUrl" placeholder="OR Paste Official Govt Form Direct PDF URL (Auto-filled on upload)">
-                </div>
+        <h4 style="margin-top:12px;">3. Upload Form File (PDF, Word, Excel, JPG, PNG, ZIP — Saved to /uploads/)</h4>
+        <label class="file-upload-zone" style="border-color:#0d9488; background:#f0fdfa;">
+            <strong style="color:#0f766e;">&#128228; Click to Upload Form File (.pdf, .doc, .docx, .xls, .xlsx, .jpg, .png, .zip)</strong>
+            <input type="file" id="fmFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip" style="display:none;" onchange="handleFormFileUpload(event)">
+        </label>
+        <div id="fmUploadedChip"></div>
+        <input type="text" id="fmDirectUrl" oninput="if(this.value.trim()) clearFormFile()" placeholder="OR Paste Official Govt / Bank Form Direct PDF or Drive URL" style="margin-bottom:0;">
 
-                <div style="display:flex; gap:10px;">
-                    <button class="btn-teal" id="publishFormBtn" onclick="saveFormItem()">&#128196; Publish Form to Website</button>
-                    <button id="cancelFormItemBtn" class="btn-sm btn-del" style="display:none; padding:11px 18px;" onclick="resetFormStudio()">Cancel</button>
-                </div>
+        <!-- By-default collapsed guide (opens only on arrow click) -->
+        <div class="admin-guide-box">
+            <button
+                type="button"
+                class="admin-guide-btn"
+                id="adminFormGuideBtn"
+                aria-expanded="false"
+                aria-controls="adminFormGuidePanel"
+                onclick="toggleAdminFormGuide()"
+            >
+                <span>&#128161; Form Upload &amp; Required Documents Guide (Click Arrow to View)</span>
+                <span class="admin-guide-arrow" aria-hidden="true">&#9656;</span>
+            </button>
+            <div class="admin-guide-panel" id="adminFormGuidePanel" hidden>
+                <strong>Upload Rules:</strong>
+                <ul>
+                    <li>File names are auto-cleaned into safe slugs inside <code>uploads/</code> (no spaces or special characters).</li>
+                    <li>If you paste an external PDF or Google Drive link (set to <em>Anyone with the link → Viewer</em>), uploaded file selection clears automatically.</li>
+                </ul>
+                <strong style="display:block; margin-top:8px;">Common Documents Checklist for Users:</strong>
+                <ul>
+                    <li><strong>Government Forms:</strong> Aadhaar, PAN/Form 60, Ration Card, Birth/School LC, or Talati/Mamlatdar income &amp; caste proofs as needed.</li>
+                    <li><strong>Bank, KYC &amp; Loan Forms:</strong> Self-attested ID &amp; address proof, passport photos, IFSC/account details, and income/supporting papers for loans.</li>
+                </ul>
             </div>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+        <button class="btn-teal" id="publishFormBtn" onclick="saveFormItem()">&#128196; Publish Form to Website</button>
+        <button id="cancelFormItemBtn" class="btn-sm btn-del" style="display:none; padding:11px 18px;" onclick="resetFormStudio()">Cancel</button>
+    </div>
+</div>
 
             <!-- TAB 3: DEDICATED ONLINE SERVICE GUIDE STUDIO (1,500-WORD ADSENSE EDITION) -->
 <div id="tab-service" class="panel-card tab-section" style="display:none;">
@@ -1345,29 +1377,36 @@
         }
 
         async function uploadBinaryToGitHubUploads(file) {
-            const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));
-            const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-            const ghPath = `uploads/${safeName}`;
+    const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));
+    const dotIdx = file.name.lastIndexOf('.');
+    const basePart = (dotIdx > 0 ? file.name.slice(0, dotIdx) : file.name)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'form';
+    const extPart = (dotIdx > 0 ? file.name.slice(dotIdx).toLowerCase() : '')
+        .replace(/[^a-z0-9.]/g, '');
+    const safeName = `${basePart}-${Date.now()}${extPart}`;
+    const ghPath = `uploads/${safeName}`;
 
-            const base64Body = await new Promise((resolve, reject) => {
-                const r = new FileReader();
-                r.onload = () => resolve(r.result.split(',')[1]);
-                r.onerror = reject;
-                r.readAsDataURL(file);
-            });
+    const base64Body = await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(',')[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+    });
 
-            const res = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}`, {
-                method: 'PUT',
-                headers: {
-                    'Authorization': `Bearer ${auth.token}`,
-                    'Accept': 'application/vnd.github.v3+json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ message: `Upload file ${safeName}`, content: base64Body })
-            });
-            if (!res.ok) throw new Error("File upload to GitHub /uploads/ failed");
-            return ghPath;
-        }
+    const res = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}`, {
+        method: 'PUT',
+        headers: {
+            'Authorization': `Bearer ${auth.token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: `Upload file ${safeName}`, content: base64Body })
+    });
+    if (!res.ok) throw new Error("File upload to GitHub /uploads/ failed");
+    return ghPath;
+}
 
         /* =========================================================
            1. DEMO PREVIEW MODAL BEFORE PUBLISHING
@@ -2368,50 +2407,84 @@ async function removeDuplicatePosts() {
             }
         }
 
-        function clearFormFile() { uploadedFormFile = null; document.getElementById('fmUploadedChip').innerHTML = ""; }
+        function clearFormFile() {
+    uploadedFormFile = null;
+    const chip = document.getElementById('fmUploadedChip');
+    if (chip) chip.innerHTML = "";
+    const fileInput = document.getElementById('fmFileInput');
+    if (fileInput) fileInput.value = "";
+}
 
-        async function saveFormItem() {
-            const editId = document.getElementById('editFormItemId').value;
-            const subCat = document.getElementById('fmSubCat').value;
-            const title = document.getElementById('fmTitle').value.trim();
-            const directUrl = document.getElementById('fmDirectUrl').value.trim();
+function toggleAdminFormGuide() {
+    const btn = document.getElementById("adminFormGuideBtn");
+    const panel = document.getElementById("adminFormGuidePanel");
+    if (!btn || !panel) return;
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!expanded));
+    panel.hidden = expanded;
+}
 
-            if (!title) return alert("Please enter the Form Title!");
-            if (!uploadedFormFile && !directUrl) return alert("Please upload a Form file OR provide a direct PDF link!");
+async function saveFormItem() {
+    const editId = document.getElementById('editFormItemId').value;
+    const subCat = document.getElementById('fmSubCat').value;
+    const title = document.getElementById('fmTitle').value.trim();
+    const reqDocs = (document.getElementById('fmReqDocs')?.value || "").trim();
+    const directUrl = document.getElementById('fmDirectUrl').value.trim();
 
-            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-            const fileFormatLabel = uploadedFormFile ? uploadedFormFile.ext : "PDF";
-            const fileSizeLabel = uploadedFormFile ? uploadedFormFile.size : "Official Form";
-            const finalUrl = directUrl || (uploadedFormFile ? uploadedFormFile.url : "forms.html");
+    if (!title) return alert("Please enter the Form Title!");
+    if (!uploadedFormFile && !directUrl) return alert("Please upload a Form file OR provide a direct PDF/Drive link!");
 
-            const formPost = {
-                id: editId ? Number(editId) : Date.now(),
-                mainCat: "Forms", subCat, title, date: today,
-                qualification: "All Citizens / Applicants",
-                fileType: fileFormatLabel, fileSize: fileSizeLabel,
-                pdfLink: finalUrl, actionLink: finalUrl,
-                officialSite: "forms.html",
-                summary: `Download official ${title} (${fileFormatLabel}) under ${subCat}.`,
-                content: `<p>Official printable form for <strong>${title}</strong> (${subCat}).</p>`,
-                status: "live"
-            };
+    const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const fileFormatLabel = uploadedFormFile ? uploadedFormFile.ext : "PDF";
+    const fileSizeLabel = uploadedFormFile ? uploadedFormFile.size : "Official Form";
+    const finalUrl = directUrl || (uploadedFormFile ? uploadedFormFile.url : "forms.html");
 
-            const btn = document.getElementById('publishFormBtn');
-            btn.innerText = "Publishing Form..."; btn.disabled = true;
-            if (editId) { const idx = posts.findIndex(x => x.id == editId); if (idx !== -1) posts[idx] = formPost; }
-            else { posts.unshift(formPost); }
-            await pushToGitHub(`Publish Form: ${title}`, formPost);
-            btn.innerText = "📄 Publish Form to Website"; btn.disabled = false;
-            resetFormStudio(); refreshStats(); renderHomeRecent(); renderManageTable();
-        }
+    const formPost = {
+        id: editId ? Number(editId) : Date.now(),
+        mainCat: "Forms",
+        subCat,
+        title,
+        reqDocs,
+        date: today,
+        qualification: "All Citizens / Applicants",
+        fileType: fileFormatLabel,
+        fileSize: fileSizeLabel,
+        pdfLink: finalUrl,
+        actionLink: finalUrl,
+        officialSite: "forms.html",
+        summary: reqDocs
+            ? `${title} (${fileFormatLabel}) under ${subCat}. Required Docs: ${reqDocs}.`
+            : `Download official ${title} (${fileFormatLabel}) under ${subCat}.`,
+        content: `<p>Official printable form for <strong>${title}</strong> (${subCat}).</p>${reqDocs ? `<p><strong>Required Documents:</strong> ${reqDocs}</p>` : ""}`,
+        status: "live"
+    };
 
-        function resetFormStudio() {
-            document.getElementById('editFormItemId').value = "";
-            document.getElementById('fmTitle').value = "";
-            document.getElementById('fmDirectUrl').value = "";
-            clearFormFile();
-            document.getElementById('cancelFormItemBtn').style.display = "none";
-        }
+    const btn = document.getElementById('publishFormBtn');
+    btn.innerText = "Publishing Form...";
+    btn.disabled = true;
+    if (editId) {
+        const idx = posts.findIndex(x => x.id == editId);
+        if (idx !== -1) posts[idx] = formPost;
+    } else {
+        posts.unshift(formPost);
+    }
+    await pushToGitHub(`Publish Form: ${title}`, formPost);
+    btn.innerText = "📄 Publish Form to Website";
+    btn.disabled = false;
+    resetFormStudio();
+    refreshStats();
+    renderHomeRecent();
+    renderManageTable();
+}
+
+function resetFormStudio() {
+    document.getElementById('editFormItemId').value = "";
+    document.getElementById('fmTitle').value = "";
+    if (document.getElementById('fmReqDocs')) document.getElementById('fmReqDocs').value = "";
+    document.getElementById('fmDirectUrl').value = "";
+    clearFormFile();
+    document.getElementById('cancelFormItemBtn').style.display = "none";
+}
 
         async function saveOnlineService(postStatus = 'live') {
             const p = buildServicePostPayload(postStatus);
@@ -2639,6 +2712,9 @@ async function removeDuplicatePosts() {
                 document.getElementById('editFormItemId').value = p.id;
                 document.getElementById('fmSubCat').value = p.subCat;
                 document.getElementById('fmTitle').value = p.title;
+                if (document.getElementById('fmReqDocs')) {
+                    document.getElementById('fmReqDocs').value = p.reqDocs || "";
+                }
                 document.getElementById('fmDirectUrl').value = p.pdfLink || "";
                 document.getElementById('cancelFormItemBtn').style.display = "inline-block";
                 return;
