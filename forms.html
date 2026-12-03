@@ -102,12 +102,15 @@
         /* Main Container */
         .container { max-width: 1080px; width: 100%; margin: 24px auto 44px; padding: 0 18px; flex: 1; }
 
-        /* Quick Category Chips */
+        /* Quick Section Bar: All Forms / Government Forms (with sub-cat dropdown) / Bank Forms (with sub-cat dropdown) */
         .quick-chips-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: flex-start;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
         }
-        .chips-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .chips-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+        .section-filter-box {
+            display: flex; flex-direction: column; gap: 6px;
+        }
         .q-chip {
             background: white; border: 1px solid #cbd5e1; color: #334155;
             padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
@@ -116,28 +119,17 @@
         .q-chip:hover { border-color: #1d4ed8; color: #1e40af; }
         .q-chip.active { background: #0f2942; color: white; border-color: #0f2942; }
 
+        .subcat-dropdown {
+            padding: 7px 11px; border-radius: 8px; border: 1px solid #cbd5e1;
+            background: #ffffff; color: #0f172a; font-size: 0.8rem; font-weight: 600;
+            outline: none; cursor: pointer; min-width: 215px;
+        }
+        .subcat-dropdown:focus { border-color: #1d4ed8; }
+
         .count-pill {
             background: #0f2942; color: white; padding: 7px 15px; border-radius: 20px;
             font-size: 0.82rem; font-weight: 800;
         }
-
-        /* Forms List Dropdown Line Under Section */
-        .forms-list-line {
-            background: white; border: 1px solid #cbd5e1; border-radius: 10px;
-            padding: 11px 14px; margin-bottom: 16px;
-            display: flex; align-items: center; justify-content: space-between;
-            flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-        }
-        .forms-list-label {
-            font-size: 0.84rem; font-weight: 700; color: #0f2942;
-        }
-        .forms-list-select {
-            flex: 1; min-width: 240px; max-width: 560px;
-            padding: 8px 12px; border-radius: 7px; border: 1px solid #94a3b8;
-            background: #f8fafc; color: #0f172a; font-size: 0.84rem; font-weight: 600;
-            outline: none; cursor: pointer;
-        }
-        .forms-list-select:focus { border-color: #1d4ed8; background: #ffffff; }
 
         /* AdSense Dynamic Slot Box */
         .ad-slot-wrap { display: none; margin: 16px 0; text-align: center; overflow: hidden; }
@@ -153,6 +145,9 @@
         td { padding: 13px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: middle; }
         tr:hover td { background: #f8fafc; }
 
+        .desc-title {
+            font-weight: 800; color: #0f172a; font-size: 0.95rem; margin-bottom: 5px;
+        }
         .desc-text {
             font-size: 0.85rem; color: #334155; line-height: 1.52;
         }
@@ -170,7 +165,7 @@
         }
         .btn-download:hover { background: #15803d; }
 
-        /* Desktop (> 768px): Show ONLY Description column */
+        /* Desktop (> 768px): Show Description column */
         @media (min-width: 769px) {
             th:nth-child(1), td:nth-child(1),
             th:nth-child(3), td:nth-child(3) {
@@ -267,7 +262,7 @@
         @media (max-width: 768px) {
             .filter-bar-wrap { grid-template-columns: 1fr; }
             th:nth-child(2), td:nth-child(2) { display: none; }
-            .forms-list-select { max-width: 100%; width: 100%; }
+            .subcat-dropdown { min-width: 190px; width: 100%; }
             th, td { padding: 12px 12px; font-size: 0.85rem; }
             td:first-child { width: auto; word-break: break-word; }
             td:last-child { width: 108px; padding-left: 6px; }
@@ -291,10 +286,10 @@
 
     <section class="hero">
         <h1>Government & Bank Forms Directory</h1>
-        <p>Organized access to printable forms across <strong>All Forms</strong>, <strong>Government Forms</strong>, and <strong>Bank Forms</strong> — complete with form list and document checklists.</p>
+        <p>Organized access to printable forms across <strong>All Forms</strong>, <strong>Government Forms</strong>, and <strong>Bank Forms</strong> — complete with sub-categories and document checklists.</p>
         <div class="filter-bar-wrap">
-            <input type="text" id="formSearchInput" placeholder="Search form (e.g., Bank KYC, Loan, Aadhaar, PAN 49A, Income Certificate)..." oninput="filterAndRenderForms()">
-            <select id="formCategoryDropdown" onchange="syncChipsWithDropdown(); filterAndRenderForms();">
+            <input type="text" id="formSearchInput" placeholder="Search form (Bank KYC, Loan, Aadhaar, PAN, Certificate)..." oninput="filterAndRenderForms()">
+            <select id="formCategoryDropdown" onchange="syncFromMainDropdown(); filterAndRenderForms();">
                 <option value="ALL">All Forms</option>
                 <option value="GROUP:GOV">Government Forms</option>
                 <option value="GROUP:BANK">Bank Forms</option>
@@ -306,22 +301,40 @@
         <!-- AdSense Header Slot (Auto-loads from ads.json) -->
         <div id="adHeaderContainer" class="ad-slot-wrap"></div>
 
-        <!-- Quick Section Filter Chips (All Forms / Government Forms / Bank Forms) -->
+        <!-- Quick Section Filter: All Forms / Government Forms (with dropdown) / Bank Forms (with dropdown) -->
         <div class="quick-chips-bar">
             <div class="chips-group" id="quickCategoryChips">
-                <button type="button" class="q-chip active" data-cat="ALL" onclick="selectQuickCategory('ALL', this)">All Forms</button>
-                <button type="button" class="q-chip" data-cat="GROUP:GOV" onclick="selectQuickCategory('GROUP:GOV', this)">Government Forms</button>
-                <button type="button" class="q-chip" data-cat="GROUP:BANK" onclick="selectQuickCategory('GROUP:BANK', this)">Bank Forms</button>
-            </div>
-            <span class="count-pill" id="formsCountBadge">All Forms (0)</span>
-        </div>
+                <button type="button" class="q-chip active" data-cat="ALL" onclick="selectAllForms(this)">All Forms</button>
 
-        <!-- Line Below Section Showing Available Forms List in Scroll-Down -->
-        <div class="forms-list-line">
-            <label for="formDetailsDropdown" class="forms-list-label">Available Forms List:</label>
-            <select id="formDetailsDropdown" class="forms-list-select" onchange="jumpToSelectedForm(this.value)">
-                <option value="">-- Scroll down to see available forms --</option>
-            </select>
+                <div class="section-filter-box">
+                    <button type="button" class="q-chip" data-cat="GROUP:GOV" onclick="selectGroupSection('GROUP:GOV', this)">Government Forms</button>
+                    <select id="govSubCatDropdown" class="subcat-dropdown" aria-label="Government Form Categories" onchange="onSubCatChange('GOV', this.value)">
+                        <option value="">All Government Categories</option>
+                        <option value="Aadhaar Card Forms">Aadhaar Card Forms</option>
+                        <option value="PAN Card Forms">PAN Card Forms</option>
+                        <option value="Ration Card & Civil Supplies">Ration Card & Civil Supplies</option>
+                        <option value="Certificates (Caste / Income / Domicile)">Certificates (Caste / Income / Domicile)</option>
+                        <option value="Birth, Death & Marriage Registration">Birth, Death & Marriage Registration</option>
+                        <option value="Driving Licence & RTO Forms">Driving Licence & RTO Forms</option>
+                        <option value="Passport & Voter ID Forms">Passport & Voter ID Forms</option>
+                        <option value="Scholarship & Pension Forms">Scholarship & Pension Forms</option>
+                        <option value="Other Forms">Other Forms</option>
+                    </select>
+                </div>
+
+                <div class="section-filter-box">
+                    <button type="button" class="q-chip" data-cat="GROUP:BANK" onclick="selectGroupSection('GROUP:BANK', this)">Bank Forms</button>
+                    <select id="bankSubCatDropdown" class="subcat-dropdown" aria-label="Bank Form Categories" onchange="onSubCatChange('BANK', this.value)">
+                        <option value="">All Bank Categories</option>
+                        <option value="Bank Account, KYC & Loan Forms">Bank Account, KYC & Loan Forms</option>
+                        <option value="Bank Forms">Bank Forms</option>
+                        <option value="KYC Forms">KYC Forms</option>
+                        <option value="Loan Forms">Loan Forms</option>
+                    </select>
+                </div>
+            </div>
+
+            <span class="count-pill" id="formsCountBadge">All Forms (0)</span>
         </div>
 
         <!-- Forms Directory Table -->
@@ -454,6 +467,7 @@
 
         let allForms = [];
         let highlightedFormId = "";
+        let activeSubCat = "";
 
         const BANK_CATS = ["bank account, kyc & loan forms", "bank forms", "kyc forms", "loan forms"];
 
@@ -466,52 +480,53 @@
             return "GOV";
         }
 
-        function selectQuickCategory(catValue, btnEl) {
-            document.getElementById('formCategoryDropdown').value = catValue;
-            document.querySelectorAll('.q-chip').forEach(c => c.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-            highlightedFormId = "";
-            filterAndRenderForms();
-        }
-
-        function syncChipsWithDropdown() {
-            const currentVal = document.getElementById('formCategoryDropdown').value;
+        function setActiveChip(catVal) {
             document.querySelectorAll('.q-chip').forEach(c => {
-                c.classList.toggle('active', c.dataset.cat === currentVal);
+                c.classList.toggle('active', c.dataset.cat === catVal);
             });
-            highlightedFormId = "";
         }
 
-        function populateFormsListDropdown(items) {
-            const sel = document.getElementById('formDetailsDropdown');
-            if (!sel) return;
-            if (!items || items.length === 0) {
-                sel.innerHTML = `<option value="">-- No forms available in this selection --</option>`;
-                return;
-            }
-            const opts = items.map(f => {
-                const secName = classifyFormSection(f) === 'BANK' ? 'Bank Form' : 'Government Form';
-                const catPart = f.subCat ? ` (${f.subCat})` : ` (${secName})`;
-                return `<option value="${f.id}">${f.title}${catPart}</option>`;
-            }).join('');
-            sel.innerHTML = `<option value="">-- Select a form (${items.length} available) --</option>${opts}`;
-            if (highlightedFormId) {
-                sel.value = String(highlightedFormId);
-            }
-        }
-
-        function jumpToSelectedForm(formId) {
-            if (!formId) {
-                highlightedFormId = "";
-                filterAndRenderForms();
-                return;
-            }
-            highlightedFormId = String(formId);
+        function selectAllForms(btnEl) {
+            activeSubCat = "";
+            document.getElementById('govSubCatDropdown').value = "";
+            document.getElementById('bankSubCatDropdown').value = "";
+            document.getElementById('formCategoryDropdown').value = "ALL";
+            setActiveChip("ALL");
             filterAndRenderForms();
-            const targetRow = document.getElementById(`form-row-${formId}`);
-            if (targetRow) {
-                targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function selectGroupSection(groupVal, btnEl) {
+            activeSubCat = "";
+            document.getElementById('formCategoryDropdown').value = groupVal;
+            if (groupVal === "GROUP:GOV") {
+                document.getElementById('bankSubCatDropdown').value = "";
+            } else if (groupVal === "GROUP:BANK") {
+                document.getElementById('govSubCatDropdown').value = "";
             }
+            setActiveChip(groupVal);
+            filterAndRenderForms();
+        }
+
+        function onSubCatChange(sectionType, subVal) {
+            activeSubCat = subVal;
+            if (sectionType === "GOV") {
+                document.getElementById('bankSubCatDropdown').value = "";
+                document.getElementById('formCategoryDropdown').value = "GROUP:GOV";
+                setActiveChip("GROUP:GOV");
+            } else if (sectionType === "BANK") {
+                document.getElementById('govSubCatDropdown').value = "";
+                document.getElementById('formCategoryDropdown').value = "GROUP:BANK";
+                setActiveChip("GROUP:BANK");
+            }
+            filterAndRenderForms();
+        }
+
+        function syncFromMainDropdown() {
+            const currentVal = document.getElementById('formCategoryDropdown').value;
+            activeSubCat = "";
+            document.getElementById('govSubCatDropdown').value = "";
+            document.getElementById('bankSubCatDropdown').value = "";
+            setActiveChip(currentVal);
         }
 
         async function loadAdSlotsConfig() {
@@ -549,12 +564,29 @@
             highlightedFormId = urlParams.get('form') || "";
 
             if (preselectedCat) {
-                const dropdown = document.getElementById('formCategoryDropdown');
-                for (let opt of dropdown.options) {
-                    if (opt.value.toLowerCase() === preselectedCat.toLowerCase()) {
-                        dropdown.value = opt.value;
-                        syncChipsWithDropdown();
-                        break;
+                const govSel = document.getElementById('govSubCatDropdown');
+                const bankSel = document.getElementById('bankSubCatDropdown');
+                const govMatch = Array.from(govSel.options).find(o => o.value && o.value.toLowerCase() === preselectedCat.toLowerCase());
+                const bankMatch = Array.from(bankSel.options).find(o => o.value && o.value.toLowerCase() === preselectedCat.toLowerCase());
+
+                if (govMatch) {
+                    govSel.value = govMatch.value;
+                    activeSubCat = govMatch.value;
+                    document.getElementById('formCategoryDropdown').value = "GROUP:GOV";
+                    setActiveChip("GROUP:GOV");
+                } else if (bankMatch) {
+                    bankSel.value = bankMatch.value;
+                    activeSubCat = bankMatch.value;
+                    document.getElementById('formCategoryDropdown').value = "GROUP:BANK";
+                    setActiveChip("GROUP:BANK");
+                } else {
+                    const mainDrop = document.getElementById('formCategoryDropdown');
+                    for (let opt of mainDrop.options) {
+                        if (opt.value.toLowerCase() === preselectedCat.toLowerCase()) {
+                            mainDrop.value = opt.value;
+                            setActiveChip(opt.value);
+                            break;
+                        }
                     }
                 }
             }
@@ -581,9 +613,13 @@
             let filtered = allForms.filter(f => {
                 const sec = classifyFormSection(f);
                 let matchCat = true;
-                if (selectedCat === 'GROUP:GOV') matchCat = sec === 'GOV';
-                else if (selectedCat === 'GROUP:BANK') matchCat = sec === 'BANK';
-                else if (selectedCat !== 'ALL') matchCat = (f.subCat || '').toLowerCase() === selectedCat.toLowerCase();
+                if (activeSubCat) {
+                    matchCat = (f.subCat || '').toLowerCase() === activeSubCat.toLowerCase();
+                } else if (selectedCat === 'GROUP:GOV') {
+                    matchCat = sec === 'GOV';
+                } else if (selectedCat === 'GROUP:BANK') {
+                    matchCat = sec === 'BANK';
+                }
 
                 const matchText = !query ||
                     (f.title || '').toLowerCase().includes(query) ||
@@ -593,18 +629,18 @@
                 return matchCat && matchText;
             });
 
-            populateFormsListDropdown(filtered);
-
             if (highlightedFormId) {
                 filtered.sort((a, b) => (String(a.id) === String(highlightedFormId) ? -1 : String(b.id) === String(highlightedFormId) ? 1 : 0));
             }
 
-            const labelMap = {
-                'ALL': `All Forms (${filtered.length})`,
-                'GROUP:GOV': `Government Forms (${filtered.length})`,
-                'GROUP:BANK': `Bank Forms (${filtered.length})`
-            };
-            document.getElementById('formsCountBadge').innerText = labelMap[selectedCat] || `All Forms (${filtered.length})`;
+            const badgeLabel = activeSubCat
+                ? `${activeSubCat} (${filtered.length})`
+                : selectedCat === 'GROUP:GOV'
+                    ? `Government Forms (${filtered.length})`
+                    : selectedCat === 'GROUP:BANK'
+                        ? `Bank Forms (${filtered.length})`
+                        : `All Forms (${filtered.length})`;
+            document.getElementById('formsCountBadge').innerText = badgeLabel;
 
             const tbody = document.getElementById('formsTableBody');
             if (filtered.length === 0) {
@@ -626,6 +662,7 @@
                     <tr id="form-row-${f.id}" ${rowStyle}>
                         <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
                         <td>
+                            <div class="desc-title">${f.title}</div>
                             <div class="desc-text">${descText}</div>
                             <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
                         </td>
