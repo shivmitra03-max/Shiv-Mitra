@@ -128,6 +128,13 @@
         .hub-points { list-style: none; font-size: 0.82rem; color: #334155; display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
         .hub-points li::before { content: "• "; font-weight: 800; color: #0f2942; }
 
+        .hub-footer-note {
+            font-size: 0.78rem; color: #475569; line-height: 1.45;
+            background: #f8fafc; border-radius: 7px; padding: 8px 10px;
+        }
+        .hub-footer-note a { color: #0369a1; font-weight: 700; text-decoration: none; }
+        .hub-footer-note a:hover { text-decoration: underline; }
+
         .hub-btn {
             width: 100%; border: none; border-radius: 8px; padding: 10px 12px;
             font-size: 0.84rem; font-weight: 700; cursor: pointer; color: white; transition: opacity 0.16s;
@@ -171,11 +178,10 @@
 
         .cat-badge {
             background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px;
-            font-size: 0.78rem; font-weight: 700; display: inline-block;
+            font-size: 0.76rem; font-weight: 700; display: inline-block; margin-top: 6px;
         }
-        .fmt-badge {
-            background: #ccfbf1; color: #0f766e; padding: 4px 9px; border-radius: 5px;
-            font-size: 0.76rem; font-weight: 800;
+        .desc-text {
+            font-size: 0.82rem; color: #475569; line-height: 1.48;
         }
         .btn-download {
             background: #16a34a; color: white; text-decoration: none; padding: 8px 14px;
@@ -269,15 +275,13 @@
         @media (max-width: 850px) {
             .hub-sections-grid, .guide-grid { grid-template-columns: 1fr; }
         }
-       @media (max-width: 768px) {
+        @media (max-width: 768px) {
             .filter-bar-wrap { grid-template-columns: 1fr; }
-            th:nth-child(3), td:nth-child(3) { display: none; }
-            th, td { padding: 11px 10px; font-size: 0.82rem; }
-            td:first-child { width: 48%; word-break: break-word; }
-            td:nth-child(2) { width: 28%; }
-            td:last-child { width: 24%; padding-left: 6px; }
-            .cat-badge { font-size: 0.7rem; padding: 3px 7px; line-height: 1.3; }
-            .btn-download { padding: 7px 9px; font-size: 0.74rem; gap: 4px; }
+            th:nth-child(2), td:nth-child(2) { display: none; }
+            th, td { padding: 11px 10px; font-size: 0.84rem; }
+            td:first-child { width: auto; word-break: break-word; }
+            td:last-child { width: 106px; padding-left: 6px; }
+            .btn-download { padding: 7px 9px; font-size: 0.76rem; gap: 4px; }
             .guide-section, .faq-card { padding: 20px 16px; }
         }
     </style>
@@ -336,6 +340,9 @@
                         <li>Aadhaar, PAN, Ration & RTO forms</li>
                         <li>Income, Caste & Domicile formats</li>
                     </ul>
+                    <div class="hub-footer-note">
+                        Zaroori jaankari ke liye desktop size mein dekhein ya <a href="#guide-details">neeche guide par click karein</a>.
+                    </div>
                 </div>
                 <button type="button" class="hub-btn" onclick="focusSectionGroup('GROUP:GOV')">Browse Government Forms</button>
             </div>
@@ -352,6 +359,9 @@
                         <li>Account opening, Re-KYC & nomination</li>
                         <li>Loan, IFSC/NEFT & cheque/passbook slips</li>
                     </ul>
+                    <div class="hub-footer-note">
+                        Zaroori jaankari ke liye desktop size mein dekhein ya <a href="#guide-details">neeche guide par click karein</a>.
+                    </div>
                 </div>
                 <button type="button" class="hub-btn" onclick="focusSectionGroup('GROUP:BANK')">Browse Bank & Loan Forms</button>
             </div>
@@ -375,14 +385,13 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Form Title</th>
-                        <th>Section / Category</th>
-                        <th>Format</th>
+                        <th>Title</th>
+                        <th>Description</th>
                         <th style="text-align:right;">Action</th>
                     </tr>
                 </thead>
                 <tbody id="formsTableBody">
-                    <tr><td colspan="4" style="text-align:center; padding:26px; color:#64748b;">Loading forms directory...</td></tr>
+                    <tr><td colspan="3" style="text-align:center; padding:26px; color:#64748b;">Loading forms directory...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -391,7 +400,7 @@
         <div id="adArticleContainer" class="ad-slot-wrap"></div>
 
         <!-- HIGH-VALUE RESOURCE GUIDE & DOCUMENT CHECKLIST -->
-        <section class="guide-section">
+        <section class="guide-section" id="guide-details">
             <h2>Complete Guide: Government & Bank Forms</h2>
             <p>
                 <strong>Shiv Online Center (ShivMitra.in)</strong> organizes essential printable forms across <strong>Government & Citizen</strong> and <strong>Bank, KYC & Loan</strong> categories so applicants can check required documents, prepare accurate details, and submit complete applications without delays.
@@ -600,7 +609,7 @@
                 filterAndRenderForms();
             } catch (err) {
                 document.getElementById('formsTableBody').innerHTML =
-                    `<tr><td colspan="4" style="text-align:center; padding:26px; color:#dc2626;">Unable to load forms. Please open via local server or live domain.</td></tr>`;
+                    `<tr><td colspan="3" style="text-align:center; padding:26px; color:#dc2626;">Unable to load forms. Please open via local server or live domain.</td></tr>`;
             }
         }
 
@@ -618,6 +627,7 @@
                 const matchText = !query ||
                     (f.title || '').toLowerCase().includes(query) ||
                     (f.subCat || '').toLowerCase().includes(query) ||
+                    (f.reqDocs || '').toLowerCase().includes(query) ||
                     sec.toLowerCase().includes(query);
                 return matchCat && matchText;
             });
@@ -635,7 +645,7 @@
 
             const tbody = document.getElementById('formsTableBody');
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:28px; color:#64748b;">No forms found matching your selection.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:28px; color:#64748b;">No forms found matching your selection.</td></tr>`;
                 return;
             }
 
@@ -647,13 +657,22 @@
                 const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
                 const secLabel = classifyFormSection(f) === 'BANK' ? 'Bank & KYC' : 'Government';
                 const docsNote = f.reqDocs
-                    ? `<div style="font-size:0.76rem; color:#475569; margin-top:4px; line-height:1.4;"><strong>Docs:</strong> ${f.reqDocs}</div>`
+                    ? `<div style="font-size:0.78rem; color:#475569; margin-top:4px; line-height:1.4;"><strong>Docs:</strong> ${f.reqDocs}</div>`
                     : "";
+                const descText = f.reqDocs
+                    ? `Required Docs: ${f.reqDocs}`
+                    : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`;
+
                 return `
                     <tr ${rowStyle}>
-                        <td><strong>${f.title}</strong>${docsNote}${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
-                        <td><span class="cat-badge">${secLabel} • ${f.subCat || 'General Form'}</span></td>
-                        <td><span class="fmt-badge">${fmt}${sizeInfo}</span></td>
+                        <td>
+                            <strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}
+                            ${docsNote}
+                            <div><span class="cat-badge">${secLabel} • ${f.subCat || 'General Form'} • ${fmt}</span></div>
+                        </td>
+                        <td>
+                            <div class="desc-text">${descText}</div>
+                        </td>
                         <td style="text-align:right; white-space:nowrap;">
                             <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
                         </td>
