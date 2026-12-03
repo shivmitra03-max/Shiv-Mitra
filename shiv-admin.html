@@ -674,8 +674,8 @@
 
         <h4>2. Form Title &amp; Optional Short Note / Required Docs</h4>
         <input type="text" id="fmTitle" placeholder="Enter Exact Form Title (e.g., SBI / Bank Re-KYC Form or PAN 49A Form)">
-        <input type="text" id="fmReqDocs" placeholder="Optional Required Docs / Note (e.g., Aadhaar, PAN/Form 60, 2 Photos — optional)" style="margin-bottom:0;">
-        <input type="text" id="fmVigat" placeholder="Optional Vigat / Form Details (e.g., Who should apply, purpose, office info — optional)">
+        <input type="text" id="fmReqDocs" placeholder="Optional Required Docs / Note (e.g., Aadhaar, PAN/Form 60, 2 Photos — optional)" style="margin-bottom:8px;">
+        <input type="text" id="fmVigat" placeholder="Optional Vigat / Form Details (e.g., Who should apply, purpose, office info — optional)" style="margin-bottom:0;">
         
         <h4 style="margin-top:12px;">3. Upload Form File (PDF, Word, Excel, JPG, PNG, ZIP — Saved to /uploads/)</h4>
         <label class="file-upload-zone" style="border-color:#0d9488; background:#f0fdfa;">
@@ -2429,6 +2429,7 @@ async function saveFormItem() {
     const editId = document.getElementById('editFormItemId').value;
     const subCat = document.getElementById('fmSubCat').value;
     const title = document.getElementById('fmTitle').value.trim();
+    const vigatVal = (document.getElementById("fmVigat")?.value || "").trim();
     const reqDocs = (document.getElementById('fmReqDocs')?.value || "").trim();
     const directUrl = document.getElementById('fmDirectUrl').value.trim();
 
