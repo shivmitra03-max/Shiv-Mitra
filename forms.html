@@ -145,18 +145,12 @@
         td { padding: 13px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: middle; }
         tr:hover td { background: #f8fafc; }
 
-        .desc-title {
-            font-weight: 800; color: #0f172a; font-size: 0.95rem; margin-bottom: 5px;
-        }
         .desc-text {
             font-size: 0.85rem; color: #334155; line-height: 1.52;
         }
         .desktop-dl-link {
-            display: inline-block; margin-top: 8px; background: #16a34a; color: #ffffff;
-            text-decoration: none; padding: 6px 12px; border-radius: 6px;
-            font-size: 0.78rem; font-weight: 700;
+            display: none;
         }
-        .desktop-dl-link:hover { background: #15803d; }
 
         .btn-download {
             background: #16a34a; color: white; text-decoration: none; padding: 8px 14px;
@@ -164,14 +158,6 @@
             align-items: center; gap: 6px; transition: background 0.18s;
         }
         .btn-download:hover { background: #15803d; }
-
-        /* Desktop (> 768px): Show Description column */
-        @media (min-width: 769px) {
-            th:nth-child(1), td:nth-child(1),
-            th:nth-child(3), td:nth-child(3) {
-                display: none;
-            }
-        }
 
         /* High-Value Editorial Guide & Checklist Section */
         .guide-section {
@@ -662,7 +648,6 @@
                     <tr id="form-row-${f.id}" ${rowStyle}>
                         <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
                         <td>
-                            <div class="desc-title">${f.title}</div>
                             <div class="desc-text">${descText}</div>
                             <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
                         </td>
