@@ -100,7 +100,16 @@
     .bg-navy { background: var(--navy); } .bg-green { background: var(--green); } .bg-blue { background: var(--blue); }
     .bg-orange { background: var(--orange); } .bg-purple { background: var(--purple); } .bg-teal { background: var(--teal); } .bg-amber { background: var(--amber); }
 
-    .cat-list { list-style: none; padding: 8px 14px; flex: 1; }
+    .cat-list {
+      list-style: none; padding: 8px 14px; flex: 1;
+      max-height: 360px; overflow-y: auto; scrollbar-width: thin;
+      scrollbar-color: #94a3b8 #f1f5f9;
+    }
+    .cat-list::-webkit-scrollbar { width: 6px; }
+    .cat-list::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    .cat-list::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+    .cat-list::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
     .cat-list li { padding: 9px 0; border-bottom: 1px dashed #cbd5e1; font-size: 0.91rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .cat-list li:last-child { border-bottom: none; }
     .cat-list a { color: #0f172a; text-decoration: none; font-weight: 600; line-height: 1.4; }
@@ -122,6 +131,7 @@
     }
 
     #filteredSection { display: none; background: #fff; border: 2px solid var(--blue); border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    #filteredResultsList { max-height: 420px; }
     .filter-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
     .sub-pills-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
     .sub-pill {
