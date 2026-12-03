@@ -269,9 +269,15 @@
         @media (max-width: 850px) {
             .hub-sections-grid, .guide-grid { grid-template-columns: 1fr; }
         }
-        @media (max-width: 768px) {
+       @media (max-width: 768px) {
             .filter-bar-wrap { grid-template-columns: 1fr; }
             th:nth-child(3), td:nth-child(3) { display: none; }
+            th, td { padding: 11px 10px; font-size: 0.82rem; }
+            td:first-child { width: 48%; word-break: break-word; }
+            td:nth-child(2) { width: 28%; }
+            td:last-child { width: 24%; padding-left: 6px; }
+            .cat-badge { font-size: 0.7rem; padding: 3px 7px; line-height: 1.3; }
+            .btn-download { padding: 7px 9px; font-size: 0.74rem; gap: 4px; }
             .guide-section, .faq-card { padding: 20px 16px; }
         }
     </style>
@@ -640,13 +646,16 @@
                 const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
                 const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
                 const secLabel = classifyFormSection(f) === 'BANK' ? 'Bank & KYC' : 'Government';
+                const docsNote = f.reqDocs
+                    ? `<div style="font-size:0.76rem; color:#475569; margin-top:4px; line-height:1.4;"><strong>Docs:</strong> ${f.reqDocs}</div>`
+                    : "";
                 return `
                     <tr ${rowStyle}>
-                        <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
+                        <td><strong>${f.title}</strong>${docsNote}${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
                         <td><span class="cat-badge">${secLabel} • ${f.subCat || 'General Form'}</span></td>
                         <td><span class="fmt-badge">${fmt}${sizeInfo}</span></td>
                         <td style="text-align:right; white-space:nowrap;">
-                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download Form</a>
+                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
                         </td>
                     </tr>
                 `;
