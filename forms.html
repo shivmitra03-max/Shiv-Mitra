@@ -737,29 +737,32 @@
                 return;
             }
 
-            tbody.innerHTML = filtered.map(f => {
-                const dlUrl = f.pdfLink || f.actionLink || "#";
-                const fmt = f.fileType || "PDF";
-                const sizeInfo = f.fileSize ? ` • ${f.fileSize}` : "";
-                const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
-                const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
-                const descText = f.reqDocs
-                    ? `Required Docs: ${f.reqDocs}`
-                    : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`;
+           tbody.innerHTML = filtered.map(f => {
+    const dlUrl = f.pdfLink || f.actionLink || "#";
+    const fmt = f.fileType || "PDF";
+    const sizeInfo = f.fileSize ? ` • ${f.fileSize}` : "";
+    const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
+    const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
 
-                return `
-                    <tr id="form-row-${f.id}" ${rowStyle}>
-                        <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
-                        <td>
-                            <div class="desc-text">${descText}</div>
-                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
-                        </td>
-                        <td style="text-align:right; white-space:nowrap;">
-                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+    const vigatPart = f.vigat ? `Vigat: ${f.vigat}` : "";
+    const docsPart = f.reqDocs ? `${vigatPart ? " | " : ""}Required Docs: ${f.reqDocs}` : "";
+    const descText = (vigatPart || docsPart)
+        ? `${vigatPart}${docsPart}`
+        : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`;
+
+    return `
+        <tr id="form-row-${f.id}" ${rowStyle}>
+            <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
+            <td>
+                <div class="desc-text">${descText}</div>
+                <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
+            </td>
+            <td style="text-align:right; white-space:nowrap;">
+                <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
+            </td>
+        </tr>
+        `;
+        }).join('');
         }
 
         (function initCollapsibleRules() {
