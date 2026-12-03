@@ -744,11 +744,11 @@
     const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
     const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
 
-    const vigatPart = f.vigat ? `Vigat: ${f.vigat}` : "";
-    const docsPart = f.reqDocs ? `${vigatPart ? " | " : ""}Required Docs: ${f.reqDocs}` : "";
-    const descText = (vigatPart || docsPart)
-        ? `${vigatPart}${docsPart}`
-        : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`;
+    const vigatText = (f.vigat || "").trim();
+    const docsText = (f.reqDocs || "").trim();
+    const descText = (vigatText && docsText)
+        ? `${vigatText} | Required Docs: ${docsText}`
+        : (vigatText || (docsText ? `Required Docs: ${docsText}` : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`));
 
     return `
         <tr id="form-row-${f.id}" ${rowStyle}>
@@ -761,8 +761,8 @@
                 <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
             </td>
         </tr>
-        `;
-        }).join('');
+    `;
+}).join('');
         }
 
         (function initCollapsibleRules() {
