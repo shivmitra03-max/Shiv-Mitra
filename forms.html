@@ -213,9 +213,38 @@
         }
         .btn-download:hover { background: #15803d; }
 
+        /* Pagination Controls */
+        .pagination-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; margin-top: 16px; padding: 10px 14px;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .pagination-info {
+            font-size: 0.85rem; font-weight: 600; color: #475569;
+        }
+        .pagination-buttons {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .page-btn {
+            min-width: 34px; height: 34px; padding: 0 10px;
+            border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+            border-radius: 6px; cursor: pointer; font-size: 0.84rem; font-weight: 700;
+            transition: all 0.15s ease;
+        }
+        .page-btn:hover:not(:disabled) {
+            background: #f1f5f9; border-color: #94a3b8;
+        }
+        .page-btn.active {
+            border-color: #16a34a; color: #16a34a; background: #f0fdf4;
+        }
+        .page-btn:disabled {
+            opacity: 0.45; cursor: not-allowed;
+        }
+
         /* High-Value Editorial Guide & Checklist Section */
         .guide-section {
-            background: white; border-radius: 12px; padding: 26px 28px; margin-top: 28px;
+            background: white; border-radius: 12px; padding: 26px 28px; margin-top: 24px;
             border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
         }
         .guide-section h2 {
@@ -333,6 +362,7 @@
             td:first-child { width: auto; word-break: break-word; }
             td:last-child { width: 108px; padding-left: 6px; }
             .btn-download { padding: 7px 10px; font-size: 0.78rem; gap: 4px; }
+            .pagination-bar { flex-direction: column; align-items: flex-start; padding: 10px 12px; }
             .guide-section, .faq-card { padding: 20px 16px; }
         }
     </style>
@@ -375,7 +405,7 @@
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" id="formSearchInput" placeholder="Search form (KYC, Loan, Aadhaar, PAN)..." oninput="filterAndRenderForms()">
+                <input type="text" id="formSearchInput" placeholder="Search form (KYC, Loan, Aadhaar, PAN)..." oninput="onFormFilterChange()">
             </div>
         </div>
     </section>
@@ -440,6 +470,12 @@
                     <tr><td colspan="3" style="text-align:center; padding:26px; color:#64748b;">Loading forms directory...</td></tr>
                 </tbody>
             </table>
+        </div>
+
+        <!-- Automatic 10-Forms Pagination Bar -->
+        <div id="formsPaginationBar" class="pagination-bar" aria-label="Forms Pagination">
+            <div id="paginationInfo" class="pagination-info"></div>
+            <div id="paginationButtons" class="pagination-buttons"></div>
         </div>
 
         <!-- AdSense In-Article Slot (Auto-loads from ads.json) -->
@@ -548,6 +584,9 @@
         const TELEGRAM_CHANNEL_LINK = "https://t.me/+4Wt4gq7K_UszMzA1";
         const OFFICIAL_EMAIL_ID     = "shivmitra03@gmail.com";
 
+        const FORMS_PER_PAGE = 10;
+        let currentFormPage = 1;
+
         document.getElementById("footerWaGroupLink").href = WHATSAPP_GROUP_LINK;
         document.getElementById("footerTgLink").href = TELEGRAM_CHANNEL_LINK;
         const footerMail = document.getElementById("footerMailLink");
@@ -616,9 +655,15 @@
             });
         }
 
+        function onFormFilterChange() {
+            currentFormPage = 1;
+            filterAndRenderForms();
+        }
+
         function selectAllForms() {
             activeFilterGroup = "ALL";
             activeSubCat = "";
+            currentFormPage = 1;
             highlightActiveDdItem("", "");
             setActiveChip("ALL");
             closeAllSectionDds();
@@ -628,10 +673,50 @@
         function pickSectionOrSubCat(sectionType, subVal) {
             activeFilterGroup = sectionType === "BANK" ? "GROUP:BANK" : "GROUP:GOV";
             activeSubCat = subVal || "";
+            currentFormPage = 1;
             setActiveChip(activeFilterGroup);
             highlightActiveDdItem(sectionType, activeSubCat);
             closeAllSectionDds();
             filterAndRenderForms();
+        }
+
+        function renderPaginationControls(totalItems, totalPages) {
+            const infoEl = document.getElementById("paginationInfo");
+            const btnsEl = document.getElementById("paginationButtons");
+            if (!infoEl || !btnsEl) return;
+
+            if (totalItems === 0) {
+                infoEl.textContent = "Showing 0 entries";
+                btnsEl.innerHTML = "";
+                return;
+            }
+
+            const startIdx = (currentFormPage - 1) * FORMS_PER_PAGE + 1;
+            const endIdx = Math.min(currentFormPage * FORMS_PER_PAGE, totalItems);
+            infoEl.textContent = `Showing ${startIdx}-${endIdx} of ${totalItems} entries`;
+
+            if (totalPages <= 1) {
+                btnsEl.innerHTML = "";
+                return;
+            }
+
+            let html = `<button type="button" class="page-btn" onclick="goToFormPage(${currentFormPage - 1})" ${currentFormPage === 1 ? "disabled" : ""}>&lt;</button>`;
+
+            for (let p = 1; p <= totalPages; p++) {
+                const activeClass = p === currentFormPage ? "active" : "";
+                html += `<button type="button" class="page-btn ${activeClass}" onclick="goToFormPage(${p})">${p}</button>`;
+            }
+
+            html += `<button type="button" class="page-btn" onclick="goToFormPage(${currentFormPage + 1})" ${currentFormPage === totalPages ? "disabled" : ""}>&gt;</button>`;
+            btnsEl.innerHTML = html;
+        }
+
+        function goToFormPage(pageNum, shouldScroll = true) {
+            currentFormPage = pageNum;
+            filterAndRenderForms();
+            if (shouldScroll) {
+                document.getElementById("formsDirectoryTableCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
         }
 
         async function loadAdSlotsConfig() {
@@ -691,6 +776,7 @@
                 );
                 filterAndRenderForms();
             } catch (err) {
+                renderPaginationControls(0, 1);
                 document.getElementById('formsTableBody').innerHTML =
                     `<tr><td colspan="3" style="text-align:center; padding:26px; color:#dc2626;">Unable to load forms. Please open via local server or live domain.</td></tr>`;
             }
@@ -713,6 +799,7 @@
                 const matchText = !query ||
                     (f.title || '').toLowerCase().includes(query) ||
                     (f.subCat || '').toLowerCase().includes(query) ||
+                    (f.vigat || '').toLowerCase().includes(query) ||
                     (f.reqDocs || '').toLowerCase().includes(query) ||
                     sec.toLowerCase().includes(query);
                 return matchCat && matchText;
@@ -733,36 +820,48 @@
 
             const tbody = document.getElementById('formsTableBody');
             if (filtered.length === 0) {
+                renderPaginationControls(0, 1);
                 tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:28px; color:#64748b;">No forms found matching your selection.</td></tr>`;
                 return;
             }
 
-           tbody.innerHTML = filtered.map(f => {
-    const dlUrl = f.pdfLink || f.actionLink || "#";
-    const fmt = f.fileType || "PDF";
-    const sizeInfo = f.fileSize ? ` • ${f.fileSize}` : "";
-    const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
-    const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
+            const totalItems = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / FORMS_PER_PAGE));
+            if (currentFormPage > totalPages) {
+                currentFormPage = totalPages;
+            }
 
-    const vigatText = (f.vigat || "").trim();
-    const docsText = (f.reqDocs || "").trim();
-    const descText = (vigatText && docsText)
-        ? `${vigatText} | Required Docs: ${docsText}`
-        : (vigatText || (docsText ? `Required Docs: ${docsText}` : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`));
+            const startIndex = (currentFormPage - 1) * FORMS_PER_PAGE;
+            const pagedForms = filtered.slice(startIndex, startIndex + FORMS_PER_PAGE);
 
-    return `
-        <tr id="form-row-${f.id}" ${rowStyle}>
-            <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
-            <td>
-                <div class="desc-text">${descText}</div>
-                <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
-            </td>
-            <td style="text-align:right; white-space:nowrap;">
-                <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
-            </td>
-        </tr>
-    `;
-}).join('');
+            renderPaginationControls(totalItems, totalPages);
+
+            tbody.innerHTML = pagedForms.map(f => {
+                const dlUrl = f.pdfLink || f.actionLink || "#";
+                const fmt = f.fileType || "PDF";
+                const sizeInfo = f.fileSize ? ` • ${f.fileSize}` : "";
+                const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
+                const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
+
+                const vigatText = (f.vigat || "").trim();
+                const docsText = (f.reqDocs || "").trim();
+                const descText = (vigatText && docsText)
+                    ? `${vigatText} | Required Docs: ${docsText}`
+                    : (vigatText || (docsText ? `Required Docs: ${docsText}` : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`));
+
+                return `
+                    <tr id="form-row-${f.id}" ${rowStyle}>
+                        <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
+                        <td>
+                            <div class="desc-text">${descText}</div>
+                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
+                        </td>
+                        <td style="text-align:right; white-space:nowrap;">
+                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         (function initCollapsibleRules() {
