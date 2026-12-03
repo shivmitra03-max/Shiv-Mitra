@@ -40,7 +40,7 @@
           "name": "Which documents are required with Bank Account Opening, Re-KYC, and Loan forms?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For Bank Account Opening, Re-KYC, or Loan forms, applicants generally need self-attested copies of Aadhaar Card, PAN Card (or Form 60), passport-size photographs, income/address proof, and applicable bank KYC details."
+            "text": "For Bank Account Opening, Re-KYC, or Loan forms, applicants generally need self-attested copies of Aadhaar Card, PAN Card (or Form 60), passport-size photographs, address proof, and applicable bank KYC details."
           }
         },
         {
@@ -102,56 +102,15 @@
         /* Main Container */
         .container { max-width: 1080px; width: 100%; margin: 24px auto 44px; padding: 0 18px; flex: 1; }
 
-        /* Dedicated Hub Sections: Government & Bank */
-        .hub-sections-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 22px;
-        }
-        .hub-card {
-            background: white; border-radius: 12px; padding: 20px;
-            border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-            display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-        }
-        .hub-card.gov-hub { border-top: 4px solid #0d9488; }
-        .hub-card.bank-hub { border-top: 4px solid #1d4ed8; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%); }
-
-        .hub-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .hub-tag {
-            font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
-            padding: 3px 9px; border-radius: 999px;
-        }
-        .gov-hub .hub-tag { background: #ccfbf1; color: #0f766e; }
-        .bank-hub .hub-tag { background: #dbeafe; color: #1e40af; }
-
-        .hub-count { font-size: 0.8rem; font-weight: 800; color: #475569; }
-        .hub-card h2 { font-size: 1.08rem; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
-        .hub-card p { font-size: 0.85rem; color: #475569; line-height: 1.5; }
-        .hub-points { list-style: none; font-size: 0.82rem; color: #334155; display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
-        .hub-points li::before { content: "• "; font-weight: 800; color: #0f2942; }
-
-        .hub-footer-note {
-            font-size: 0.78rem; color: #475569; line-height: 1.45;
-            background: #f8fafc; border-radius: 7px; padding: 8px 10px; margin-top: 8px;
-        }
-        .hub-footer-note a { color: #0369a1; font-weight: 700; text-decoration: none; }
-        .hub-footer-note a:hover { text-decoration: underline; }
-
-        .hub-btn {
-            width: 100%; border: none; border-radius: 8px; padding: 10px 12px;
-            font-size: 0.84rem; font-weight: 700; cursor: pointer; color: white; transition: opacity 0.16s;
-        }
-        .hub-btn:hover { opacity: 0.92; }
-        .gov-hub .hub-btn { background: #0d9488; }
-        .bank-hub .hub-btn { background: #1d4ed8; }
-
         /* Quick Category Chips */
         .quick-chips-bar {
             display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
         }
         .chips-group { display: flex; gap: 8px; flex-wrap: wrap; }
         .q-chip {
             background: white; border: 1px solid #cbd5e1; color: #334155;
-            padding: 7px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+            padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
             cursor: pointer; transition: all 0.16s ease;
         }
         .q-chip:hover { border-color: #1d4ed8; color: #1e40af; }
@@ -161,6 +120,24 @@
             background: #0f2942; color: white; padding: 7px 15px; border-radius: 20px;
             font-size: 0.82rem; font-weight: 800;
         }
+
+        /* Forms List Dropdown Line Under Section */
+        .forms-list-line {
+            background: white; border: 1px solid #cbd5e1; border-radius: 10px;
+            padding: 11px 14px; margin-bottom: 16px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .forms-list-label {
+            font-size: 0.84rem; font-weight: 700; color: #0f2942;
+        }
+        .forms-list-select {
+            flex: 1; min-width: 240px; max-width: 560px;
+            padding: 8px 12px; border-radius: 7px; border: 1px solid #94a3b8;
+            background: #f8fafc; color: #0f172a; font-size: 0.84rem; font-weight: 600;
+            outline: none; cursor: pointer;
+        }
+        .forms-list-select:focus { border-color: #1d4ed8; background: #ffffff; }
 
         /* AdSense Dynamic Slot Box */
         .ad-slot-wrap { display: none; margin: 16px 0; text-align: center; overflow: hidden; }
@@ -284,12 +261,13 @@
         .footer-social a { padding: 6px 14px; border-radius: 5px; color: #fff; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
 
         @media (max-width: 850px) {
-            .hub-sections-grid, .guide-grid { grid-template-columns: 1fr; }
+            .guide-grid { grid-template-columns: 1fr; }
         }
         /* Mobile (<= 768px): Show ONLY Title and Download button */
         @media (max-width: 768px) {
             .filter-bar-wrap { grid-template-columns: 1fr; }
             th:nth-child(2), td:nth-child(2) { display: none; }
+            .forms-list-select { max-width: 100%; width: 100%; }
             th, td { padding: 12px 12px; font-size: 0.85rem; }
             td:first-child { width: auto; word-break: break-word; }
             td:last-child { width: 108px; padding-left: 6px; }
@@ -313,23 +291,13 @@
 
     <section class="hero">
         <h1>Government & Bank Forms Directory</h1>
-        <p>Organized access to printable forms across <strong>Government & Citizen Services</strong> and <strong>Bank Account, KYC & Loans</strong> — complete with document checklists and filing steps.</p>
+        <p>Organized access to printable forms across <strong>All Forms</strong>, <strong>Government Forms</strong>, and <strong>Bank Forms</strong> — complete with form list and document checklists.</p>
         <div class="filter-bar-wrap">
             <input type="text" id="formSearchInput" placeholder="Search form (e.g., Bank KYC, Loan, Aadhaar, PAN 49A, Income Certificate)..." oninput="filterAndRenderForms()">
             <select id="formCategoryDropdown" onchange="syncChipsWithDropdown(); filterAndRenderForms();">
-                <option value="ALL">All Form Categories (Show All)</option>
-                <option value="GROUP:BANK">--- Bank, KYC & Loan Forms ---</option>
-                <option value="Bank Account, KYC & Loan Forms">Bank Account, KYC & Loan Forms</option>
-                <option value="GROUP:GOV">--- Government & Citizen Forms ---</option>
-                <option value="Aadhaar Card Forms">Aadhaar Card Forms</option>
-                <option value="PAN Card Forms">PAN Card Forms</option>
-                <option value="Ration Card & Civil Supplies">Ration Card & Civil Supplies</option>
-                <option value="Certificates (Caste / Income / Domicile)">Certificates (Caste / Income / Domicile)</option>
-                <option value="Birth, Death & Marriage Registration">Birth, Death & Marriage Registration</option>
-                <option value="Driving Licence & RTO Forms">Driving Licence & RTO Forms</option>
-                <option value="Passport & Voter ID Forms">Passport & Voter ID Forms</option>
-                <option value="Scholarship & Pension Forms">Scholarship & Pension Forms</option>
-                <option value="Other Forms">Other Forms</option>
+                <option value="ALL">All Forms</option>
+                <option value="GROUP:GOV">Government Forms</option>
+                <option value="GROUP:BANK">Bank Forms</option>
             </select>
         </div>
     </section>
@@ -338,58 +306,22 @@
         <!-- AdSense Header Slot (Auto-loads from ads.json) -->
         <div id="adHeaderContainer" class="ad-slot-wrap"></div>
 
-        <!-- Dedicated Sections: Government Forms & Bank Forms -->
-        <section class="hub-sections-grid" aria-label="Form Sections by Type">
-            <div class="hub-card gov-hub">
-                <div>
-                    <div class="hub-top">
-                        <span class="hub-tag">Government Section</span>
-                        <span class="hub-count" id="govCountText">0 Forms</span>
-                    </div>
-                    <h2>Government & Citizen Forms</h2>
-                    <p>Official public service formats for Aadhaar, PAN (49A/CSF), Ration Card, Income/Caste certificates, and RTO applications.</p>
-                    <ul class="hub-points">
-                        <li>Aadhaar, PAN, Ration & RTO forms</li>
-                        <li>Income, Caste & Domicile formats</li>
-                    </ul>
-                    <div class="hub-footer-note">
-                        For full details, view on desktop or <a href="#guide-details">click the guide below</a>.
-                    </div>
-                </div>
-                <button type="button" class="hub-btn" onclick="focusSectionGroup('GROUP:GOV')">Browse Government Forms</button>
-            </div>
-
-            <div class="hub-card bank-hub">
-                <div>
-                    <div class="hub-top">
-                        <span class="hub-tag">Banking & Finance</span>
-                        <span class="hub-count" id="bankCountText">0 Forms</span>
-                    </div>
-                    <h2>Bank, KYC & Loan Forms</h2>
-                    <p>Dedicated banking section for savings/current account opening, Re-KYC updates, NEFT/RTGS, and personal/business loan requests.</p>
-                    <ul class="hub-points">
-                        <li>Account opening, Re-KYC & nomination</li>
-                        <li>Loan, IFSC/NEFT & cheque/passbook slips</li>
-                    </ul>
-                    <div class="hub-footer-note">
-                        For full details, view on desktop or <a href="#guide-details">click the guide below</a>.
-                    </div>
-                </div>
-                <button type="button" class="hub-btn" onclick="focusSectionGroup('GROUP:BANK')">Browse Bank & Loan Forms</button>
-            </div>
-        </section>
-
-        <!-- Quick Category Filter Chips + Counter -->
+        <!-- Quick Section Filter Chips (All Forms / Government Forms / Bank Forms) -->
         <div class="quick-chips-bar">
             <div class="chips-group" id="quickCategoryChips">
                 <button type="button" class="q-chip active" data-cat="ALL" onclick="selectQuickCategory('ALL', this)">All Forms</button>
                 <button type="button" class="q-chip" data-cat="GROUP:GOV" onclick="selectQuickCategory('GROUP:GOV', this)">Government Forms</button>
-                <button type="button" class="q-chip" data-cat="GROUP:BANK" onclick="selectQuickCategory('GROUP:BANK', this)">Bank & KYC Forms</button>
-                <button type="button" class="q-chip" data-cat="Aadhaar Card Forms" onclick="selectQuickCategory('Aadhaar Card Forms', this)">Aadhaar</button>
-                <button type="button" class="q-chip" data-cat="PAN Card Forms" onclick="selectQuickCategory('PAN Card Forms', this)">PAN 49A</button>
-                <button type="button" class="q-chip" data-cat="Certificates (Caste / Income / Domicile)" onclick="selectQuickCategory('Certificates (Caste / Income / Domicile)', this)">Certificates</button>
+                <button type="button" class="q-chip" data-cat="GROUP:BANK" onclick="selectQuickCategory('GROUP:BANK', this)">Bank Forms</button>
             </div>
             <span class="count-pill" id="formsCountBadge">All Forms (0)</span>
+        </div>
+
+        <!-- Line Below Section Showing Available Forms List in Scroll-Down -->
+        <div class="forms-list-line">
+            <label for="formDetailsDropdown" class="forms-list-label">Available Forms List:</label>
+            <select id="formDetailsDropdown" class="forms-list-select" onchange="jumpToSelectedForm(this.value)">
+                <option value="">-- Scroll down to see available forms --</option>
+            </select>
         </div>
 
         <!-- Forms Directory Table -->
@@ -415,7 +347,7 @@
         <section class="guide-section" id="guide-details">
             <h2>Complete Guide: Government & Bank Forms</h2>
             <p>
-                <strong>Shiv Online Center (ShivMitra.in)</strong> organizes essential printable forms across <strong>Government & Citizen</strong> and <strong>Bank, KYC & Loan</strong> categories so applicants can check required documents, prepare accurate details, and submit complete applications without delays.
+                <strong>Shiv Online Center (ShivMitra.in)</strong> organizes essential printable forms across <strong>Government Forms</strong> and <strong>Bank Forms</strong> so applicants can check required documents, prepare accurate details, and submit complete applications without delays.
             </p>
 
             <div class="guide-grid">
@@ -534,26 +466,11 @@
             return "GOV";
         }
 
-        function updateSectionCounts() {
-            const govCount = allForms.filter(f => classifyFormSection(f) === "GOV").length;
-            const bankCount = allForms.filter(f => classifyFormSection(f) === "BANK").length;
-
-            document.getElementById("govCountText").textContent = `${govCount} ${govCount === 1 ? "Form" : "Forms"}`;
-            document.getElementById("bankCountText").textContent = `${bankCount} ${bankCount === 1 ? "Form" : "Forms"}`;
-        }
-
-        function focusSectionGroup(groupVal) {
-            const dropdown = document.getElementById('formCategoryDropdown');
-            dropdown.value = groupVal;
-            syncChipsWithDropdown();
-            filterAndRenderForms();
-            document.getElementById('formsDirectoryTableCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
         function selectQuickCategory(catValue, btnEl) {
             document.getElementById('formCategoryDropdown').value = catValue;
             document.querySelectorAll('.q-chip').forEach(c => c.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
+            highlightedFormId = "";
             filterAndRenderForms();
         }
 
@@ -562,6 +479,39 @@
             document.querySelectorAll('.q-chip').forEach(c => {
                 c.classList.toggle('active', c.dataset.cat === currentVal);
             });
+            highlightedFormId = "";
+        }
+
+        function populateFormsListDropdown(items) {
+            const sel = document.getElementById('formDetailsDropdown');
+            if (!sel) return;
+            if (!items || items.length === 0) {
+                sel.innerHTML = `<option value="">-- No forms available in this selection --</option>`;
+                return;
+            }
+            const opts = items.map(f => {
+                const secName = classifyFormSection(f) === 'BANK' ? 'Bank Form' : 'Government Form';
+                const catPart = f.subCat ? ` (${f.subCat})` : ` (${secName})`;
+                return `<option value="${f.id}">${f.title}${catPart}</option>`;
+            }).join('');
+            sel.innerHTML = `<option value="">-- Select a form (${items.length} available) --</option>${opts}`;
+            if (highlightedFormId) {
+                sel.value = String(highlightedFormId);
+            }
+        }
+
+        function jumpToSelectedForm(formId) {
+            if (!formId) {
+                highlightedFormId = "";
+                filterAndRenderForms();
+                return;
+            }
+            highlightedFormId = String(formId);
+            filterAndRenderForms();
+            const targetRow = document.getElementById(`form-row-${formId}`);
+            if (targetRow) {
+                targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         }
 
         async function loadAdSlotsConfig() {
@@ -617,7 +567,6 @@
                     item.status !== 'draft' &&
                     (item.mainCat === 'Forms' || (item.subCat && item.subCat.toLowerCase().includes('form')))
                 );
-                updateSectionCounts();
                 filterAndRenderForms();
             } catch (err) {
                 document.getElementById('formsTableBody').innerHTML =
@@ -644,6 +593,8 @@
                 return matchCat && matchText;
             });
 
+            populateFormsListDropdown(filtered);
+
             if (highlightedFormId) {
                 filtered.sort((a, b) => (String(a.id) === String(highlightedFormId) ? -1 : String(b.id) === String(highlightedFormId) ? 1 : 0));
             }
@@ -651,9 +602,9 @@
             const labelMap = {
                 'ALL': `All Forms (${filtered.length})`,
                 'GROUP:GOV': `Government Forms (${filtered.length})`,
-                'GROUP:BANK': `Bank, KYC & Loan Forms (${filtered.length})`
+                'GROUP:BANK': `Bank Forms (${filtered.length})`
             };
-            document.getElementById('formsCountBadge').innerText = labelMap[selectedCat] || `${selectedCat} (${filtered.length})`;
+            document.getElementById('formsCountBadge').innerText = labelMap[selectedCat] || `All Forms (${filtered.length})`;
 
             const tbody = document.getElementById('formsTableBody');
             if (filtered.length === 0) {
@@ -672,7 +623,7 @@
                     : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`;
 
                 return `
-                    <tr ${rowStyle}>
+                    <tr id="form-row-${f.id}" ${rowStyle}>
                         <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
                         <td>
                             <div class="desc-text">${descText}</div>
