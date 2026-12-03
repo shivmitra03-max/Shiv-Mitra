@@ -130,7 +130,7 @@
 
         .hub-footer-note {
             font-size: 0.78rem; color: #475569; line-height: 1.45;
-            background: #f8fafc; border-radius: 7px; padding: 8px 10px;
+            background: #f8fafc; border-radius: 7px; padding: 8px 10px; margin-top: 8px;
         }
         .hub-footer-note a { color: #0369a1; font-weight: 700; text-decoration: none; }
         .hub-footer-note a:hover { text-decoration: underline; }
@@ -176,19 +176,30 @@
         td { padding: 13px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: middle; }
         tr:hover td { background: #f8fafc; }
 
-        .cat-badge {
-            background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px;
-            font-size: 0.76rem; font-weight: 700; display: inline-block; margin-top: 6px;
-        }
         .desc-text {
-            font-size: 0.82rem; color: #475569; line-height: 1.48;
+            font-size: 0.85rem; color: #334155; line-height: 1.52;
         }
+        .desktop-dl-link {
+            display: inline-block; margin-top: 8px; background: #16a34a; color: #ffffff;
+            text-decoration: none; padding: 6px 12px; border-radius: 6px;
+            font-size: 0.78rem; font-weight: 700;
+        }
+        .desktop-dl-link:hover { background: #15803d; }
+
         .btn-download {
             background: #16a34a; color: white; text-decoration: none; padding: 8px 14px;
             border-radius: 6px; font-size: 0.82rem; font-weight: 700; display: inline-flex;
             align-items: center; gap: 6px; transition: background 0.18s;
         }
         .btn-download:hover { background: #15803d; }
+
+        /* Desktop (> 768px): Show ONLY Description column */
+        @media (min-width: 769px) {
+            th:nth-child(1), td:nth-child(1),
+            th:nth-child(3), td:nth-child(3) {
+                display: none;
+            }
+        }
 
         /* High-Value Editorial Guide & Checklist Section */
         .guide-section {
@@ -275,13 +286,14 @@
         @media (max-width: 850px) {
             .hub-sections-grid, .guide-grid { grid-template-columns: 1fr; }
         }
+        /* Mobile (<= 768px): Show ONLY Title and Download button */
         @media (max-width: 768px) {
             .filter-bar-wrap { grid-template-columns: 1fr; }
             th:nth-child(2), td:nth-child(2) { display: none; }
-            th, td { padding: 11px 10px; font-size: 0.84rem; }
+            th, td { padding: 12px 12px; font-size: 0.85rem; }
             td:first-child { width: auto; word-break: break-word; }
-            td:last-child { width: 106px; padding-left: 6px; }
-            .btn-download { padding: 7px 9px; font-size: 0.76rem; gap: 4px; }
+            td:last-child { width: 108px; padding-left: 6px; }
+            .btn-download { padding: 7px 10px; font-size: 0.78rem; gap: 4px; }
             .guide-section, .faq-card { padding: 20px 16px; }
         }
     </style>
@@ -341,7 +353,7 @@
                         <li>Income, Caste & Domicile formats</li>
                     </ul>
                     <div class="hub-footer-note">
-                        Zaroori jaankari ke liye desktop size mein dekhein ya <a href="#guide-details">neeche guide par click karein</a>.
+                        For full details, view on desktop or <a href="#guide-details">click the guide below</a>.
                     </div>
                 </div>
                 <button type="button" class="hub-btn" onclick="focusSectionGroup('GROUP:GOV')">Browse Government Forms</button>
@@ -360,7 +372,7 @@
                         <li>Loan, IFSC/NEFT & cheque/passbook slips</li>
                     </ul>
                     <div class="hub-footer-note">
-                        Zaroori jaankari ke liye desktop size mein dekhein ya <a href="#guide-details">neeche guide par click karein</a>.
+                        For full details, view on desktop or <a href="#guide-details">click the guide below</a>.
                     </div>
                 </div>
                 <button type="button" class="hub-btn" onclick="focusSectionGroup('GROUP:BANK')">Browse Bank & Loan Forms</button>
@@ -655,23 +667,16 @@
                 const sizeInfo = f.fileSize ? ` • ${f.fileSize}` : "";
                 const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
                 const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
-                const secLabel = classifyFormSection(f) === 'BANK' ? 'Bank & KYC' : 'Government';
-                const docsNote = f.reqDocs
-                    ? `<div style="font-size:0.78rem; color:#475569; margin-top:4px; line-height:1.4;"><strong>Docs:</strong> ${f.reqDocs}</div>`
-                    : "";
                 const descText = f.reqDocs
                     ? `Required Docs: ${f.reqDocs}`
                     : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`;
 
                 return `
                     <tr ${rowStyle}>
-                        <td>
-                            <strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}
-                            ${docsNote}
-                            <div><span class="cat-badge">${secLabel} • ${f.subCat || 'General Form'} • ${fmt}</span></div>
-                        </td>
+                        <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
                         <td>
                             <div class="desc-text">${descText}</div>
+                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
                         </td>
                         <td style="text-align:right; white-space:nowrap;">
                             <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
