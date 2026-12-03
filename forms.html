@@ -743,9 +743,13 @@
                 const sizeInfo = f.fileSize ? ` • ${f.fileSize}` : "";
                 const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
                 const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
-                const descText = f.reqDocs
-                    ? `Required Docs: ${f.reqDocs}`
-                    : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`;
+                const whoText = f.whoApply
+                    ? `Who Should Apply: ${f.whoApply}`
+                    : "Who Should Apply: Gujarat VNT/DNT applicants seeking a state caste certificate.";
+                const docsPart = f.reqDocs
+                    ? ` | Required Docs: ${f.reqDocs}`
+                    : "";
+                const descText = `${whoText}${docsPart}`;
 
                 return `
                     <tr id="form-row-${f.id}" ${rowStyle}>
