@@ -573,10 +573,13 @@
       fillBox("listOnlineServices", CAT_BUCKETS.ONLINE_SERVICES, "Online Citizen Service Guides coming soon.");
       fillBox("listForms", CAT_BUCKETS.FORMS, "Downloadable Bank & Govt Forms coming soon.");
     } catch (err) {
-      console.error("Error loading posts.json:", err);
+      console.error("Error loading posts:", err);
+      ["listSarkari", "listCallLetter", "listBankPrivate", "listYojana", "listOnlineServices", "listForms"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">Updates temporarily unavailable. Please refresh.</li>`;
+      });
     }
   }
-
   function openCategoryView(bucketKey, subFilter = "ALL") {
     document.querySelectorAll(".nav-item.open").forEach(el => el.classList.remove("open"));
     const names = {
