@@ -1306,7 +1306,7 @@
             try {
                 const livePosts = posts.filter(p => p.status !== 'draft' && p.mainCat !== 'Legal Format');
                 const todayIso = new Date().toISOString().split('T')[0];
-               const staticPages = ["", "forms.html", "info.html?page=about", "info.html?page=contact", "info.html?page=privacy", "info.html?page=disclaimer", "info.html?page=terms"];
+                const staticPages = ["", "forms.html", "info.html?page=about", "info.html?page=contact", "info.html?page=privacy", "info.html?page=disclaimer", "info.html?page=terms"];
 
                 const urls = staticPages.map(sp => {
                     const loc = sp ? `${SITE_DOMAIN}/${sp}` : `${SITE_DOMAIN}/`;
@@ -1330,6 +1330,43 @@
                 const body = { message: "Auto-update sitemap.xml", content: btoa(unescape(encodeURIComponent(xmlStr))) };
                 if (sha) body.sha = sha;
                 await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/sitemap.xml`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+            } catch (_) {}
+        }
+
+        async function updatePostsIndexJson() {
+            const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));
+            if (!auth) return;
+            try {
+                const indexData = posts.map(p => {
+                    const item = {
+                        id: p.id,
+                        title: p.title,
+                        mainCat: p.mainCat,
+                        subCat: p.subCat,
+                        date: p.date,
+                        status: p.status || 'live'
+                    };
+                    ['slug', 'bannerImg', 'summary', 'qualification', 'lastDate', 'examDate', 'price', 'fileType'].forEach(k => {
+                        if (p[k] !== undefined && p[k] !== "") item[k] = p[k];
+                    });
+                    return item;
+                });
+
+                let sha = "";
+                const chk = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/posts-index.json?t=${Date.now()}`, {
+                    headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (chk.ok) sha = (await chk.json()).sha || "";
+
+                const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(indexData, null, 2))));
+                const body = { message: "Auto-update posts-index.json", content: encoded };
+                if (sha) body.sha = sha;
+
+                await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/posts-index.json`, {
                     method: 'PUT',
                     headers: { 'Authorization': `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
                     body: JSON.stringify(body)
@@ -1363,6 +1400,7 @@
                 if (!res.ok) throw new Error(result.message || "Update failed");
                 fileSha = result.content.sha;
                 await updateSitemapXml();
+                await updatePostsIndexJson();
                 document.getElementById('syncStatus').style.color = "#15803d";
                 document.getElementById('syncStatus').innerText = `(Synced ✔ ${posts.length} items)`;
 
