@@ -482,6 +482,30 @@
     } catch (_) {}
   }
 
+  async function loadHomePostsIndex() {
+    const bust = `?t=${Date.now()}`;
+    try {
+      const idxRes = await fetch(`posts-index.json${bust}`);
+      if (idxRes.ok) {
+        const idxData = await idxRes.json();
+        if (Array.isArray(idxData) && idxData.length > 0) {
+          return idxData;
+        }
+      }
+    } catch (_) {}
+
+    const fullRes = await fetch(`posts.json${bust}`);
+    if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
+    const fullData = await fullRes.json();
+    return Array.isArray(fullData) ? fullData : [];
+  }
+
+  async function initPortal() {
+    loadAnalyticsAndAds();
+    try {
+      const rawPosts = await loadHomePostsIndex();
+      ALL_LIVE_POSTS = rawPosts.filter(p => p.status === "live" || !p.status);
+      
   async function initPortal() {
     loadAnalyticsAndAds();
     try {
