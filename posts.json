@@ -1,5 +1,524 @@
 [
   {
+    "id": 1796376867452,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "OJAS",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/ojas-jobs",
+    "price": "",
+    "summary": "OJAS — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> OJAS</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "80b684f858029033780114a3c5788ceaa9276476afaeb5be82f3165bfd0e2d6a",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867453,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "GSSSB",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/gsssb",
+    "price": "",
+    "summary": "GSSSB — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> GSSSB</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "5cc0bb722a339cf3b528dc6ed0d918bc13151b0e164bca0c46fcc878428aa5d8",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867454,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Police Jobs",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/police",
+    "price": "",
+    "summary": "Police Jobs — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Police Jobs</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "6d6ccd2f1cb1d1bff227d059688cb209d00d0956893693f9395f1739692de895",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867455,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Teaching Jobs",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/teaching-jobs",
+    "price": "",
+    "summary": "Teaching Jobs — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Teaching Jobs</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "3ca1c4260f689989dae38503577f21c8b2b3af38e034f0624aae4fbedab0175e",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867456,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Engineer Jobs",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/engineer-jobs",
+    "price": "",
+    "summary": "Engineer Jobs — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Engineer Jobs</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "7e0f9c514c2e2c9a14725cacdea6c6259917a9e47f3f7c380e1ab95df3725389",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867457,
+    "mainCat": "Call Letter",
+    "subCat": "Central & Bank Admit Card",
+    "title": "Call Letters",
+    "date": "04 Dec 2026",
+    "actionLink": "https://ojas.gujarat.gov.in/PrintApplForm.aspx?opt=OTMUam2FvAo=",
+    "pdfLink": "",
+    "officialSite": "https://ojas.gujarat.gov.in/PrintApplForm.aspx?opt=OTMUam2FvAo=",
+    "officialLinks": [
+      {
+        "label": "Call Letter Link – 1",
+        "url": "https://ojas.gujarat.gov.in/PrintApplForm.aspx?opt=OTMUam2FvAo=",
+        "normUrl": "https://ojas.gujarat.gov.in/PrintApplForm.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "Call Letter Link – 2",
+        "url": "https://ojas.gujarat.gov.in/ojas2/PrintApplForm.aspx?opt=OTMUam2FvAo=",
+        "normUrl": "https://ojas.gujarat.gov.in/ojas2/PrintApplForm.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "Call Letter Link – 3",
+        "url": "https://ojas.gujarat.gov.in/ojas3/PrintApplForm.aspx?opt=OTMUam2FvAo=",
+        "normUrl": "https://ojas.gujarat.gov.in/ojas3/PrintApplForm.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "Call Letter Link – 1",
+        "url": "https://ojas.gujarat.gov.in/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==",
+        "normUrl": "https://ojas.gujarat.gov.in/Preference.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "Call Letter Link – 2",
+        "url": "https://ojas.gujarat.gov.in/ojas2/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==",
+        "normUrl": "https://ojas.gujarat.gov.in/ojas2/Preference.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "Call Letter Link – 3",
+        "url": "https://ojas.gujarat.gov.in/ojas3/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==",
+        "normUrl": "https://ojas.gujarat.gov.in/ojas3/Preference.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "GPSC OJAS Preliminary Exam Call Letters",
+        "url": "https://gpsc-ojas.gujarat.gov.in/PrintApplForm.aspx?opt=OTMUam2FvAo=",
+        "normUrl": "https://gpsc-ojas.gujarat.gov.in/PrintApplForm.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "GPSC Main Exam Call Letters",
+        "url": "https://gpsc-ojas.gujarat.gov.in/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==",
+        "normUrl": "https://gpsc-ojas.gujarat.gov.in/Preference.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "GPSC Interview Call Letters",
+        "url": "https://gpsc-ojas.gujarat.gov.in/Interview.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==",
+        "normUrl": "https://gpsc-ojas.gujarat.gov.in/Interview.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "Preliminary Call Letters",
+        "url": "https://hc-ojas.gujarat.gov.in/PrintApplForm.aspx?opt=call",
+        "normUrl": "https://hc-ojas.gujarat.gov.in/PrintApplForm.aspx",
+        "type": "official_url"
+      },
+      {
+        "label": "Mains / Interview / Steno Call Letters",
+        "url": "https://hc-ojas.gujarat.gov.in/Preference.aspx",
+        "normUrl": "https://hc-ojas.gujarat.gov.in/Preference.aspx",
+        "type": "official_url"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/call-letters",
+    "price": "",
+    "summary": "Call Letters — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Call Letters</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://ojas.gujarat.gov.in/PrintApplForm.aspx?opt=OTMUam2FvAo=\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Call Letter Link – 1</a></li><li><a href=\"https://ojas.gujarat.gov.in/ojas2/PrintApplForm.aspx?opt=OTMUam2FvAo=\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Call Letter Link – 2</a></li><li><a href=\"https://ojas.gujarat.gov.in/ojas3/PrintApplForm.aspx?opt=OTMUam2FvAo=\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Call Letter Link – 3</a></li><li><a href=\"https://ojas.gujarat.gov.in/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Call Letter Link – 1</a></li><li><a href=\"https://ojas.gujarat.gov.in/ojas2/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Call Letter Link – 2</a></li><li><a href=\"https://ojas.gujarat.gov.in/ojas3/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Call Letter Link – 3</a></li><li><a href=\"https://gpsc-ojas.gujarat.gov.in/PrintApplForm.aspx?opt=OTMUam2FvAo=\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">GPSC OJAS Preliminary Exam Call Letters</a></li><li><a href=\"https://gpsc-ojas.gujarat.gov.in/Preference.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">GPSC Main Exam Call Letters</a></li><li><a href=\"https://gpsc-ojas.gujarat.gov.in/Interview.aspx?opt=LUbWdmhKlwjaHr/CUNi26A==\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">GPSC Interview Call Letters</a></li><li><a href=\"https://hc-ojas.gujarat.gov.in/PrintApplForm.aspx?opt=call\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Preliminary Call Letters</a></li><li><a href=\"https://hc-ojas.gujarat.gov.in/Preference.aspx\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Mains / Interview / Steno Call Letters</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "a8132e0e3c7e4cb5d5cfb633c8c6160a9d2eb108209b031c73981670b8c53801",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867458,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Result",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/Results",
+    "price": "",
+    "summary": "Result — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Result</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "abac6a9b75dc17a8c0bd230c8457ee1ea8e2c452d124c5aecc2a8df40db451cb",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867459,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Exam Schedule",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/exam-schedule",
+    "price": "",
+    "summary": "Exam Schedule — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Exam Schedule</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "4c10397bba92f5ac4b16bc5340a44690faa0158daccab35aa9090c64ecd53442",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867460,
+    "mainCat": "Jobs",
+    "subCat": "Bank Jobs",
+    "title": "J&K Bank Apprentice Recruitment 2026: Notification for 614 Vacancies",
+    "date": "04 Dec 2026",
+    "actionLink": "https://www.apprenticeshipindia.gov.in",
+    "pdfLink": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/jk-bank-apprentice-recruitment-2026.pdf",
+    "officialSite": "https://www.apprenticeshipindia.gov.in",
+    "officialLinks": [
+      {
+        "label": "apprenticeshipindia.gov.in",
+        "url": "https://www.apprenticeshipindia.gov.in",
+        "normUrl": "https://apprenticeshipindia.gov.in",
+        "type": "official_url"
+      },
+      {
+        "label": "Download Here",
+        "url": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/jk-bank-apprentice-recruitment-2026.pdf",
+        "normUrl": "https://marugujarat.co.in/wp-content/uploads/2026/12/jk-bank-apprentice-recruitment-2026.pdf",
+        "type": "pdf"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/12/jk-bank-apprentice-recruitment-2",
+    "price": "",
+    "summary": "J&K Bank Apprentice Recruitment 2026: Notification for 614 Vacancies — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> J&K Bank Apprentice Recruitment 2026: Notification for 614 Vacancies</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://www.apprenticeshipindia.gov.in\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">apprenticeshipindia.gov.in</a></li><li><a href=\"https://www.marugujarat.co.in/wp-content/uploads/2026/12/jk-bank-apprentice-recruitment-2026.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Download Here</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "8d842f8c50b97051c9a70823924c14b366b5182596c9b63af9cc0a378db4a20f",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867461,
+    "mainCat": "Call Letter",
+    "subCat": "Central & Bank Admit Card",
+    "title": "GPSSB FHW Call Letter 2026 Out Download Link",
+    "date": "04 Dec 2026",
+    "actionLink": "https://gpssb.gujarat.gov.in/",
+    "pdfLink": "",
+    "officialSite": "https://gpssb.gujarat.gov.in/",
+    "officialLinks": [
+      {
+        "label": "https://gpssb.gujarat.gov.in/",
+        "url": "https://gpssb.gujarat.gov.in/",
+        "normUrl": "https://gpssb.gujarat.gov.in",
+        "type": "official_url"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/12/gpssb-fhw-call-letter-2026-download-link",
+    "price": "",
+    "summary": "GPSSB FHW Call Letter 2026 Out Download Link — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> GPSSB FHW Call Letter 2026 Out Download Link</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://gpssb.gujarat.gov.in/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">https://gpssb.gujarat.gov.in/</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "909099f7e211032a6ebf58ea209ec5c5912541263bc5fa4ca8c6e88a4d29ce2e",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867462,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "GSSSB CCE 2.0 Exam Preparation and Mock Test Materials",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/2026/12/gsssb-cce-2-0-exam-preparation-notes-mock-test",
+    "price": "",
+    "summary": "GSSSB CCE 2.0 Exam Preparation and Mock Test Materials — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> GSSSB CCE 2.0 Exam Preparation and Mock Test Materials</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "b6ad339aceaf25e4ef19a0722b07943899e6e7d590d4da64e543c2a9a4823439",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867463,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "UPSC NDA 1 2027 Notification OUT For 394 Army, Navy and Air Force Posts, Apply Online",
+    "date": "04 Dec 2026",
+    "actionLink": "https://upsconline.nic.in",
+    "pdfLink": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/upsc-nda-na-1-2027-notification.pdf",
+    "officialSite": "https://upsconline.nic.in",
+    "officialLinks": [
+      {
+        "label": "Download Here",
+        "url": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/upsc-nda-na-1-2027-notification.pdf",
+        "normUrl": "https://marugujarat.co.in/wp-content/uploads/2026/12/upsc-nda-na-1-2027-notification.pdf",
+        "type": "pdf"
+      },
+      {
+        "label": "Click Here",
+        "url": "https://upsconline.nic.in",
+        "normUrl": "https://upsconline.nic.in",
+        "type": "official_url"
+      },
+      {
+        "label": "Click Here",
+        "url": "https://upsc.gov.in",
+        "normUrl": "https://upsc.gov.in",
+        "type": "official_url"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/12/upsc-nda-1-2027-notification",
+    "price": "",
+    "summary": "UPSC NDA 1 2027 Notification OUT For 394 Army, Navy and Air Force Posts, Apply Online — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> UPSC NDA 1 2027 Notification OUT For 394 Army, Navy and Air Force Posts, Apply Online</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://www.marugujarat.co.in/wp-content/uploads/2026/12/upsc-nda-na-1-2027-notification.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Download Here</a></li><li><a href=\"https://upsconline.nic.in\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Click Here</a></li><li><a href=\"https://upsc.gov.in\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Click Here</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "f5801d50eb681fd960d215ae813244a5bc7ab4f4c159189cfe31b7ee45537eb4",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867464,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Rozgaar Bharti Melo 04-12-2026: Apply Now for Various Posts!",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/2026/12/rozgaar-bharti-melo-4",
+    "price": "",
+    "summary": "Rozgaar Bharti Melo 04-12-2026: Apply Now for Various Posts! — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Rozgaar Bharti Melo 04-12-2026: Apply Now for Various Posts!</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "db851df9f6edbefdb1ae8d0bd72d6de2a13f669f43987eecbf64c928b582b436",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867465,
+    "mainCat": "Call Letter",
+    "subCat": "Central & Bank Admit Card",
+    "title": "Head Teacher Special Competitive Examination Final Answer Key 2026",
+    "date": "04 Dec 2026",
+    "actionLink": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/head-teacher-special-competitive-examination-final-answer-key-2026.pdf",
+    "pdfLink": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/head-teacher-special-competitive-examination-final-answer-key-2026.pdf",
+    "officialSite": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/head-teacher-special-competitive-examination-final-answer-key-2026.pdf",
+    "officialLinks": [
+      {
+        "label": "Download Here",
+        "url": "https://www.marugujarat.co.in/wp-content/uploads/2026/12/head-teacher-special-competitive-examination-final-answer-key-2026.pdf",
+        "normUrl": "https://marugujarat.co.in/wp-content/uploads/2026/12/head-teacher-special-competitive-examination-final-answer-key-2026.pdf",
+        "type": "pdf"
+      },
+      {
+        "label": "Click Here",
+        "url": "https://mgdocs6.wordpress.com/wp-content/uploads/2026/12/htat-sce-2026-set-a-paper_112026.pdf",
+        "normUrl": "https://mgdocs6.wordpress.com/wp-content/uploads/2026/12/htat-sce-2026-set-a-paper_112026.pdf",
+        "type": "pdf"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/12/head-teacher-special-competitive-examination-final-answer-key-2026",
+    "price": "",
+    "summary": "Head Teacher Special Competitive Examination Final Answer Key 2026 — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Head Teacher Special Competitive Examination Final Answer Key 2026</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://www.marugujarat.co.in/wp-content/uploads/2026/12/head-teacher-special-competitive-examination-final-answer-key-2026.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Download Here</a></li><li><a href=\"https://mgdocs6.wordpress.com/wp-content/uploads/2026/12/htat-sce-2026-set-a-paper_112026.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Click Here</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "fc0cce1081deef37db5593ee27619c59d002785259533240a03092da61fb6055",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867466,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Majur Kalyan Trust Vidya Sahayak Recruitment 2026 for Divyang Candidates",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/2026/12/madhur-kalyan-trust-vidya-sahayak",
+    "price": "",
+    "summary": "Majur Kalyan Trust Vidya Sahayak Recruitment 2026 for Divyang Candidates — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Majur Kalyan Trust Vidya Sahayak Recruitment 2026 for Divyang Candidates</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "6e194689108a7ea550540da7d94ed3d3f08873a307505c66b4be9657d81c12d4",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867467,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Karjan Nagar Palika Fire Fighter Recruitment 2026",
+    "date": "04 Dec 2026",
+    "actionLink": "https://enagar2.gujarat.gov.in",
+    "pdfLink": "",
+    "officialSite": "https://enagar2.gujarat.gov.in",
+    "officialLinks": [
+      {
+        "label": "Click Here",
+        "url": "https://enagar2.gujarat.gov.in",
+        "normUrl": "https://enagar2.gujarat.gov.in",
+        "type": "official_url"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/12/karjan-nagar-palika-fire-fighter",
+    "price": "",
+    "summary": "Karjan Nagar Palika Fire Fighter Recruitment 2026 — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Karjan Nagar Palika Fire Fighter Recruitment 2026</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://enagar2.gujarat.gov.in\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Click Here</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "2f1011d667ac7682599024d9b8ec76f424fd4bc288d7102adb2e2ff1a0dd2aee",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867468,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Gujarat Sports Department Legal Advisor Recruitment 2026",
+    "date": "04 Dec 2026",
+    "actionLink": "https://sycd.gujarat.gov.in",
+    "pdfLink": "",
+    "officialSite": "https://sycd.gujarat.gov.in",
+    "officialLinks": [
+      {
+        "label": "Click Here",
+        "url": "https://sycd.gujarat.gov.in",
+        "normUrl": "https://sycd.gujarat.gov.in",
+        "type": "official_url"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/12/gujarat-sports-department-legal-advisor-recruitment-2026",
+    "price": "",
+    "summary": "Gujarat Sports Department Legal Advisor Recruitment 2026 — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Gujarat Sports Department Legal Advisor Recruitment 2026</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://sycd.gujarat.gov.in\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Click Here</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "ab1c6eeb14994678de11dd3af818b0f6b7bf0118d518fd489d50b6e5c3b43e75",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867469,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Railway Recruitment Board (RRB) Isolated Categories Recruitment 2026",
+    "date": "04 Dec 2026",
+    "actionLink": "https://www.rrbapply.gov.in",
+    "pdfLink": "https://mgdocs6.wordpress.com/wp-content/uploads/2026/11/cen_09_2026_isolatedcategory-1.pdf",
+    "officialSite": "https://www.rrbapply.gov.in",
+    "officialLinks": [
+      {
+        "label": "www.rrbapply.gov.in",
+        "url": "https://www.rrbapply.gov.in",
+        "normUrl": "https://rrbapply.gov.in",
+        "type": "official_url"
+      },
+      {
+        "label": "Click Here",
+        "url": "https://mgdocs6.wordpress.com/wp-content/uploads/2026/11/cen_09_2026_isolatedcategory-1.pdf",
+        "normUrl": "https://mgdocs6.wordpress.com/wp-content/uploads/2026/11/cen_09_2026_isolatedcategory-1.pdf",
+        "type": "pdf"
+      },
+      {
+        "label": "Click Here",
+        "url": "https://rrbindianrailways.gov.in",
+        "normUrl": "https://rrbindianrailways.gov.in",
+        "type": "official_url"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/11/rrb-isolated-category-recruitment",
+    "price": "",
+    "summary": "Railway Recruitment Board (RRB) Isolated Categories Recruitment 2026 — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Railway Recruitment Board (RRB) Isolated Categories Recruitment 2026</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://www.rrbapply.gov.in\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">www.rrbapply.gov.in</a></li><li><a href=\"https://mgdocs6.wordpress.com/wp-content/uploads/2026/11/cen_09_2026_isolatedcategory-1.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Click Here</a></li><li><a href=\"https://rrbindianrailways.gov.in\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Click Here</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "0450625b40f2d7c0d7a00136073ea72161753b741c7f90a1d826d26ea52f361e",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867470,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "GUJSAIL Manager & Sr. Manager Recruitment 2026: Apply for Various Posts",
+    "date": "04 Dec 2026",
+    "actionLink": "",
+    "pdfLink": "",
+    "officialSite": "",
+    "officialLinks": [],
+    "sourceUrl": "https://marugujarat.in/2026/11/gujsail-manager-recruitment-2026",
+    "price": "",
+    "summary": "GUJSAIL Manager & Sr. Manager Recruitment 2026: Apply for Various Posts — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> GUJSAIL Manager & Sr. Manager Recruitment 2026: Apply for Various Posts</p><p>Official notification / apply link to be added during review in admin dashboard.</p>",
+    "bannerImg": "",
+    "fingerprint": "3ceba3f77d817618b6d40f90ef8f6db024a92a8bfa179a87e5f3f3401de68733",
+    "status": "draft"
+  },
+  {
+    "id": 1796376867471,
+    "mainCat": "Jobs",
+    "subCat": "Sarkari Jobs",
+    "title": "Gujarat Metro Rail Corporation (GMRC) Rolling Stock Recruitment 2026",
+    "date": "04 Dec 2026",
+    "actionLink": "https://www.marugujarat.co.in/wp-content/uploads/2026/11/gmrc-rolling-stock-recruitment-2026.pdf",
+    "pdfLink": "https://www.marugujarat.co.in/wp-content/uploads/2026/11/gmrc-rolling-stock-recruitment-2026.pdf",
+    "officialSite": "https://www.marugujarat.co.in/wp-content/uploads/2026/11/gmrc-rolling-stock-recruitment-2026.pdf",
+    "officialLinks": [
+      {
+        "label": "Download Here",
+        "url": "https://www.marugujarat.co.in/wp-content/uploads/2026/11/gmrc-rolling-stock-recruitment-2026.pdf",
+        "normUrl": "https://marugujarat.co.in/wp-content/uploads/2026/11/gmrc-rolling-stock-recruitment-2026.pdf",
+        "type": "pdf"
+      }
+    ],
+    "sourceUrl": "https://marugujarat.in/2026/11/gmrc-rolling-stock-recruitment",
+    "price": "",
+    "summary": "Gujarat Metro Rail Corporation (GMRC) Rolling Stock Recruitment 2026 — Official links fetched as draft for dashboard review.",
+    "content": "<div class=\"note-box\"><strong>Draft Link Queue:</strong> Official links extracted for review before publishing.</div><p><strong>Post:</strong> Gujarat Metro Rail Corporation (GMRC) Rolling Stock Recruitment 2026</p><h3>Official Links &amp; Notification</h3><ul><li><a href=\"https://www.marugujarat.co.in/wp-content/uploads/2026/11/gmrc-rolling-stock-recruitment-2026.pdf\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Download Here</a></li></ul>",
+    "bannerImg": "",
+    "fingerprint": "a7037af17d33beef7cbddd6bf5ec41fc97c5fb9cfe62d9400850df533597c76c",
+    "status": "draft"
+  },
+  {
     "id": 1796374181182,
     "mainCat": "Jobs",
     "subCat": "Apprenticeship / Contract Jobs",
