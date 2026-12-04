@@ -1377,7 +1377,7 @@
             }
         }
 
-        async function uploadBinaryToGitHubUploads(file) {
+       async function uploadBinaryToGitHubUploads(file) {
     const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));
     const dotIdx = file.name.lastIndexOf('.');
     const basePart = (dotIdx > 0 ? file.name.slice(0, dotIdx) : file.name)
@@ -1409,6 +1409,14 @@
     return ghPath;
 }
 
+    async function uploadDataUrlToGitHubUploads(dataUrl, prefix = "banner") {
+    if (!dataUrl || !dataUrl.startsWith("data:image/")) return dataUrl;
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    const ext = blob.type.includes("png") ? "png" : (blob.type.includes("jpeg") || blob.type.includes("jpg") ? "jpg" : "webp");
+    const file = new File([blob], `${prefix}_${Date.now()}.${ext}`, { type: blob.type || "image/webp" });
+    return await uploadBinaryToGitHubUploads(file);
+}
         /* =========================================================
            1. DEMO PREVIEW MODAL BEFORE PUBLISHING
         ========================================================= */
@@ -2207,7 +2215,12 @@ async function removeDuplicatePosts() {
             prev.src = dataUrl;
             prev.style.display = 'block';
             document.getElementById('bannerSizeInfo').innerText = `(Auto Banner Ready: ~${kb} KB WebP)`;
-        }
+            
+            uploadDataUrlToGitHubUploads(dataUrl, "banner").then(ghPath => {
+                document.getElementById('pBannerData').value = ghPath;
+                document.getElementById('bannerSizeInfo').innerText = `(Uploaded: ${ghPath})`;
+            }).catch(() => {});
+            }
 
         async function uploadFeaturePhoto(event) {
             const file = event.target.files[0];
@@ -2221,8 +2234,12 @@ async function removeDuplicatePosts() {
             prev.src = compressed;
             prev.style.display = 'block';
             sizeInfo.innerText = `(Resized & Ready: ~${approxKb} KB WebP)`;
-        }
-
+       
+        uploadDataUrlToGitHubUploads(compressed, "banner").then(ghPath => {
+                document.getElementById('pBannerData').value = ghPath;
+                sizeInfo.innerText = `(Uploaded: ${ghPath})`;
+            }).catch(() => {});
+             }
         function removeBannerImage() {
             document.getElementById('pBannerData').value = "";
             document.getElementById('bannerSizeInfo').innerText = "";
@@ -2560,6 +2577,9 @@ function resetFormStudio() {
             if (!file) return;
             const compressed = await compressImageFile(file, 850, 50);
             document.getElementById('lfCoverData').value = compressed;
+            uploadDataUrlToGitHubUploads(compressed, "legal_cover").then(ghPath => {
+    document.getElementById('lfCoverData').value = ghPath;
+}).catch(() => {});
         }
 
         function updateLegalPreview() {
@@ -2661,14 +2681,15 @@ function resetFormStudio() {
         }
 
         async function insertInlineImage(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const compressed = await compressImageFile(file, 850, 45);
-            const textarea = document.getElementById('pContent');
-            const snippet = `\n<div class="inline-media"><img src="${compressed}" alt="Infographic" style="max-width:100%; border-radius:6px;"></div>\n`;
-            const start = textarea.selectionStart;
-            textarea.value = textarea.value.substring(0, start) + snippet + textarea.value.substring(start);
-        }
+    const file = event.target.files[0];
+    if (!file) return;
+    const compressed = await compressImageFile(file, 850, 45);
+    const textarea = document.getElementById('pContent');
+    const imgSrc = await uploadDataUrlToGitHubUploads(compressed, "inline");
+    const snippet = `\n<div class="inline-media"><img src="${imgSrc}" alt="Infographic" style="max-width:100%; border-radius:6px;"></div>\n`;
+    const start = textarea.selectionStart;
+    textarea.value = textarea.value.substring(0, start) + snippet + textarea.value.substring(start);
+}
 
         async function directPublishJobPost() {
             await savePost();
@@ -3031,6 +3052,9 @@ async function uploadServiceBanner(event) {
     if (!file) return;
     const compressed = await compressImageFile(file, 900, 55);
     document.getElementById('osBannerUrl').value = compressed;
+    uploadDataUrlToGitHubUploads(compressed, "service_banner").then(ghPath => {
+    document.getElementById('osBannerUrl').value = ghPath;
+}).catch(() => {});
     const prev = document.getElementById('osBannerPreview');
     prev.src = compressed; prev.style.display = 'block';
 }
