@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShivMitra.in | Government Jobs, Call Letters, Schemes, Online Services &amp; Downloadable Forms</title>
   <meta name="description" content="Shiv Online Center (ShivMitra.in) - Latest Gujarat & Central Government Jobs, Call Letters, Government Schemes, Online Citizen Service Guides, Legal Formats & Forms." />
- <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f2942'/%3E%3Cpath d='M12 48 L52 16' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' opacity='0.45'/%3E%3Ctext x='32' y='44' font-size='32' font-family='Arial,sans-serif' font-weight='900' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='49' cy='49' r='6' fill='%2322c55e'/%3E%3C/svg%3E" />
- <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMZLEDKLKV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f2942'/%3E%3Cpath d='M12 48 L52 16' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' opacity='0.45'/%3E%3Ctext x='32' y='44' font-size='32' font-family='Arial,sans-serif' font-weight='900' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='49' cy='49' r='6' fill='%2322c55e'/%3E%3C/svg%3E" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMZLEDKLKV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  const host = window.location.hostname;
-  if (host === 'shivmitra.in' || host === 'www.shivmitra.in') {
-    gtag('config', 'G-PMZLEDKLKV');
-  }
-</script>
+    const host = window.location.hostname;
+    if (host === 'shivmitra.in' || host === 'www.shivmitra.in') {
+      gtag('config', 'G-PMZLEDKLKV');
+    }
+  </script>
   <style>
     :root {
       --navy: #0f2942; --blue: #1d4ed8; --red: #b91c1c; --green: #15803d;
@@ -505,13 +505,6 @@
     try {
       const rawPosts = await loadHomePostsIndex();
       ALL_LIVE_POSTS = rawPosts.filter(p => p.status === "live" || !p.status);
-      
-  async function initPortal() {
-    loadAnalyticsAndAds();
-    try {
-      const resp = await fetch(`posts.json?t=${Date.now()}`);
-      const rawPosts = await resp.json();
-      ALL_LIVE_POSTS = rawPosts.filter(p => p.status === "live" || !p.status);
 
       const isNotLegalOrPaid = (p) =>
         !(p.mainCat || "").toLowerCase().includes("legal") && !p.price;
@@ -580,6 +573,7 @@
       });
     }
   }
+
   function openCategoryView(bucketKey, subFilter = "ALL") {
     document.querySelectorAll(".nav-item.open").forEach(el => el.classList.remove("open"));
     const names = {
@@ -628,8 +622,10 @@
     document.getElementById("filteredResultsList").innerHTML = matches.length ? matches.map(renderItemRow).join("") : `<li style="color:#b91c1c;">No matching updates found.</li>`;
     sec.style.display = "block";
   }
+
   initPortal();
 </script>
+
 <!-- Floating Auto-Translate Switcher (EN / GU / HI) -->
 <style>
   .goog-te-banner-frame.skiptranslate,
