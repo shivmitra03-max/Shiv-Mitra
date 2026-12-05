@@ -325,6 +325,40 @@
     .sm-badge--closed {
       background-color: #475569;
     }
+
+    .social-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.btn-social {
+  flex: 1;
+  text-align: center;
+  padding: 7px 12px;
+  border-radius: 5px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .social-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .social-btns {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .btn-social {
+    flex: 1;
+    padding: 7px 8px;
+    font-size: 0.78rem;
+  }
+}
   </style>
 </head>
 <body>
@@ -470,16 +504,7 @@
       <button type="button" class="sm-qtab" data-qfilter="CALL_LETTER" onclick="applyQuickUpdateFilter('CALL_LETTER', this)">Call Letters</button>
       <button type="button" class="sm-qtab" data-qfilter="YOJANA" onclick="applyQuickUpdateFilter('YOJANA', this)">Schemes</button>
     </div>
-
-    <div class="sm-portal-shortcuts">
-      <span class="sm-shortcut-label">Quick Portals:</span>
-      <a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'OJAS')">OJAS</a>
-      <a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'GPSC')">GPSC / GSSSB</a>
-      <a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'SSC')">SSC / Railway</a>
-      <a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Digital Gujarat')">Digital Gujarat</a>
-      <a href="forms.html">Forms</a>
     </div>
-  </div>
 
   <!-- All Latest Important Updates Scrollable Table (Jobs & Call Letters Only) -->
   <section class="sm-latest-updates-wrap" id="allLatestUpdatesSection">
