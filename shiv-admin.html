@@ -3155,9 +3155,6 @@ let finalHtml = "";
     if (summaryParts.length > 0) {
         finalHtml += `<div class="note-box"><strong>Quick Service Summary:</strong> ${title} | ${summaryParts.join(" | ")}</div>`;
     }
-    if (tipBox) {
-        finalHtml += `<div class="note-box" style="background:#eff6ff; border-color:#93c5fd; border-left-color:#1d4ed8;"><strong>💡 Shiv Online Tip:</strong> ${tipBox}</div>`;
-    }
     if (docsRaw) {
         const docsRows = docsRaw.split('\n').filter(Boolean).map(d => `<tr><td>&#10004; ${d}</td></tr>`).join('');
         finalHtml += `<h3>Required Documents</h3><table><tr><th>Documents</th></tr>${docsRows}</table>`;
