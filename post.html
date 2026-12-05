@@ -11,16 +11,16 @@
   <meta property="og:image" id="ogImage" content="" />
   <meta property="og:type" content="article" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMZLEDKLKV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
-    const host = window.location.hostname;
-    if (host === 'shivmitra.in' || host === 'www.shivmitra.in') {
-      gtag('config', 'G-PMZLEDKLKV');
-    }
-  </script>
+  const host = window.location.hostname;
+  if (host === 'shivmitra.in' || host === 'www.shivmitra.in') {
+    gtag('config', 'G-PMZLEDKLKV');
+  }
+</script>
   <style>
     :root {
       --navy: #0f2942; --blue: #1d4ed8; --green: #15803d;
@@ -195,44 +195,12 @@
   mailEl.textContent = `Email: ${OFFICIAL_EMAIL_ID}`;
 
   let currentLoadedPost = null;
-function getPostBannerUrl(post) {
-  if (!post || typeof post !== "object") return "";
-  const raw =
-    post.bannerImg ||
-    post.image ||
-    post.banner ||
-    post.poster ||
-    post.thumbnail ||
-    post.cover ||
-    "";
-  const cleaned = String(raw).trim();
-  if (!cleaned) return "";
-  if (/^(https?:\/\/|data:image\/)/i.test(cleaned)) return cleaned;
-  return cleaned.replace(/^\.?\//, "");
-}
-
-function renderPostBanner(post) {
-  const imgUrl = getPostBannerUrl(post);
-  if (!imgUrl) return "";
-  const safeTitle = String(post.title || "Post Banner").replace(/"/g, "&quot;");
-  return `
-    <div class="sm-post-banner-wrap">
-      <img
-        src="${imgUrl}"
-        alt="${safeTitle}"
-        class="featured-img"
-        loading="eager"
-      />
-    </div>
-  `;
-}
 
   async function sharePostRichWhatsApp() {
     if (!currentLoadedPost) return;
     const p = currentLoadedPost;
     const pageUrl = window.location.href;
     const catLabel = p.subCat || p.mainCat || "Latest Update";
-    const bannerSrc = getPostBannerUrl(p);
 
     const lines = [
       `📢 *${catLabel.toUpperCase()} — SHIV ONLINE CENTER*`,
@@ -249,9 +217,9 @@ function renderPostBanner(post) {
     lines.push(``, `👉 *Full Details & Links:*`, pageUrl);
     const fullText = lines.join('\n');
 
-    if (bannerSrc && navigator.canShare) {
+    if (p.bannerImg && navigator.canShare) {
       try {
-        const res = await fetch(bannerSrc);
+        const res = await fetch(p.bannerImg);
         const blob = await res.blob();
         const ext = blob.type.includes('webp') ? 'webp' : 'jpg';
         const file = new File([blob], `ShivMitra_${p.id}.${ext}`, { type: blob.type || 'image/jpeg' });
@@ -315,6 +283,7 @@ function renderPostBanner(post) {
       const allPosts = await res.json();
       const livePosts = allPosts.filter(p => p.status === "live" || !p.status);
 
+      // 1. Top Box: Jobs, Call Letters & Sarkari Yojana
       const jobPosts = livePosts.filter(p =>
         p.mainCat === "Jobs" || p.mainCat === "Call Letter" || p.mainCat === "Sarkari Yojana"
       );
@@ -322,12 +291,14 @@ function renderPostBanner(post) {
         (jobPosts.length ? jobPosts : livePosts).slice(0, 6)
           .map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>No jobs available</li>";
 
+      // 2. Middle Purple Box: Online Service Guides
       const services = livePosts.filter(p =>
         p.mainCat === "Online Service Details" || (p.subCat || "").toLowerCase().includes("service")
       );
       document.getElementById("sidebarServices").innerHTML =
         services.slice(0, 5).map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>No service guides yet</li>";
 
+      // 3. Bottom Teal Box: Forms Directory (Direct forms.html par khulega)
       const formsList = livePosts.filter(p =>
         p.mainCat === "Forms" || (p.subCat || "").toLowerCase().includes("form")
       );
@@ -360,12 +331,11 @@ function renderPostBanner(post) {
         kwTag.setAttribute('content', [post.focusKeyword, post.tags].filter(Boolean).join(', '));
       }
 
-      const bannerUrl = getPostBannerUrl(post);
-      if (bannerUrl) {
-        document.getElementById("ogImage").setAttribute("content", bannerUrl);
+      if (post.bannerImg) {
+        document.getElementById("ogImage").setAttribute("content", post.bannerImg);
       }
 
-      const imgHtml = renderPostBanner(post);
+      const imgHtml = post.bannerImg ? `<img src="${post.bannerImg}" alt="${post.title}" class="featured-img" />` : "";
       const priceBadge = post.price ? `<span class="price-tag">Fee / Charge: ${post.price}</span>` : "";
 
       const shareUrl = encodeURIComponent(window.location.href);
