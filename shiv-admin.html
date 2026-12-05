@@ -3107,7 +3107,6 @@ function removeServiceBanner() {
     const prev = document.getElementById('osBannerPreview');
     prev.src = ""; prev.style.display = 'none';
 }
-
 function buildServicePostPayload(postStatus = 'live') {
     const editId = document.getElementById('editServiceId').value;
     const subCat = document.getElementById('osSubCat').value;
@@ -3119,9 +3118,9 @@ function buildServicePostPayload(postStatus = 'live') {
     const focusKeyword = document.getElementById('osFocusKeyword')?.value.trim() || "";
     const tags = document.getElementById('osSeoTags')?.value.trim() || "";
     const bannerImg = document.getElementById('osBannerUrl').value.trim();
-    const fee = document.getElementById('osFee').value.trim() || "As per Govt Rules";
-    const procTime = document.getElementById('osTime').value.trim() || "3 to 7 Working Days";
-    const mode = document.getElementById('osMode').value.trim() || "Online / CSC Center";
+    const fee = document.getElementById('osFee').value.trim();
+    const procTime = document.getElementById('osTime').value.trim();
+    const mode = document.getElementById('osMode').value.trim();
     const tipBox = document.getElementById('osTipBox').value.trim();
     const docsRaw = document.getElementById('osDocs').value.trim();
     const stepsRaw = document.getElementById('osSteps').value.trim();
@@ -3146,7 +3145,16 @@ function buildServicePostPayload(postStatus = 'live') {
     const officialSite = showSite ? rawSite : "";
 
     const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    let finalHtml = `<div class="note-box"><strong>Quick Service Summary:</strong> ${title} | Govt Fee: ${fee} | Processing Time: ${procTime} | Mode: ${mode}</div>`;
+    const summaryParts = [
+        fee ? `Govt Fee: ${fee}` : "",
+        procTime ? `Processing Time: ${procTime}` : "",
+        mode ? `Mode: ${mode}` : ""
+    ].filter(Boolean);
+
+    let finalHtml = "";
+    if (summaryParts.length > 0) {
+        finalHtml += `<div class="note-box"><strong>Quick Service Summary:</strong> ${title} | ${summaryParts.join(" | ")}</div>`;
+    }
     if (tipBox) finalHtml += `<div class="note-box" style="background:#eff6ff; border-color:#93c5fd; border-left-color:#1d4ed8;"><strong>💡 Shiv Online Tip:</strong> ${tipBox}</div>`;
     if (docsRaw) {
         const docsRows = docsRaw.split('\n').filter(Boolean).map(d => `<tr><td>&#10004; ${d}</td></tr>`).join('');
@@ -3157,6 +3165,10 @@ function buildServicePostPayload(postStatus = 'live') {
         finalHtml += `<h3>Step-by-Step Process</h3>${stepsHtml}`;
     }
     if (fullArticle) finalHtml += `\n${fullArticle}`;
+
+    const summaryText = metaDesc || (summaryParts.length > 0
+        ? `Step-by-step guide for ${title} (${summaryParts.join(" | ")}).`
+        : `Step-by-step guide for ${title} on ShivMitra.in.`);
 
     return {
         id: editId ? Number(editId) : Date.now(),
@@ -3170,7 +3182,7 @@ function buildServicePostPayload(postStatus = 'live') {
         tgChannelLink: showTg ? document.getElementById('globalTgLink').value.trim() : "",
         serviceMeta: { fee, procTime, mode, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc, seoTitle, focusKeyword, tags },
         actionLink, officialSite, pdfLink,
-        summary: metaDesc || `Step-by-step guide for ${title}. Required documents, fee (${fee}) & official process.`,
+        summary: summaryText,
         content: finalHtml, status: postStatus
     };
 }
