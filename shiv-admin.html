@@ -3186,6 +3186,15 @@ function buildServicePostPayload(postStatus = 'live') {
         content: finalHtml, status: postStatus
     };
 }
+function stripDefaultServiceSummary(htmlStr) {
+  if (!htmlStr) return "";
+  return htmlStr
+    .replace(
+      /<div class="note-box">\s*<strong>Quick Service Summary:<\/strong>[\s\S]*?(?:As per Govt Rules|3 to 7 Working Days|Online \/ CSC Center)[\s\S]*?<\/div>\s*/gi,
+      ""
+    )
+    .trim();
+}
 
 function previewOnlineService() {
     const p = buildServicePostPayload('live');
