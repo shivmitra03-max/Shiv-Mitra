@@ -1050,7 +1050,7 @@
                 <button type="button" class="btn-sm" style="background:#e2e8f0; color:#0f172a; padding:10px 16px;" onclick="closeDemoPreview()">&#8592; Back to Edit</button>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
                     <button type="button" class="btn-wa" onclick="shareDraftPreviewToSocial()">&#128242; Preview Social Share (WA / TG)</button>
-                    <button type="button" class="btn-green" id="confirmPublishFromDemoBtn" onclick="confirmPublishFromDemo()">&#9989; Confirm & Publish Live</button>
+                    <button type="button" class="btn-green" id="confirmPublishFromDemoBtn" onclick="publishFromDemoPreview()">&#9989; Confirm & Publish Live</button>
                 </div>
             </div>
         </div>
@@ -2546,7 +2546,16 @@ function resetFormStudio() {
     clearFormFile();
     document.getElementById('cancelFormItemBtn').style.display = "none";
 }
-
+function publishFromDemoPreview() {
+    const modal = document.getElementById('demoPreviewModal');
+    if (modal) modal.style.display = 'none';
+    const activeTab = document.querySelector('.tab-pane.active')?.id || '';
+    if (activeTab === 'tab-service' && typeof saveOnlineService === 'function') {
+        saveOnlineService('live');
+    } else if (typeof savePost === 'function') {
+        savePost('live');
+    }
+}
         async function saveOnlineService(postStatus = 'live') {
             const p = buildServicePostPayload(postStatus);
             if (!p.title || (!p.serviceMeta.stepsRaw && !p.serviceMeta.fullArticle)) {
