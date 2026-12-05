@@ -364,10 +364,7 @@
     <div class="sub-pills-bar" id="subPillsBar"></div>
     <ul class="cat-list" id="filteredResultsList"></ul>
   </div>
-
-  <!-- Top 6 Coloured Highlight Boxes (No Last Date Badge) -->
-  <div class="highlight-grid" id="highlightGrid"></div>
-
+  
   <!-- All Latest Important Updates Table (With Last Date & Countdown Badge) -->
   <section class="sm-latest-updates-wrap" id="allLatestUpdatesSection">
     <div class="sm-latest-updates-header">
@@ -664,10 +661,6 @@
       marquee.innerHTML = topFeatured.length
         ? topFeatured.slice(0, 6).map(p => `<a href="${getPostHref(p)}">&#9733; ${p.title}</a>`).join("")
         : "Welcome to ShivMitra.in — Latest Government Jobs & Call Letter Updates";
-
-      document.getElementById("highlightGrid").innerHTML = topFeatured.slice(0, 6).map((p, idx) =>
-        `<a href="${getPostHref(p)}" class="hl-box hl-${idx % 6}">${p.title}</a>`
-      ).join("");
 
       renderLatestUpdatesTable(topFeatured.length ? topFeatured : ALL_LIVE_POSTS.filter(isNotLegalOrPaid));
 
