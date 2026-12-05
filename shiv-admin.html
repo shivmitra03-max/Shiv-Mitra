@@ -497,6 +497,10 @@
                         <input type="text" id="pAgeLimit" style="background:white;" placeholder="Age Limit (e.g., 18 to 35 Years)">
                         <input type="text" id="pVacancy" style="background:white;" placeholder="Total Vacancies & Pay Scale (e.g., 450 Posts | ₹26,000/-)">
                     </div>
+                    <div class="form-group" style="margin-top:8px;">
+                        <label for="postLastDate" style="font-size:0.78rem; font-weight:700; color:#0369a1; display:block; margin-bottom:4px;">Countdown Badge Last Date (Calendar se chunein):</label>
+                        <input type="date" id="postLastDate" name="lastDate" style="background:white;" />
+                    </div>
                     <input type="text" id="pExtraTopic" style="background:white; margin-bottom:0;" placeholder="Additional Topic / Highlight (Optional — e.g., Selection Process: Written Exam + Interview)">
                 </div>
 
@@ -1465,7 +1469,7 @@
             const title = document.getElementById('pTitle').value.trim();
 
             const qualification = document.getElementById('pQualification').value.trim();
-            const lastDate = document.getElementById('pLastDate').value.trim();
+            const lastDate = document.getElementById('postLastDate')?.value.trim() || document.getElementById('pLastDate').value.trim();
             const ageLimit = document.getElementById('pAgeLimit').value.trim();
             const vacancy = document.getElementById('pVacancy').value.trim();
             const extraTopic = document.getElementById('pExtraTopic').value.trim();
@@ -2860,6 +2864,7 @@ function resetFormStudio() {
 
             document.getElementById('pQualification').value = p.qualification || "";
             document.getElementById('pLastDate').value = p.lastDate || "";
+            if (document.getElementById('postLastDate')) document.getElementById('postLastDate').value = /^\d{4}-\d{2}-\d{2}$/.test(p.lastDate || "") ? p.lastDate : "";
             document.getElementById('pAgeLimit').value = p.ageLimit || "";
             document.getElementById('pVacancy').value = p.vacancy || "";
             document.getElementById('pExtraTopic').value = p.extraTopic || "";
