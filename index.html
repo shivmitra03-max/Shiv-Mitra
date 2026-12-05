@@ -83,13 +83,79 @@
     .container { max-width: 1180px; margin: 16px auto; padding: 0 12px; }
     .ad-slot { max-width: 1180px; margin: 12px auto; text-align: center; }
 
-    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    @media (max-width: 850px) { .highlight-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .highlight-grid { grid-template-columns: 1fr; } }
-
-    .hl-box { display: block; padding: 12px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.92rem; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
-    .hl-0 { background: #1d4ed8; } .hl-1 { background: #15803d; } .hl-2 { background: #b91c1c; }
-    .hl-3 { background: #7e22ce; } .hl-4 { background: #c2410c; } .hl-5 { background: #0f766e; }
+    /* Quick Filter & Portals Bar */
+    .sm-quick-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .sm-filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sm-qtab {
+      background: #f1f5f9;
+      color: #0f2942;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sm-qtab.active,
+    .sm-qtab:hover {
+      background: #0f2942;
+      color: #ffffff;
+      border-color: #0f2942;
+    }
+    .sm-qtab-count {
+      background: rgba(15, 41, 66, 0.1);
+      color: inherit;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      margin-left: 4px;
+    }
+    .sm-qtab.active .sm-qtab-count,
+    .sm-qtab:hover .sm-qtab-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .sm-portal-shortcuts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+    .sm-shortcut-label {
+      font-weight: 700;
+      color: #475569;
+    }
+    .sm-portal-shortcuts a {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .sm-portal-shortcuts a:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
 
     /* All Latest Important Updates Table Section */
     .sm-latest-updates-wrap {
@@ -113,6 +179,20 @@
       list-style: none;
       margin: 0;
       padding: 0;
+      max-height: 380px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #94a3b8 #f1f5f9;
+    }
+    .sm-latest-updates-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sm-latest-updates-list::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .sm-latest-updates-list::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 6px;
     }
     .sm-latest-updates-list li {
       padding: 10px 14px;
@@ -120,6 +200,10 @@
       font-size: 0.92rem;
       line-height: 1.45;
       color: #0f172a;
+      transition: background-color 0.15s ease;
+    }
+    .sm-latest-updates-list li:hover {
+      background-color: #f8fafc;
     }
     .sm-latest-updates-list li:last-child {
       border-bottom: none;
@@ -144,7 +228,16 @@
     @media (max-width: 950px) { .portal-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .portal-grid { grid-template-columns: 1fr; } }
 
-    .cat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .cat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .cat-box:hover {
+      transform: translateY(-2px);
+      border-color: #94a3b8;
+      box-shadow: 0 6px 16px rgba(15, 41, 66, 0.08);
+    }
     .cat-header { padding: 11px 15px; color: #fff; font-weight: 800; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
     .bg-navy { background: var(--navy); } .bg-green { background: var(--green); } .bg-blue { background: var(--blue); }
     .bg-orange { background: var(--orange); } .bg-purple { background: var(--purple); } .bg-teal { background: var(--teal); } .bg-amber { background: var(--amber); }
@@ -227,6 +320,10 @@
 
     .sm-badge--ok {
       background-color: #15803d;
+    }
+
+    .sm-badge--closed {
+      background-color: #475569;
     }
   </style>
 </head>
@@ -364,8 +461,27 @@
     <div class="sub-pills-bar" id="subPillsBar"></div>
     <ul class="cat-list" id="filteredResultsList"></ul>
   </div>
-  
-  <!-- All Latest Important Updates Table (With Last Date & Countdown Badge) -->
+
+  <!-- Quick Filter Tabs & Official Portals Bar -->
+  <div class="sm-quick-bar">
+    <div class="sm-filter-tabs" id="smQuickFilterTabs">
+      <button type="button" class="sm-qtab active" data-qfilter="ALL" onclick="applyQuickUpdateFilter('ALL', this)">All Updates</button>
+      <button type="button" class="sm-qtab" data-qfilter="CLOSING_SOON" onclick="applyQuickUpdateFilter('CLOSING_SOON', this)">Closing Soon</button>
+      <button type="button" class="sm-qtab" data-qfilter="CALL_LETTER" onclick="applyQuickUpdateFilter('CALL_LETTER', this)">Call Letters</button>
+      <button type="button" class="sm-qtab" data-qfilter="YOJANA" onclick="applyQuickUpdateFilter('YOJANA', this)">Schemes</button>
+    </div>
+
+    <div class="sm-portal-shortcuts">
+      <span class="sm-shortcut-label">Quick Portals:</span>
+      <a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'OJAS')">OJAS</a>
+      <a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'GPSC')">GPSC / GSSSB</a>
+      <a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'SSC')">SSC / Railway</a>
+      <a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Digital Gujarat')">Digital Gujarat</a>
+      <a href="forms.html">Forms</a>
+    </div>
+  </div>
+
+  <!-- All Latest Important Updates Scrollable Table (Jobs & Call Letters Only) -->
   <section class="sm-latest-updates-wrap" id="allLatestUpdatesSection">
     <div class="sm-latest-updates-header">
       &#128276; All Latest Important Updates &#128276;
@@ -477,6 +593,7 @@
 
   let ALL_LIVE_POSTS = [];
   let CAT_BUCKETS = {};
+  let CURRENT_QUICK_FILTER = "ALL";
 
   const SUB_CHIPS_CONFIG = {
     SARKARI: [
@@ -558,20 +675,184 @@
     return `<li><a href="${getPostHref(post)}">&#9656; ${titleText}</a>${newBadge}</li>`;
   }
 
-  // All Latest Important Updates table row me last date & badge show honge
+  function getIstDateDiffDays(lastDateStr) {
+    if (!lastDateStr) return null;
+    const match = String(lastDateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return null;
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+
+    const istParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date()).split("-");
+
+    const todayUtcMs = Date.UTC(Number(istParts[0]), Number(istParts[1]) - 1, Number(istParts[2]));
+    const targetUtcMs = Date.UTC(year, month - 1, day);
+    return Math.round((targetUtcMs - todayUtcMs) / 86400000);
+  }
+
+  function getLatestUpdateBadgeHtml(post) {
+    const diffDays = getIstDateDiffDays(post.lastDate);
+    if (diffDays === null) return "";
+
+    const match = String(post.lastDate).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const formattedDate = `${match[3]}-${match[2]}-${match[1]}`;
+
+    if (diffDays < 0) {
+      return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge sm-badge--closed">CLOSE</span>`;
+    }
+    if (diffDays === 0) {
+      return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge sm-badge--danger">Today is the Last Date</span>`;
+    }
+    if (diffDays <= 3) {
+      return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge sm-badge--danger">${diffDays} ${diffDays === 1 ? "Day" : "Days"} Remaining</span>`;
+    }
+    if (diffDays <= 7) {
+      return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge sm-badge--warn">${diffDays} Days Remaining</span>`;
+    }
+    return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge sm-badge--ok">${diffDays} Days Remaining</span>`;
+  }
+
   function renderLatestUpdateRow(post) {
     const titleText = typeof escapeHtml === "function" ? escapeHtml(post.title || "") : (post.title || "");
+    const href = getPostHref(post);
     const prefixText = (post.mainCat || "").toLowerCase() === "call letter" ? "Download >" : "Apply Online >";
-    return `<li><span class="sm-apply-tag">${prefixText}</span><a href="${getPostHref(post)}">${titleText}</a>${getLastDateBadgeHtml(post.lastDate)}</li>`;
+    return `<li><span class="sm-apply-tag">${prefixText}</span><a href="${href}">${titleText}</a>${getLatestUpdateBadgeHtml(post)}</li>`;
   }
 
   function renderLatestUpdatesTable(items) {
     const listEl = document.getElementById("allLatestUpdatesList");
     if (!listEl) return;
-    const list = Array.isArray(items) ? items : [];
-    listEl.innerHTML = list.length
-      ? list.slice(0, 15).map(renderLatestUpdateRow).join("")
-      : `<li style="color:#64748b; font-size:0.86rem;">No latest updates available yet.</li>`;
+
+    const jobsAndCallLetters = (Array.isArray(items) ? items : []).filter(p => {
+      if (!p || p.status === "draft") return false;
+      const mc = (p.mainCat || "").toLowerCase();
+      const sc = (p.subCat || "").toLowerCase();
+      const isJobOrCl = mc === "jobs" || mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
+      if (!isJobOrCl) return false;
+
+      const diffDays = getIstDateDiffDays(p.lastDate);
+      // Last date khatam hone ke 3 din baad (diffDays < -3) list se auto remove
+      if (diffDays !== null && diffDays < -3) return false;
+      return true;
+    });
+
+    // 1) Active with lastDate (sabse nazdeek wali date sabse pehle)
+    // 2) Active without lastDate
+    // 3) Expired (-3 se -1 tak) sabse neeche CLOSE badge ke saath
+    jobsAndCallLetters.sort((a, b) => {
+      const dA = getIstDateDiffDays(a.lastDate);
+      const dB = getIstDateDiffDays(b.lastDate);
+
+      const groupA = dA === null ? 1 : (dA < 0 ? 2 : 0);
+      const groupB = dB === null ? 1 : (dB < 0 ? 2 : 0);
+
+      if (groupA !== groupB) return groupA - groupB;
+      if (groupA === 0) return dA - dB;
+      if (groupA === 2) return dB - dA;
+      return 0;
+    });
+
+    if (!jobsAndCallLetters.length) {
+      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No active Jobs or Call Letter updates available.</li>`;
+      return;
+    }
+
+    listEl.innerHTML = jobsAndCallLetters.map(renderLatestUpdateRow).join("");
+  }
+
+  function refreshQuickFilterCounts() {
+    const tabsWrap = document.getElementById("smQuickFilterTabs");
+    if (!tabsWrap || !Array.isArray(ALL_LIVE_POSTS)) return;
+
+    const baseList = ALL_LIVE_POSTS.filter(p => {
+      if (!p || p.status === "draft") return false;
+      const mc = (p.mainCat || "").toLowerCase();
+      return !(mc.includes("legal") || Boolean(p.price));
+    });
+
+    const closingSoonCount = baseList.filter(p => {
+      const d = getIstDateDiffDays(p.lastDate);
+      return d !== null && d >= 0 && d <= 7;
+    }).length;
+
+    const callLetterCount = baseList.filter(p => {
+      const mc = (p.mainCat || "").toLowerCase();
+      const sc = (p.subCat || "").toLowerCase();
+      return mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
+    }).length;
+
+    const yojanaCount = baseList.filter(p => {
+      const mc = (p.mainCat || "").toLowerCase();
+      const sc = (p.subCat || "").toLowerCase();
+      return mc.includes("yojana") || sc.includes("yojana");
+    }).length;
+
+    const labels = {
+      ALL: `All Updates`,
+      CLOSING_SOON: `Closing Soon <span class="sm-qtab-count">${closingSoonCount}</span>`,
+      CALL_LETTER: `Call Letters <span class="sm-qtab-count">${callLetterCount}</span>`,
+      YOJANA: `Schemes <span class="sm-qtab-count">${yojanaCount}</span>`
+    };
+
+    tabsWrap.querySelectorAll(".sm-qtab").forEach(btn => {
+      const mode = btn.getAttribute("data-qfilter");
+      if (mode && labels[mode]) {
+        btn.innerHTML = labels[mode];
+      }
+    });
+  }
+
+  function applyQuickUpdateFilter(mode, btnEl) {
+    CURRENT_QUICK_FILTER = mode;
+    document.querySelectorAll("#smQuickFilterTabs .sm-qtab").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+
+    const listEl = document.getElementById("allLatestUpdatesList");
+    if (!listEl) return;
+
+    const baseList = (ALL_LIVE_POSTS || []).filter(p => {
+      if (!p || p.status === "draft") return false;
+      const mc = (p.mainCat || "").toLowerCase();
+      return !(mc.includes("legal") || Boolean(p.price));
+    });
+
+    if (mode === "ALL") {
+      renderLatestUpdatesTable(baseList);
+      return;
+    }
+
+    let filtered = baseList;
+    if (mode === "CLOSING_SOON") {
+      filtered = baseList.filter(p => {
+        const d = getIstDateDiffDays(p.lastDate);
+        return d !== null && d >= 0 && d <= 7;
+      }).sort((a, b) => getIstDateDiffDays(a.lastDate) - getIstDateDiffDays(b.lastDate));
+    } else if (mode === "CALL_LETTER") {
+      filtered = baseList.filter(p => {
+        const mc = (p.mainCat || "").toLowerCase();
+        const sc = (p.subCat || "").toLowerCase();
+        return mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
+      });
+    } else if (mode === "YOJANA") {
+      filtered = baseList.filter(p => {
+        const mc = (p.mainCat || "").toLowerCase();
+        const sc = (p.subCat || "").toLowerCase();
+        return mc.includes("yojana") || sc.includes("yojana");
+      });
+    }
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No items found in this filter right now.</li>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.slice(0, 15).map(renderLatestUpdateRow).join("");
   }
 
   function fillBox(elementId, items, emptyMsg) {
@@ -684,7 +965,8 @@
         ? topFeatured.slice(0, 6).map(p => `<a href="${getPostHref(p)}">&#9733; ${p.title}</a>`).join("")
         : "Welcome to ShivMitra.in — Latest Government Jobs & Call Letter Updates";
 
-      renderLatestUpdatesTable(topFeatured.length ? topFeatured : ALL_LIVE_POSTS.filter(isNotLegalOrPaid));
+      refreshQuickFilterCounts();
+      renderLatestUpdatesTable(ALL_LIVE_POSTS);
 
       fillBox("listSarkari", CAT_BUCKETS.SARKARI, "No Government Jobs published yet.");
       fillBox("listCallLetter", CAT_BUCKETS.CALL_LETTER, "No Call Letters published yet.");
@@ -940,53 +1222,6 @@
     } else {
       triggerGoogleTranslateCombo(lang);
     }
-  }
-
-  function getLastDateBadgeHtml(lastDateStr) {
-    if (!lastDateStr) return "";
-
-    const cleanDate = String(lastDateStr).trim();
-    const match = cleanDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (!match) return "";
-
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-
-    const istParts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }).format(new Date()).split("-");
-
-    const todayUtcMs = Date.UTC(Number(istParts[0]), Number(istParts[1]) - 1, Number(istParts[2]));
-    const targetUtcMs = Date.UTC(year, month - 1, day);
-    const diffDays = Math.round((targetUtcMs - todayUtcMs) / 86400000);
-
-    const formattedDate = `${String(day).padStart(2, "0")}-${String(month).padStart(2, "0")}-${year}`;
-
-    let badgeText = "";
-    let badgeClass = "sm-badge--ok";
-
-    if (diffDays < 0) {
-      badgeText = "Date Over";
-      badgeClass = "sm-badge--danger";
-    } else if (diffDays === 0) {
-      badgeText = "Today is the Last Date";
-      badgeClass = "sm-badge--danger";
-    } else if (diffDays <= 3) {
-      badgeText = `${diffDays} ${diffDays === 1 ? "Day" : "Days"} Remaining`;
-      badgeClass = "sm-badge--danger";
-    } else if (diffDays <= 7) {
-      badgeText = `${diffDays} Days Remaining`;
-      badgeClass = "sm-badge--warn";
-    } else {
-      badgeText = `${diffDays} Days Remaining`;
-      badgeClass = "sm-badge--ok";
-    }
-
-    return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge ${badgeClass}">${badgeText}</span>`;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
