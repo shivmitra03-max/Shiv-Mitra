@@ -195,38 +195,37 @@
   mailEl.textContent = `Email: ${OFFICIAL_EMAIL_ID}`;
 
   let currentLoadedPost = null;
+function getPostBannerUrl(post) {
+  if (!post || typeof post !== "object") return "";
+  const raw =
+    post.bannerImg ||
+    post.image ||
+    post.banner ||
+    post.poster ||
+    post.thumbnail ||
+    post.cover ||
+    "";
+  const cleaned = String(raw).trim();
+  if (!cleaned) return "";
+  if (/^(https?:\/\/|data:image\/)/i.test(cleaned)) return cleaned;
+  return cleaned.replace(/^\.?\//, "");
+}
 
-  function getPostBannerUrl(post) {
-    if (!post || typeof post !== "object") return "";
-    const raw =
-      post.bannerImg ||
-      post.image ||
-      post.banner ||
-      post.poster ||
-      post.thumbnail ||
-      post.cover ||
-      "";
-    const cleaned = String(raw).trim();
-    if (!cleaned) return "";
-    if (/^(https?:\/\/|data:image\/|\/)/i.test(cleaned)) return cleaned;
-    return cleaned.replace(/^\.?\//, "");
-  }
-
-  function renderPostBanner(post) {
-    const imgUrl = getPostBannerUrl(post);
-    if (!imgUrl) return "";
-    const safeTitle = String(post.title || "Post Banner").replace(/"/g, "&quot;");
-    return `
-      <div class="sm-post-banner-wrap">
-        <img
-          src="${imgUrl}"
-          alt="${safeTitle}"
-          class="featured-img"
-          onerror="this.closest('.sm-post-banner-wrap').style.display='none';"
-        />
-      </div>
-    `;
-  }
+function renderPostBanner(post) {
+  const imgUrl = getPostBannerUrl(post);
+  if (!imgUrl) return "";
+  const safeTitle = String(post.title || "Post Banner").replace(/"/g, "&quot;");
+  return `
+    <div class="sm-post-banner-wrap">
+      <img
+        src="${imgUrl}"
+        alt="${safeTitle}"
+        class="featured-img"
+        loading="eager"
+      />
+    </div>
+  `;
+}
 
   async function sharePostRichWhatsApp() {
     if (!currentLoadedPost) return;

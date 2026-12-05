@@ -1560,67 +1560,70 @@ async function savePost() {
             renderManageTable();
             renderDrafts();
         }
-        function getDemoBannerSrc(postObj) {
-    const localPreview =
-        document.getElementById("bannerPreview")?.getAttribute("src") ||
-        document.getElementById("pBannerData")?.value ||
-        "";
+function getDemoBannerSrc(postObj) {
+  const hiddenVal = (document.getElementById("pBannerData")?.value || "").trim();
+  if (hiddenVal) return hiddenVal;
 
-    if (localPreview && localPreview.trim()) return localPreview.trim();
-    return postObj && postObj.bannerImg ? postObj.bannerImg : "";
+  const prevEl = document.getElementById("bannerPreview");
+  const prevSrc = (prevEl?.getAttribute("src") || "").trim();
+  if (prevEl && prevSrc && prevEl.complete && prevEl.naturalWidth > 0) {
+    return prevSrc;
+  }
+
+  return postObj && postObj.bannerImg ? String(postObj.bannerImg).trim() : "";
 }
 
 function openDemoPreview(highlightPublish = false) {
-    const p = getDraftFormObject();
-    if (!p.title || !p.summary || !p.content) {
-        alert("Pehle Post Title, Short Summary aur Full Content bharein!");
-        return;
-    }
+  const p = getDraftFormObject();
+  if (!p.title || !p.summary || !p.content) {
+    alert("Pehle Post Title, Short Summary aur Full Content bharein!");
+    return;
+  }
 
-    const demoImgSrc = getDemoBannerSrc(p);
-    const demoBannerHtml = demoImgSrc
-        ? `<div style="margin:14px 0; text-align:center;"><img src="${demoImgSrc}" alt="Banner Preview" class="demo-banner" onerror="this.style.display='none';" /></div>`
-        : `<div style="background:#fef2f2; color:#991b1b; padding:10px; border-radius:6px; font-size:0.82rem; margin-bottom:12px;">&#9888; No Banner Image Selected</div>`;
+  const demoImgSrc = getDemoBannerSrc(p);
+  const demoBannerHtml = demoImgSrc
+    ? `<div style="margin:14px 0; text-align:center;"><img src="${demoImgSrc}" alt="Banner Preview" class="demo-banner" /></div>`
+    : `<div style="background:#fef2f2; color:#991b1b; padding:10px; border-radius:6px; font-size:0.82rem; margin-bottom:12px;">&#9888; No Banner Image Selected</div>`;
 
-    const badgeInfo = p.mainCat === 'Call Letter'
-        ? (p.examDate ? `Exam Date: ${p.examDate}` : '')
-        : (p.qualification ? `Qualification: ${p.qualification}` : '');
+  const badgeInfo = p.mainCat === 'Call Letter'
+    ? (p.examDate ? `Exam Date: ${p.examDate}` : '')
+    : (p.qualification ? `Qualification: ${p.qualification}` : '');
 
-    const lc = p.linkControls || {};
-    let rows = [];
-    if (lc.showAction && p.actionLink) rows.push(`<tr><td>${lc.actionLabel}</td><td><strong>${p.actionLink}</strong></td></tr>`);
-    if (lc.showPdf && p.pdfLink) rows.push(`<tr><td>${lc.pdfLabel}</td><td><strong>${p.pdfLink}</strong></td></tr>`);
-    if (lc.showSite && p.officialSite) rows.push(`<tr><td>${lc.siteLabel}</td><td><strong>${p.officialSite}</strong></td></tr>`);
-    if (lc.showWa) rows.push(`<tr><td>Join Official WhatsApp Group</td><td><strong>Enabled ✔</strong></td></tr>`);
-    if (lc.showTg) rows.push(`<tr><td>Join Official Telegram Channel</td><td><strong>Enabled ✔</strong></td></tr>`);
-    const linksRows = rows.length ? rows.join('') : `<tr><td colspan="2">No external links selected for this post.</td></tr>`;
+  const lc = p.linkControls || {};
+  let rows = [];
+  if (lc.showAction && p.actionLink) rows.push(`<tr><td>${lc.actionLabel}</td><td><strong>${p.actionLink}</strong></td></tr>`);
+  if (lc.showPdf && p.pdfLink) rows.push(`<tr><td>${lc.pdfLabel}</td><td><strong>${p.pdfLink}</strong></td></tr>`);
+  if (lc.showSite && p.officialSite) rows.push(`<tr><td>${lc.siteLabel}</td><td><strong>${p.officialSite}</strong></td></tr>`);
+  if (lc.showWa) rows.push(`<tr><td>Join Official WhatsApp Group</td><td><strong>Enabled ✔</strong></td></tr>`);
+  if (lc.showTg) rows.push(`<tr><td>Join Official Telegram Channel</td><td><strong>Enabled ✔</strong></td></tr>`);
+  const linksRows = rows.length ? rows.join('') : `<tr><td colspan="2">No external links selected for this post.</td></tr>`;
 
-    document.getElementById('demoPreviewContent').innerHTML = `
-        <div class="demo-article-card">
-            <div style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">
-                Home &raquo; ${p.mainCat} &raquo; <strong>${p.subCat}</strong>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                <span style="background:#1d4ed8; color:#fff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:4px;">${p.subCat}</span>
-                <span style="font-size:0.8rem; color:#475569; font-weight:600;">Date: ${p.date}</span>
-                ${badgeInfo ? `<span style="background:#dcfce7; color:#166534; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:4px;">${badgeInfo}</span>` : ''}
-            </div>
-            <h1>${p.title}</h1>
-            ${demoBannerHtml}
-            <div style="background:#eff6ff; border-left:4px solid #1d4ed8; padding:10px 12px; border-radius:5px; font-size:0.88rem; margin-bottom:14px;">
-                <strong>Homepage Card Summary:</strong> ${p.summary}
-            </div>
-            <div class="demo-content">${p.content}</div>
-            <div style="margin-top:18px; border:2px solid #0f2942; border-radius:7px; overflow:hidden;">
-                <div style="background:#b91c1c; color:#fff; text-align:center; font-weight:800; padding:8px; font-size:0.92rem;">Selected Official Links Preview</div>
-                <table style="margin:0;">${linksRows}</table>
-            </div>
-        </div>
-    `;
+  document.getElementById('demoPreviewContent').innerHTML = `
+    <div class="demo-article-card">
+      <div style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">
+        Home &raquo; ${p.mainCat} &raquo; <strong>${p.subCat}</strong>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span style="background:#1d4ed8; color:#fff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:4px;">${p.subCat}</span>
+        <span style="font-size:0.8rem; color:#475569; font-weight:600;">Date: ${p.date}</span>
+        ${badgeInfo ? `<span style="background:#dcfce7; color:#166534; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:4px;">${badgeInfo}</span>` : ''}
+      </div>
+      <h1>${p.title}</h1>
+      ${demoBannerHtml}
+      <div style="background:#eff6ff; border-left:4px solid #1d4ed8; padding:10px 12px; border-radius:5px; font-size:0.88rem; margin-bottom:14px;">
+        <strong>Homepage Card Summary:</strong> ${p.summary}
+      </div>
+      <div class="demo-content">${p.content}</div>
+      <div style="margin-top:18px; border:2px solid #0f2942; border-radius:7px; overflow:hidden;">
+        <div style="background:#b91c1c; color:#fff; text-align:center; font-weight:800; padding:8px; font-size:0.92rem;">Selected Official Links Preview</div>
+        <table style="margin:0;">${linksRows}</table>
+      </div>
+    </div>
+  `;
 
-    const pubBtn = document.getElementById('confirmPublishFromDemoBtn');
-    pubBtn.style.boxShadow = highlightPublish ? "0 0 0 3px #86efac" : "none";
-    document.getElementById('demoPreviewModal').style.display = 'block';
+  const pubBtn = document.getElementById('confirmPublishFromDemoBtn');
+  pubBtn.style.boxShadow = highlightPublish ? "0 0 0 3px #86efac" : "none";
+  document.getElementById('demoPreviewModal').style.display = 'block';
 }
 
 function closeDemoPreview() { document.getElementById('demoPreviewModal').style.display = 'none'; }
