@@ -530,10 +530,32 @@
     return `post.html?id=${post.id}`;
   }
 
-  // Category cards me last date show nahi hogi
+  // Sirf 2 din tak ki nayi posts par NEW dikhane ke liye
+  function isRecentPost(post, maxDays = 2) {
+    if (!post || !post.date) return false;
+    const parsedMs = Date.parse(String(post.date).trim());
+    if (Number.isNaN(parsedMs)) return false;
+
+    const istParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date()).split("-");
+
+    const todayUtcMs = Date.UTC(Number(istParts[0]), Number(istParts[1]) - 1, Number(istParts[2]));
+    const postDateObj = new Date(parsedMs);
+    const postUtcMs = Date.UTC(postDateObj.getUTCFullYear(), postDateObj.getUTCMonth(), postDateObj.getUTCDate());
+    const ageDays = Math.floor((todayUtcMs - postUtcMs) / 86400000);
+
+    return ageDays >= 0 && ageDays <= maxDays;
+  }
+
+  // Category cards me last date show nahi hogi, aur NEW sirf 2 din dikhega
   function renderItemRow(post) {
     const titleText = typeof escapeHtml === "function" ? escapeHtml(post.title) : post.title;
-    return `<li><a href="${getPostHref(post)}">&#9656; ${titleText}</a><span class="tag-new">NEW</span></li>`;
+    const newBadge = isRecentPost(post, 2) ? `<span class="tag-new">NEW</span>` : "";
+    return `<li><a href="${getPostHref(post)}">&#9656; ${titleText}</a>${newBadge}</li>`;
   }
 
   // All Latest Important Updates table row me last date & badge show honge
