@@ -83,13 +83,62 @@
     .container { max-width: 1180px; margin: 16px auto; padding: 0 12px; }
     .ad-slot { max-width: 1180px; margin: 12px auto; text-align: center; }
 
-    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
     @media (max-width: 850px) { .highlight-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .highlight-grid { grid-template-columns: 1fr; } }
 
     .hl-box { display: block; padding: 12px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.92rem; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
     .hl-0 { background: #1d4ed8; } .hl-1 { background: #15803d; } .hl-2 { background: #b91c1c; }
     .hl-3 { background: #7e22ce; } .hl-4 { background: #c2410c; } .hl-5 { background: #0f766e; }
+
+    /* All Latest Important Updates Table Section */
+    .sm-latest-updates-wrap {
+      margin-bottom: 20px;
+      border: 2px solid var(--navy);
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .sm-latest-updates-header {
+      background: linear-gradient(90deg, #b91c1c 0%, #db2777 50%, #9333ea 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-align: center;
+      padding: 10px 14px;
+      letter-spacing: 0.2px;
+    }
+    .sm-latest-updates-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .sm-latest-updates-list li {
+      padding: 10px 14px;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #0f172a;
+    }
+    .sm-latest-updates-list li:last-child {
+      border-bottom: none;
+    }
+    .sm-latest-updates-list a {
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .sm-latest-updates-list a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+    .sm-apply-tag {
+      color: #dc2626;
+      font-weight: 800;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
 
     .portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     @media (max-width: 950px) { .portal-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -148,36 +197,37 @@
     .footer-social a { padding: 6px 14px; border-radius: 5px; color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700; }
 
     .sm-last-date {
-  font-size: 12px;
-  font-weight: 600;
-  color: #b91c1c;
-  margin-left: 4px;
-}
+      font-size: 12px;
+      font-weight: 700;
+      color: #dc2626;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
 
-.sm-badge {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 2px 7px;
-  border-radius: 3px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #ffffff;
-  vertical-align: middle;
-  white-space: nowrap;
-}
+    .sm-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
 
-.sm-badge--danger {
-  background-color: #dc2626;
-}
+    .sm-badge--danger {
+      background-color: #dc2626;
+    }
 
-.sm-badge--warn {
-  background-color: #d97706;
-}
+    .sm-badge--warn {
+      background-color: #d97706;
+    }
 
-.sm-badge--ok {
-  background-color: #15803d;
-}
+    .sm-badge--ok {
+      background-color: #15803d;
+    }
   </style>
 </head>
 <body>
@@ -315,10 +365,20 @@
     <ul class="cat-list" id="filteredResultsList"></ul>
   </div>
 
-  <!-- Top 6 Coloured Highlight Boxes (1st Priority: Jobs & Call Letters, 2nd: Schemes) -->
+  <!-- Top 6 Coloured Highlight Boxes (No Last Date Badge) -->
   <div class="highlight-grid" id="highlightGrid"></div>
 
-  <!-- PRIORITY ORDERED 6-BOX PORTAL GRID -->
+  <!-- All Latest Important Updates Table (With Last Date & Countdown Badge) -->
+  <section class="sm-latest-updates-wrap" id="allLatestUpdatesSection">
+    <div class="sm-latest-updates-header">
+      &#128276; All Latest Important Updates &#128276;
+    </div>
+    <ul class="sm-latest-updates-list" id="allLatestUpdatesList">
+      <li style="color:#64748b; font-size:0.86rem;">Loading latest updates...</li>
+    </ul>
+  </section>
+
+  <!-- PRIORITY ORDERED 6-BOX PORTAL GRID (No Last Date Badge in Cards) -->
   <div class="portal-grid">
     <!-- 1st Priority: Government Jobs -->
     <section class="cat-box" id="sarkari-jobs">
@@ -473,9 +533,26 @@
     return `post.html?id=${post.id}`;
   }
 
+  // Category cards me last date show nahi hogi
   function renderItemRow(post) {
     const titleText = typeof escapeHtml === "function" ? escapeHtml(post.title) : post.title;
-    return `<li><a href="${getPostHref(post)}">&#9656; ${titleText}</a><span class="tag-new">NEW</span>${getLastDateBadgeHtml(post.lastDate)}</li>`;
+    return `<li><a href="${getPostHref(post)}">&#9656; ${titleText}</a><span class="tag-new">NEW</span></li>`;
+  }
+
+  // All Latest Important Updates table row me last date & badge show honge
+  function renderLatestUpdateRow(post) {
+    const titleText = typeof escapeHtml === "function" ? escapeHtml(post.title || "") : (post.title || "");
+    const prefixText = (post.mainCat || "").toLowerCase() === "call letter" ? "Download >" : "Apply Online >";
+    return `<li><span class="sm-apply-tag">${prefixText}</span><a href="${getPostHref(post)}">${titleText}</a>${getLastDateBadgeHtml(post.lastDate)}</li>`;
+  }
+
+  function renderLatestUpdatesTable(items) {
+    const listEl = document.getElementById("allLatestUpdatesList");
+    if (!listEl) return;
+    const list = Array.isArray(items) ? items : [];
+    listEl.innerHTML = list.length
+      ? list.slice(0, 15).map(renderLatestUpdateRow).join("")
+      : `<li style="color:#64748b; font-size:0.86rem;">No latest updates available yet.</li>`;
   }
 
   function fillBox(elementId, items, emptyMsg) {
@@ -591,6 +668,8 @@
       document.getElementById("highlightGrid").innerHTML = topFeatured.slice(0, 6).map((p, idx) =>
         `<a href="${getPostHref(p)}" class="hl-box hl-${idx % 6}">${p.title}</a>`
       ).join("");
+
+      renderLatestUpdatesTable(topFeatured.length ? topFeatured : ALL_LIVE_POSTS.filter(isNotLegalOrPaid));
 
       fillBox("listSarkari", CAT_BUCKETS.SARKARI, "No Government Jobs published yet.");
       fillBox("listCallLetter", CAT_BUCKETS.CALL_LETTER, "No Call Letters published yet.");
@@ -847,53 +926,53 @@
       triggerGoogleTranslateCombo(lang);
     }
   }
+
   function getLastDateBadgeHtml(lastDateStr) {
-  if (!lastDateStr) return "";
+    if (!lastDateStr) return "";
 
-  const cleanDate = String(lastDateStr).trim();
-  const match = cleanDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!match) return "";
+    const cleanDate = String(lastDateStr).trim();
+    const match = cleanDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return "";
 
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
 
-  // Aaj ki IST date nikalna
-  const istParts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(new Date()).split("-");
+    const istParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date()).split("-");
 
-  const todayUtcMs = Date.UTC(Number(istParts[0]), Number(istParts[1]) - 1, Number(istParts[2]));
-  const targetUtcMs = Date.UTC(year, month - 1, day);
-  const diffDays = Math.round((targetUtcMs - todayUtcMs) / 86400000);
+    const todayUtcMs = Date.UTC(Number(istParts[0]), Number(istParts[1]) - 1, Number(istParts[2]));
+    const targetUtcMs = Date.UTC(year, month - 1, day);
+    const diffDays = Math.round((targetUtcMs - todayUtcMs) / 86400000);
 
-  const formattedDate = `${String(day).padStart(2, "0")}-${String(month).padStart(2, "0")}-${year}`;
+    const formattedDate = `${String(day).padStart(2, "0")}-${String(month).padStart(2, "0")}-${year}`;
 
-  let badgeText = "";
-  let badgeClass = "sm-badge--ok";
+    let badgeText = "";
+    let badgeClass = "sm-badge--ok";
 
-  if (diffDays < 0) {
-    badgeText = "Date Over";
-    badgeClass = "sm-badge--danger";
-  } else if (diffDays === 0) {
-    badgeText = "Today is the Last Date";
-    badgeClass = "sm-badge--danger";
-  } else if (diffDays <= 3) {
-    badgeText = `${diffDays} ${diffDays === 1 ? "Day" : "Days"} Remaining`;
-    badgeClass = "sm-badge--danger";
-  } else if (diffDays <= 7) {
-    badgeText = `${diffDays} Days Remaining`;
-    badgeClass = "sm-badge--warn";
-  } else {
-    badgeText = `${diffDays} Days Remaining`;
-    badgeClass = "sm-badge--ok";
+    if (diffDays < 0) {
+      badgeText = "Date Over";
+      badgeClass = "sm-badge--danger";
+    } else if (diffDays === 0) {
+      badgeText = "Today is the Last Date";
+      badgeClass = "sm-badge--danger";
+    } else if (diffDays <= 3) {
+      badgeText = `${diffDays} ${diffDays === 1 ? "Day" : "Days"} Remaining`;
+      badgeClass = "sm-badge--danger";
+    } else if (diffDays <= 7) {
+      badgeText = `${diffDays} Days Remaining`;
+      badgeClass = "sm-badge--warn";
+    } else {
+      badgeText = `${diffDays} Days Remaining`;
+      badgeClass = "sm-badge--ok";
+    }
+
+    return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge ${badgeClass}">${badgeText}</span>`;
   }
-
-  return ` <span class="sm-last-date">(Last: ${formattedDate})</span> <span class="sm-badge ${badgeClass}">${badgeText}</span>`;
-}
 
   document.addEventListener('DOMContentLoaded', function () {
     const saved = localStorage.getItem('shiv_site_lang') || 'en';
