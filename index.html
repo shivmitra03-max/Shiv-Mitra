@@ -425,13 +425,17 @@
     <!-- 5. THIRD PRIORITY: Online Service Guides -->
     <li class="nav-item">
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Online Services <span class="caret">&#9662;</span></a>
-      <ul class="dropdown-menu">
-        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'ALL')">All Online Service Guides</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'PAN & Aadhaar')">PAN & Aadhaar Services</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Ration Card')">Ration Card & Civil Supplies</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Certificates')">Income / Caste / Domicile</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Digital Gujarat')">Digital Gujarat & PM Kisan</a></li>
-      </ul>
+  <ul class="dropdown-menu">
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'ALL')">All Online Service Guides</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'PAN & Aadhaar')">PAN &amp; Aadhaar Services</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Ration Card')">Ration Card &amp; Civil Supplies</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Certificates')">Income / Caste / Domicile</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Passport & Driving Licence')">Passport &amp; Driving Licence (RTO)</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Digital Gujarat')">Digital Gujarat &amp; e-District Services</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'PM Kisan')">PM Kisan, Ayushman Card &amp; Pension</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Education')">Education &amp; Board Services</a></li>
+      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Other')">Other Online Services</a></li>
+</ul>
     </li>
 
     <!-- 6. SEPARATE PAGE: Legal Formats -->
@@ -643,12 +647,16 @@
       { key: "State Yojana", label: "Gujarat State Schemes" },
       { key: "Central Yojana", label: "Central Govt Schemes" }
     ],
-    ONLINE_SERVICES: [
+   ONLINE_SERVICES: [
       { key: "ALL", label: "All Service Guides" },
       { key: "PAN & Aadhaar", label: "PAN & Aadhaar" },
       { key: "Ration Card", label: "Ration Card" },
       { key: "Certificates", label: "Income / Caste / Domicile" },
-      { key: "Digital Gujarat", label: "Digital Gujarat & PM Kisan" }
+      { key: "Passport & Driving Licence", label: "Passport & RTO" },
+      { key: "Digital Gujarat", label: "Digital Gujarat & e-District" },
+      { key: "PM Kisan", label: "PM Kisan, Ayushman & Pension" },
+      { key: "Education", label: "Education & Board" },
+      { key: "Other", label: "Other Online Services" }
     ]
   };
 
