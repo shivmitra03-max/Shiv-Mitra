@@ -985,18 +985,21 @@
         )
       };
 
-      const firstPriority = ALL_LIVE_POSTS.filter(p =>
-        isNotLegalOrPaid(p) &&
-        ((p.mainCat || "").toLowerCase() === "jobs" || (p.mainCat || "").toLowerCase() === "call letter")
-      );
-      const secondPriority = CAT_BUCKETS.YOJANA;
-      const thirdPriority = CAT_BUCKETS.ONLINE_SERVICES;
-      const topFeatured = [...firstPriority, ...secondPriority, ...thirdPriority];
+      function getPostSortScore(post) {
+  const numId = Number(post && post.id);
+  if (!Number.isNaN(numId) && numId > 0) return numId;
+  const parsedDate = Date.parse(String((post && post.date) || "").trim());
+  return Number.isNaN(parsedDate) ? 0 : parsedDate;
+}
 
-      const marquee = document.getElementById("breakingMarquee");
-      marquee.innerHTML = topFeatured.length
-        ? topFeatured.slice(0, 6).map(p => `<a href="${getPostHref(p)}">&#9733; ${p.title}</a>`).join("")
-        : "Welcome to ShivMitra.in — Latest Government Jobs & Call Letter Updates";
+const latestUploadedPosts = [...ALL_LIVE_POSTS]
+  .filter(isNotLegalOrPaid)
+  .sort((a, b) => getPostSortScore(b) - getPostSortScore(a));
+
+const marquee = document.getElementById("breakingMarquee");
+marquee.innerHTML = latestUploadedPosts.length
+  ? latestUploadedPosts.slice(0, 8).map(p => `<a href="${getPostHref(p)}">&#9733; ${p.title}</a>`).join("")
+  : "Welcome to ShivMitra.in — Latest Government Jobs & Call Letter Updates";
 
       refreshQuickFilterCounts();
       renderLatestUpdatesTable(ALL_LIVE_POSTS);
