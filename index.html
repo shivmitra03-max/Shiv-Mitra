@@ -327,38 +327,38 @@
     }
 
     .social-btns {
-  display: flex;
-  gap: 8px;
-  flex-wrap: nowrap;
-}
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
 
-.btn-social {
-  flex: 1;
-  text-align: center;
-  padding: 7px 12px;
-  border-radius: 5px;
-  color: #fff;
-  text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
+    .btn-social {
+      flex: 1;
+      text-align: center;
+      padding: 7px 12px;
+      border-radius: 5px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
 
-@media (max-width: 640px) {
-  .social-bar {
-    padding: 8px 10px;
-    gap: 8px;
-  }
-  .social-btns {
-    width: 100%;
-    flex-wrap: nowrap;
-  }
-  .btn-social {
-    flex: 1;
-    padding: 7px 8px;
-    font-size: 0.78rem;
-  }
-}
+    @media (max-width: 640px) {
+      .social-bar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .social-btns {
+        width: 100%;
+        flex-wrap: nowrap;
+      }
+      .btn-social {
+        flex: 1;
+        padding: 7px 8px;
+        font-size: 0.78rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -385,9 +385,11 @@
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Government Jobs <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
         <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'ALL')">All Government Jobs</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'OJAS')">OJAS Gujarat Recruitment</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'GPSC')">GPSC / GSSSB Updates</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'SSC')">SSC / Railway / Central Govt</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'Sarkari Jobs')">Sarkari Jobs</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'OJAS Gujarat')">OJAS Gujarat</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'GPSC / GSSSB')">GPSC / GSSSB</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'SSC / Railway / Central')">SSC / Railway / Central</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('SARKARI', 'Other')">Other</a></li>
       </ul>
     </li>
 
@@ -396,8 +398,9 @@
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Call Letters <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
         <li><a href="javascript:void(0)" onclick="openCategoryView('CALL_LETTER', 'ALL')">All Call Letters / Admit Cards</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('CALL_LETTER', 'Gujarat Call Letter')">Gujarat Call Letter (OJAS/GPSC)</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('CALL_LETTER', 'Central & Bank')">Central & Bank Admit Card</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('CALL_LETTER', 'Gujarat Call Letter (OJAS/GPSC)')">Gujarat Call Letter (OJAS/GPSC)</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('CALL_LETTER', 'Central & Bank Admit Card')">Central &amp; Bank Admit Card</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('CALL_LETTER', 'Other')">Other</a></li>
       </ul>
     </li>
 
@@ -406,9 +409,10 @@
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Bank & Private Jobs <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
         <li><a href="javascript:void(0)" onclick="openCategoryView('BANK_PRIVATE', 'ALL')">All Bank & Private Jobs</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('BANK_PRIVATE', 'Bank Jobs')">Bank Jobs (IBPS / SBI / RBI)</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('BANK_PRIVATE', 'Bank Jobs')">Bank Jobs</a></li>
         <li><a href="javascript:void(0)" onclick="openCategoryView('BANK_PRIVATE', 'Private Jobs')">Private Jobs</a></li>
-        <li><a href="javascript:void(0)" onclick="openCategoryView('BANK_PRIVATE', 'Apprenticeship')">Apprenticeship / Contract Jobs</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('BANK_PRIVATE', 'Apprenticeship / Contract Jobs')">Apprenticeship / Contract Jobs</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('BANK_PRIVATE', 'Other')">Other</a></li>
       </ul>
     </li>
 
@@ -425,17 +429,17 @@
     <!-- 5. THIRD PRIORITY: Online Service Guides -->
     <li class="nav-item">
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Online Services <span class="caret">&#9662;</span></a>
-  <ul class="dropdown-menu">
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'ALL')">All Online Service Guides</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'PAN & Aadhaar')">PAN &amp; Aadhaar Services</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Ration Card')">Ration Card &amp; Civil Supplies</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Certificates')">Income / Caste / Domicile</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Passport & Driving Licence')">Passport &amp; Driving Licence (RTO)</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Digital Gujarat')">Digital Gujarat &amp; e-District Services</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'PM Kisan')">PM Kisan, Ayushman Card &amp; Pension</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Education')">Education &amp; Board Services</a></li>
-      <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Other')">Other Online Services</a></li>
-</ul>
+      <ul class="dropdown-menu">
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'ALL')">All Online Service Guides</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'PAN & Aadhaar')">PAN &amp; Aadhaar Services</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Ration Card')">Ration Card &amp; Civil Supplies</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Certificates')">Income / Caste / Domicile</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Passport & Driving Licence')">Passport &amp; Driving Licence (RTO)</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Digital Gujarat')">Digital Gujarat &amp; e-District Services</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'PM Kisan')">PM Kisan, Ayushman Card &amp; Pension</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Education')">Education &amp; Board Services</a></li>
+        <li><a href="javascript:void(0)" onclick="openCategoryView('ONLINE_SERVICES', 'Other')">Other Online Services</a></li>
+      </ul>
     </li>
 
     <!-- 6. SEPARATE PAGE: Legal Formats -->
@@ -508,7 +512,7 @@
       <button type="button" class="sm-qtab" data-qfilter="CALL_LETTER" onclick="applyQuickUpdateFilter('CALL_LETTER', this)">Call Letters</button>
       <button type="button" class="sm-qtab" data-qfilter="YOJANA" onclick="applyQuickUpdateFilter('YOJANA', this)">Schemes</button>
     </div>
-    </div>
+  </div>
 
   <!-- All Latest Important Updates Scrollable Table (Jobs & Call Letters Only) -->
   <section class="sm-latest-updates-wrap" id="allLatestUpdatesSection">
@@ -627,27 +631,31 @@
   const SUB_CHIPS_CONFIG = {
     SARKARI: [
       { key: "ALL", label: "All Government Jobs" },
-      { key: "OJAS", label: "OJAS Gujarat" },
-      { key: "GPSC", label: "GPSC / GSSSB" },
-      { key: "SSC", label: "SSC / Railway / Central" }
+      { key: "Sarkari Jobs", label: "Sarkari Jobs" },
+      { key: "OJAS Gujarat", label: "OJAS Gujarat" },
+      { key: "GPSC / GSSSB", label: "GPSC / GSSSB" },
+      { key: "SSC / Railway / Central", label: "SSC / Railway / Central" },
+      { key: "Other", label: "Other" }
     ],
     CALL_LETTER: [
       { key: "ALL", label: "All Call Letters" },
-      { key: "Gujarat Call Letter", label: "Gujarat Call Letter (OJAS/GPSC)" },
-      { key: "Central & Bank", label: "Central & Bank Admit Card" }
+      { key: "Gujarat Call Letter (OJAS/GPSC)", label: "Gujarat Call Letter (OJAS/GPSC)" },
+      { key: "Central & Bank Admit Card", label: "Central & Bank Admit Card" },
+      { key: "Other", label: "Other" }
     ],
     BANK_PRIVATE: [
       { key: "ALL", label: "All Bank & Private" },
       { key: "Bank Jobs", label: "Bank Jobs" },
       { key: "Private Jobs", label: "Private Jobs" },
-      { key: "Apprenticeship", label: "Apprenticeship / Contract" }
+      { key: "Apprenticeship / Contract Jobs", label: "Apprenticeship / Contract Jobs" },
+      { key: "Other", label: "Other" }
     ],
     YOJANA: [
       { key: "ALL", label: "All Schemes" },
       { key: "State Yojana", label: "Gujarat State Schemes" },
       { key: "Central Yojana", label: "Central Govt Schemes" }
     ],
-   ONLINE_SERVICES: [
+    ONLINE_SERVICES: [
       { key: "ALL", label: "All Service Guides" },
       { key: "PAN & Aadhaar", label: "PAN & Aadhaar" },
       { key: "Ration Card", label: "Ration Card" },
@@ -770,14 +778,10 @@
       if (!isJobOrCl) return false;
 
       const diffDays = getIstDateDiffDays(p.lastDate);
-      // Last date khatam hone ke 3 din baad (diffDays < -3) list se auto remove
       if (diffDays !== null && diffDays < -3) return false;
       return true;
     });
 
-    // 1) Active with lastDate (sabse nazdeek wali date sabse pehle)
-    // 2) Active without lastDate
-    // 3) Expired (-3 se -1 tak) sabse neeche CLOSE badge ke saath
     jobsAndCallLetters.sort((a, b) => {
       const dA = getIstDateDiffDays(a.lastDate);
       const dB = getIstDateDiffDays(b.lastDate);
@@ -943,6 +947,13 @@
     return Array.isArray(fullData) ? fullData : [];
   }
 
+  function getPostSortScore(post) {
+    const numId = Number(post && post.id);
+    if (!Number.isNaN(numId) && numId > 0) return numId;
+    const parsedDate = Date.parse(String((post && post.date) || "").trim());
+    return Number.isNaN(parsedDate) ? 0 : parsedDate;
+  }
+
   async function initPortal() {
     loadAnalyticsAndAds();
     try {
@@ -985,21 +996,14 @@
         )
       };
 
-      function getPostSortScore(post) {
-  const numId = Number(post && post.id);
-  if (!Number.isNaN(numId) && numId > 0) return numId;
-  const parsedDate = Date.parse(String((post && post.date) || "").trim());
-  return Number.isNaN(parsedDate) ? 0 : parsedDate;
-}
+      const latestUploadedPosts = [...ALL_LIVE_POSTS]
+        .filter(isNotLegalOrPaid)
+        .sort((a, b) => getPostSortScore(b) - getPostSortScore(a));
 
-const latestUploadedPosts = [...ALL_LIVE_POSTS]
-  .filter(isNotLegalOrPaid)
-  .sort((a, b) => getPostSortScore(b) - getPostSortScore(a));
-
-const marquee = document.getElementById("breakingMarquee");
-marquee.innerHTML = latestUploadedPosts.length
-  ? latestUploadedPosts.slice(0, 8).map(p => `<a href="${getPostHref(p)}">&#9733; ${p.title}</a>`).join("")
-  : "Welcome to ShivMitra.in — Latest Government Jobs & Call Letter Updates";
+      const marquee = document.getElementById("breakingMarquee");
+      marquee.innerHTML = latestUploadedPosts.length
+        ? latestUploadedPosts.slice(0, 8).map(p => `<a href="${getPostHref(p)}">&#9733; ${p.title}</a>`).join("")
+        : "Welcome to ShivMitra.in — Latest Government Jobs & Call Letter Updates";
 
       refreshQuickFilterCounts();
       renderLatestUpdatesTable(ALL_LIVE_POSTS);
@@ -1029,13 +1033,26 @@ marquee.innerHTML = latestUploadedPosts.length
       ONLINE_SERVICES: "Online Citizen Service Guides"
     };
 
+    const knownByBucket = {
+      SARKARI: ["sarkari jobs", "ojas gujarat", "ojas", "gpsc / gsssb", "gpsc", "gsssb", "ssc / railway / central", "ssc", "railway"],
+      CALL_LETTER: ["gujarat call letter (ojas/gpsc)", "gujarat call letter", "central & bank admit card", "central & bank"],
+      BANK_PRIVATE: ["bank jobs", "private jobs", "apprenticeship / contract jobs", "apprenticeship"]
+    };
+
     const baseItems = CAT_BUCKETS[bucketKey] || [];
     const filteredItems = subFilter === "ALL"
       ? baseItems
-      : baseItems.filter(p =>
-          (p.subCat || "").toLowerCase().includes(subFilter.toLowerCase()) ||
-          (p.title || "").toLowerCase().includes(subFilter.toLowerCase())
-        );
+      : subFilter === "Other"
+        ? baseItems.filter(p => {
+            const sc = (p.subCat || "").trim().toLowerCase();
+            if (!sc || sc === "other") return true;
+            const knownList = knownByBucket[bucketKey] || [];
+            return !knownList.some(k => sc === k || sc.includes(k));
+          })
+        : baseItems.filter(p =>
+            (p.subCat || "").toLowerCase().includes(subFilter.toLowerCase()) ||
+            (p.title || "").toLowerCase().includes(subFilter.toLowerCase())
+          );
 
     const pills = SUB_CHIPS_CONFIG[bucketKey] || [];
     document.getElementById("subPillsBar").innerHTML = pills.map(sp =>
