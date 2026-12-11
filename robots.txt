@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /cdn-cgi/
+Disallow: /shiv-admin.html
+
+Sitemap: https://shivmitra.in/sitemap.xml
