@@ -12,23 +12,23 @@
   <meta property="og:type" content="article" />
   <link rel="canonical" id="canonicalLink" href="https://shivmitra.in/post.html" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMZLEDKLKV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  const host = window.location.hostname;
-  if (host === 'shivmitra.in' || host === 'www.shivmitra.in') {
-    gtag('config', 'G-PMZLEDKLKV');
-  }
-</script>
+    const host = window.location.hostname;
+    if (host === 'shivmitra.in' || host === 'www.shivmitra.in') {
+      gtag('config', 'G-PMZLEDKLKV');
+    }
+  </script>
   <style>
     :root {
       --navy: #0f2942; --blue: #1d4ed8; --green: #15803d;
       --orange: #c2410c; --red: #b91c1c; --bg: #f1f5f9;
       --card: #ffffff; --border: #cbd5e1; --text: #1e293b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); line-height: 1.65; }
 
     .top-header { background: var(--navy); color: #fff; padding: 14px 20px; border-bottom: 3px solid #38bdf8; }
@@ -63,6 +63,11 @@
     .post-content p { margin-bottom: 14px; font-size: 0.98rem; }
     .post-content h2, .post-content h3 { background: var(--navy); color: #fff; padding: 9px 14px; font-size: 1.05rem; border-radius: 5px 5px 0 0; margin-top: 22px; margin-bottom: 0; }
     .post-content ul, .post-content ol { padding-left: 20px; margin-bottom: 14px; }
+
+    .article-box span.notranslate {
+      display: inline;
+      white-space: normal;
+    }
 
     .table-scroll-box {
       width: 100%;
@@ -127,9 +132,9 @@
 </head>
 <body>
 
-<header class="top-header">
+<header class="top-header notranslate" translate="no">
   <div class="header-inner">
-    <a href="index.html" class="brand notranslate" translate="no">Shiv<span>Mitra</span>.in</a>
+    <a href="index.html" class="brand">Shiv<span>Mitra</span>.in</a>
     <nav class="nav-links">
       <a href="index.html">Home</a>
       <a href="index.html#sarkari-jobs">Sarkari Jobs</a>
@@ -195,6 +200,169 @@
   mailEl.textContent = `Email: ${OFFICIAL_EMAIL_ID}`;
 
   let currentLoadedPost = null;
+
+  function applyNotranslateSpacing(containerSelector = '#postContainer') {
+    const root = document.querySelector(containerSelector);
+    if (!root) return;
+
+    root.querySelectorAll('span.notranslate').forEach(span => {
+      const prevNode = span.previousSibling;
+      const prevText = prevNode ? (prevNode.textContent || '') : '';
+      const trimmedPrev = prevText.replace(/\u00A0+$/, '');
+
+      if (trimmedPrev && !/\s$/.test(trimmedPrev) && !/[(\[{«“‘\-–—/]$/.test(trimmedPrev)) {
+        span.style.marginLeft = '0.2em';
+      } else {
+        span.style.marginLeft = '0';
+      }
+
+      const nextNode = span.nextSibling;
+      const nextText = nextNode ? (nextNode.textContent || '') : '';
+      const trimmedNext = nextText.replace(/^\u00A0+/, '');
+
+      if (/^[,.;?!)\]»”’\-–—/]/.test(trimmedNext) || !trimmedNext) {
+        span.style.marginRight = '0';
+      } else {
+        span.style.marginRight = '0.24em';
+      }
+    });
+  }
+
+  function keepArticleEnglishUntranslated(containerSelector = '#postContainer') {
+    const containers = document.querySelectorAll(containerSelector);
+    if (!containers.length) return;
+
+    const tokenRegex = /\([A-Za-z][A-Za-z0-9&+./\-\s]*\)|\b[A-Za-z][A-Za-z0-9&+-]*(?:\.[A-Za-z0-9&+-]+)*\b/g;
+
+    containers.forEach(container => {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !/[A-Za-z]/.test(node.nodeValue)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          const parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+
+          if (parent.closest('.notranslate, script, style, textarea, input, select, code, pre')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodesToProcess = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        nodesToProcess.push(current);
+      }
+
+      nodesToProcess.forEach(textNode => {
+        tokenRegex.lastIndex = 0;
+        const text = textNode.nodeValue;
+        if (!tokenRegex.test(text)) return;
+
+        tokenRegex.lastIndex = 0;
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+
+        while ((match = tokenRegex.exec(text)) !== null) {
+          const matchedText = match[0].trim();
+          if (!matchedText || !/[A-Za-z]/.test(matchedText)) continue;
+
+          if (match.index > lastIndex) {
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+          }
+
+          const span = document.createElement('span');
+          span.className = 'notranslate';
+          span.setAttribute('translate', 'no');
+          span.textContent = matchedText;
+          fragment.appendChild(span);
+
+          lastIndex = match.index + match[0].length;
+        }
+
+        if (lastIndex < text.length) {
+          fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+
+        if (fragment.childNodes.length && textNode.parentNode) {
+          textNode.parentNode.replaceChild(fragment, textNode);
+        }
+      });
+
+      applyNotranslateSpacing('#' + container.id || containerSelector);
+    });
+  }
+
+  function restoreMissingColonsInDisclaimer(containerSelector = '#postContainer') {
+    const root = document.querySelector(containerSelector);
+    if (!root) return;
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script, style, textarea, input, select, code, pre')) continue;
+
+      const val = node.nodeValue;
+      if (!val) continue;
+
+      const fixed = val.replace(/\b(Important Disclaimer)\s*:?\s*(?=[\u0A80-\u0AFF\u0900-\u097F\w])/g, '$1: ');
+      if (fixed !== val) {
+        node.nodeValue = fixed;
+      }
+    }
+  }
+
+  function protectSpacingAndBracketsAfterTranslate(containerSelector = '#postContainer') {
+    const root = document.querySelector(containerSelector);
+    if (!root || root._spacingGuardAttached) return;
+    root._spacingGuardAttached = true;
+
+    let guardRunning = false;
+
+    const observer = new MutationObserver(() => {
+      if (guardRunning) return;
+      guardRunning = true;
+
+      try {
+        applyNotranslateSpacing(containerSelector);
+        restoreMissingColonsInDisclaimer(containerSelector);
+
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest('.notranslate, script, style, textarea, input, select, code, pre')) continue;
+
+          const val = node.nodeValue;
+          if (!val) continue;
+
+          let fixed = val
+            .replace(/([0-9\u0A66-\u0A6F\u0966-\u096F]+)([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)/g, '$1 $2')
+            .replace(/([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)([0-9\u0A66-\u0A6F\u0966-\u096F]+)/g, '$1 $2')
+            .replace(/([^\s(\[{])([(\[{])/g, '$1 $2')
+            .replace(/([)\]}])([^\s.,:;?!)\]}»”’\-–—])/g, '$1 $2');
+
+          if (fixed !== val) {
+            node.nodeValue = fixed;
+          }
+        }
+      } finally {
+        setTimeout(() => {
+          guardRunning = false;
+        }, 60);
+      }
+    });
+
+    observer.observe(root, {
+      characterData: true,
+      childList: true,
+      subtree: true
+    });
+  }
 
   async function sharePostRichWhatsApp() {
     if (!currentLoadedPost) return;
@@ -398,7 +566,7 @@
         ${linksBoxHtml}
 
         <div style="margin-top:20px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155;">
-          <strong>&#9888; Important Disclaimer:</strong> શિવ ઓનલાઈન સેન્ટર (ShivMitra.in) પર આપેલી તમામ માહિતી સરકારી જાહેરાત અને સત્તાવાર પોર્ટલ પર આધારિત છે. કોઈ પણ અરજી કરતા કે ફી ભરતા પહેલા સરકારની સત્તાવાર વેબસાઈટ પર નિયમો અને છેલ્લી તારીખની ખરાઈ અવશ્ય કરવી.
+          <strong>&#9888; Important Disclaimer<span class="notranslate" translate="no">:</span></strong> <span class="notranslate" translate="no">Shiv Online Center</span> <span class="notranslate" translate="no">(ShivMitra.in)</span> પર આપેલી તમામ માહિતી સરકારી જાહેરાત અને સત્તાવાર પોર્ટલ પર આધારિત છે. કોઈ પણ અરજી કરતા કે ફી ભરતા પહેલા સરકારની સત્તાવાર વેબસાઈટ પર નિયમો અને છેલ્લી તારીખની ખરાઈ અવશ્ય કરવી.
         </div>
 
         <div style="margin-top:20px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:14px 16px;">
@@ -417,6 +585,9 @@
 
       wrapTablesForMobileScroll(document.getElementById("articleBodyContent"));
       applySocialLinksFromConfig();
+      keepArticleEnglishUntranslated('#postContainer');
+      protectSpacingAndBracketsAfterTranslate('#postContainer');
+      restoreMissingColonsInDisclaimer('#postContainer');
 
       container.querySelectorAll("a[href^='http']").forEach(link => {
         if (!link.href.includes(window.location.hostname)) {
@@ -501,33 +672,35 @@
 
 <div id="google_translate_element" style="display:none;"></div>
 
-<div id="shivLangWidget" class="notranslate" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
+<div id="shivLangWidget" class="notranslate" translate="no" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
   <div class="lang-menu-popup" id="langMenuPopup">
-    <button type="button" class="lang-option" data-lang="en" onclick="changeSiteLanguage('en')">
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')">
       <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
       <span>English (EN)</span>
     </button>
-    <button type="button" class="lang-option" data-lang="gu" onclick="changeSiteLanguage('gu')">
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')">
       <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
       <span>ગુજરાતી (GU)</span>
     </button>
-    <button type="button" class="lang-option" data-lang="hi" onclick="changeSiteLanguage('hi')">
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')">
       <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
-      <span>હિન્દી (HI)</span>
+      <span>हिन्दी (HI)</span>
     </button>
   </div>
 
   <button type="button" class="lang-main-btn" id="langToggleBtn" onclick="toggleLangMenu(event)">
     <span id="activeLangFlag" style="display:inline-flex; align-items:center;"></span>
-    <span id="activeLangCode">EN</span>
+    <span id="activeLangCode">GU</span>
     <span style="font-size:0.75rem; color:#475569;">&#9650;</span>
   </button>
 </div>
 
 <script>
+  const SOURCE_LANG = 'gu';
+
   function googleTranslateElementInit() {
     new google.translate.TranslateElement({
-      pageLanguage: 'en',
+      pageLanguage: SOURCE_LANG,
       includedLanguages: 'en,gu,hi',
       autoDisplay: false
     }, 'google_translate_element');
@@ -561,7 +734,7 @@
       gu: { flag: inSvg, code: 'GU' },
       hi: { flag: inSvg, code: 'HI' }
     };
-    const info = map[lang] || map.en;
+    const info = map[lang] || map[SOURCE_LANG];
     const flagEl = document.getElementById('activeLangFlag');
     const codeEl = document.getElementById('activeLangCode');
     if (flagEl) flagEl.innerHTML = info.flag;
@@ -573,7 +746,7 @@
   }
 
   function setGoogTransCookie(lang) {
-    const val = lang === 'en' ? '' : `/en/${lang}`;
+    const val = (lang === SOURCE_LANG) ? '' : `/${SOURCE_LANG}/${lang}`;
     const host = window.location.hostname;
     if (val) {
       document.cookie = `googtrans=${val}; path=/`;
@@ -588,7 +761,7 @@
     }
   }
 
-  function triggerGoogleTranslateCombo(lang, retries = 10) {
+  function triggerGoogleTranslateCombo(lang, retries = 12) {
     const selectEl = document.querySelector('.goog-te-combo');
     if (selectEl) {
       selectEl.value = lang;
@@ -597,22 +770,23 @@
       setTimeout(() => triggerGoogleTranslateCombo(lang, retries - 1), 300);
     } else if (window.location.protocol !== 'file:') {
       window.location.reload();
-    } else {
-      alert("Language translate live website (shivmitra.in) ya localhost server par kaam karega!");
     }
   }
 
   function changeSiteLanguage(lang) {
+    keepArticleEnglishUntranslated('#postContainer');
+    protectSpacingAndBracketsAfterTranslate('#postContainer');
+    restoreMissingColonsInDisclaimer('#postContainer');
     localStorage.setItem('shiv_site_lang', lang);
     updateLangButtonUI(lang);
     const popup = document.getElementById('langMenuPopup');
     if (popup) popup.style.display = 'none';
 
     setGoogTransCookie(lang);
-    if (lang === 'en') {
+    if (lang === SOURCE_LANG) {
       const selectEl = document.querySelector('.goog-te-combo');
-      if (selectEl && selectEl.value !== 'en') {
-        selectEl.value = 'en';
+      if (selectEl && selectEl.value !== SOURCE_LANG) {
+        selectEl.value = SOURCE_LANG;
         selectEl.dispatchEvent(new Event('change'));
       } else if (window.location.protocol !== 'file:') {
         window.location.reload();
@@ -623,9 +797,15 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    const saved = localStorage.getItem('shiv_site_lang') || 'en';
+    const widget = document.getElementById('shivLangWidget');
+    if (widget) {
+      widget.classList.add('notranslate');
+      widget.setAttribute('translate', 'no');
+    }
+
+    const saved = localStorage.getItem('shiv_site_lang') || SOURCE_LANG;
     updateLangButtonUI(saved);
-    if (saved !== 'en') {
+    if (saved !== SOURCE_LANG) {
       setGoogTransCookie(saved);
       triggerGoogleTranslateCombo(saved);
     }

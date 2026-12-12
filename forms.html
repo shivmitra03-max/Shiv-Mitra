@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,7 +64,7 @@
     </script>
 
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background: #f1f5f9; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; }
 
         /* Clean Top Header */
@@ -138,6 +138,10 @@
 
         /* Main Container */
         .container { max-width: 1080px; width: 100%; margin: 22px auto 44px; padding: 0 18px; flex: 1; }
+        .container span.notranslate {
+            display: inline;
+            white-space: normal;
+        }
 
         /* Single-Line Section Filter with Pop-Up Dropdowns */
         .quick-chips-bar {
@@ -410,7 +414,7 @@
         </div>
     </section>
 
-    <main class="container">
+    <main class="container" id="formsMainContainer">
         <!-- AdSense Header Slot (Auto-loads from ads.json) -->
         <div id="adHeaderContainer" class="ad-slot-wrap"></div>
 
@@ -486,7 +490,7 @@
         <section class="guide-section" id="guide-details">
             <h2>Complete Guide: Government & Bank Forms</h2>
             <p>
-                <strong>Shiv Online Center (ShivMitra.in)</strong> organizes essential printable forms across <strong>Government Forms</strong> and <strong>Bank Forms</strong> so applicants can check required documents, prepare accurate details, and submit complete applications without delays.
+                <strong><span class="notranslate" translate="no">Shiv Online Center</span> <span class="notranslate" translate="no">(ShivMitra.in)</span></strong> organizes essential printable forms across <strong>Government Forms</strong> and <strong>Bank Forms</strong> so applicants can check required documents, prepare accurate details, and submit complete applications without delays.
             </p>
 
             <div class="guide-grid">
@@ -538,7 +542,7 @@
 
             <details class="faq-item" open>
                 <summary>1. Are all Government and Bank forms on ShivMitra.in free to access?</summary>
-                <p>Yes. Printable forms listed in the ShivMitra.in Forms Directory are available without registration so citizens can prepare and print them easily.</p>
+                <p>Yes. Printable forms listed in the <span class="notranslate" translate="no">ShivMitra.in</span> Forms Directory are available without registration so citizens can prepare and print them easily.</p>
             </details>
 
             <details class="faq-item">
@@ -558,7 +562,7 @@
 
             <details class="faq-item">
                 <summary>5. What if a specific form I need is not listed in the directory yet?</summary>
-                <p>We regularly update the ShivMitra.in Forms Directory. You can also send us the form name via our <a href="info.html?page=contact" style="color:#1d4ed8; font-weight:700;">Contact Us</a> page.</p>
+                <p>We regularly update the <span class="notranslate" translate="no">ShivMitra.in</span> Forms Directory. You can also send us the form name via our <a href="info.html?page=contact" style="color:#1d4ed8; font-weight:700;">Contact Us</a> page.</p>
             </details>
         </section>
     </main>
@@ -584,6 +588,7 @@
         const WHATSAPP_GROUP_LINK   = "https://chat.whatsapp.com/CQD994D6bTH9Rqpoh8CtO5";
         const TELEGRAM_CHANNEL_LINK = "https://t.me/+4Wt4gq7K_UszMzA1";
         const OFFICIAL_EMAIL_ID     = "shivmitra03@gmail.com";
+        const SOURCE_LANG           = "gu";
 
         const FORMS_PER_PAGE = 10;
         let currentFormPage = 1;
@@ -600,6 +605,93 @@
         let activeSubCat = "";
 
         const BANK_CATS = ["bank account, kyc & loan forms", "bank forms", "kyc forms", "loan forms"];
+
+        function applyNotranslateSpacing(containerSelector = '#formsMainContainer') {
+            const root = document.querySelector(containerSelector);
+            if (!root) return;
+
+            root.querySelectorAll('span.notranslate').forEach(span => {
+                const prevNode = span.previousSibling;
+                const prevText = prevNode ? (prevNode.textContent || '') : '';
+                const trimmedPrev = prevText.replace(/\u00A0+$/, '');
+
+                if (trimmedPrev && !/\s$/.test(trimmedPrev) && !/[(\[{«“‘\-–—/]$/.test(trimmedPrev)) {
+                    span.style.marginLeft = '0.2em';
+                } else {
+                    span.style.marginLeft = '0';
+                }
+
+                const nextNode = span.nextSibling;
+                const nextText = nextNode ? (nextNode.textContent || '') : '';
+                const trimmedNext = nextText.replace(/^\u00A0+/, '');
+
+                if (/^[,.:;?!)\]»”’\-–—/]/.test(trimmedNext) || !trimmedNext) {
+                    span.style.marginRight = '0';
+                } else {
+                    span.style.marginRight = '0.24em';
+                }
+            });
+        }
+
+        function protectSpacingAndBracketsAfterTranslate(containerSelector = '#formsMainContainer') {
+            const root = document.querySelector(containerSelector);
+            if (!root || root._spacingGuardAttached) return;
+            root._spacingGuardAttached = true;
+
+            let guardRunning = false;
+
+            const observer = new MutationObserver(() => {
+                if (guardRunning) return;
+                guardRunning = true;
+
+                try {
+                    applyNotranslateSpacing(containerSelector);
+
+                    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        const parent = node.parentElement;
+                        if (!parent || parent.closest('.notranslate, script, style, textarea, input, select, code, pre')) continue;
+
+                        const val = node.nodeValue;
+                        if (!val) continue;
+
+                        let fixed = val
+                            .replace(/([0-9\u0A66-\u0A6F\u0966-\u096F]+)([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)/g, '$1 $2')
+                            .replace(/([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)([0-9\u0A66-\u0A6F\u0966-\u096F]+)/g, '$1 $2')
+                            .replace(/([^\s(\[{])([(\[{])/g, '$1 $2')
+                            .replace(/([)\]}])([^\s.,:;?!)\]}»”’\-–—])/g, '$1 $2');
+
+                        if (fixed !== val) {
+                            node.nodeValue = fixed;
+                        }
+                    }
+                } finally {
+                    setTimeout(() => {
+                        guardRunning = false;
+                    }, 60);
+                }
+            });
+
+            observer.observe(root, {
+                characterData: true,
+                childList: true,
+                subtree: true
+            });
+        }
+
+        function forceRetranslateCurrentLang() {
+            const currentLang = localStorage.getItem('shiv_site_lang') || 'en';
+            if (currentLang === SOURCE_LANG) return;
+            const combo = document.querySelector('.goog-te-combo');
+            if (!combo) return;
+            combo.value = SOURCE_LANG;
+            combo.dispatchEvent(new Event('change'));
+            setTimeout(() => {
+                combo.value = currentLang;
+                combo.dispatchEvent(new Event('change'));
+            }, 80);
+        }
 
         function toggleMobileNavMenu() {
             const nav = document.getElementById("primaryNavMenu");
@@ -750,6 +842,7 @@
 
         async function loadFormsDirectory() {
             loadAdSlotsConfig();
+            protectSpacingAndBracketsAfterTranslate("#formsMainContainer");
             const urlParams = new URLSearchParams(window.location.search);
             const preselectedCat = urlParams.get('cat');
             highlightedFormId = urlParams.get('form') || "";
@@ -776,6 +869,7 @@
                     (item.mainCat === 'Forms' || (item.subCat && item.subCat.toLowerCase().includes('form')))
                 );
                 filterAndRenderForms();
+                reapplySavedLanguageIfNeeded(10);
             } catch (err) {
                 renderPaginationControls(0, 1);
                 document.getElementById('formsTableBody').innerHTML =
@@ -852,17 +946,20 @@
 
                 return `
                     <tr id="form-row-${f.id}" ${rowStyle}>
-                        <td><strong>${f.title}</strong>${isTarget ? ' <span style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
+                        <td><strong>${f.title}</strong>${isTarget ? ' <span class="notranslate" translate="no" style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
                         <td>
                             <div class="desc-text">${descText}</div>
                             <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
                         </td>
                         <td style="text-align:right; white-space:nowrap;">
-                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download">&#11015; Download</a>
+                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download notranslate" translate="no">&#11015; Download</a>
                         </td>
                     </tr>
                 `;
             }).join('');
+
+            applyNotranslateSpacing("#formsMainContainer");
+            forceRetranslateCurrentLang();
         }
 
         (function initCollapsibleRules() {
@@ -947,17 +1044,17 @@
 
     <div id="google_translate_element" style="display:none;"></div>
 
-    <div id="shivLangWidget" class="notranslate" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
+    <div id="shivLangWidget" class="notranslate" translate="no" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
       <div class="lang-menu-popup" id="langMenuPopup">
-        <button type="button" class="lang-option" data-lang="en" onclick="changeSiteLanguage('en')">
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')">
           <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
           <span>English (EN)</span>
         </button>
-        <button type="button" class="lang-option" data-lang="gu" onclick="changeSiteLanguage('gu')">
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')">
           <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
           <span>ગુજરાતી (GU)</span>
         </button>
-        <button type="button" class="lang-option" data-lang="hi" onclick="changeSiteLanguage('hi')">
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')">
           <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
           <span>हिन्दी (HI)</span>
         </button>
@@ -973,7 +1070,7 @@
     <script>
       function googleTranslateElementInit() {
         new google.translate.TranslateElement({
-          pageLanguage: 'en',
+          pageLanguage: SOURCE_LANG,
           includedLanguages: 'en,gu,hi',
           autoDisplay: false
         }, 'google_translate_element');
@@ -1019,7 +1116,7 @@
       }
 
       function setGoogTransCookie(lang) {
-        const val = lang === 'en' ? '' : `/en/${lang}`;
+        const val = lang === SOURCE_LANG ? '' : `/${SOURCE_LANG}/${lang}`;
         const host = window.location.hostname;
         if (val) {
           document.cookie = `googtrans=${val}; path=/`;
@@ -1043,22 +1140,30 @@
           setTimeout(() => triggerGoogleTranslateCombo(lang, retries - 1), 300);
         } else if (window.location.protocol !== 'file:') {
           window.location.reload();
-        } else {
-          alert("Language translate live website (shivmitra.in) ya localhost server par kaam karega!");
+        }
+      }
+
+      function reapplySavedLanguageIfNeeded(retries = 10) {
+        const saved = localStorage.getItem('shiv_site_lang') || 'en';
+        updateLangButtonUI(saved);
+        if (saved !== SOURCE_LANG) {
+          setGoogTransCookie(saved);
+          triggerGoogleTranslateCombo(saved, retries);
         }
       }
 
       function changeSiteLanguage(lang) {
+        protectSpacingAndBracketsAfterTranslate("#formsMainContainer");
         localStorage.setItem('shiv_site_lang', lang);
         updateLangButtonUI(lang);
         const popup = document.getElementById('langMenuPopup');
         if (popup) popup.style.display = 'none';
 
         setGoogTransCookie(lang);
-        if (lang === 'en') {
+        if (lang === SOURCE_LANG) {
           const selectEl = document.querySelector('.goog-te-combo');
-          if (selectEl && selectEl.value !== 'en') {
-            selectEl.value = 'en';
+          if (selectEl && selectEl.value !== SOURCE_LANG) {
+            selectEl.value = SOURCE_LANG;
             selectEl.dispatchEvent(new Event('change'));
           } else if (window.location.protocol !== 'file:') {
             window.location.reload();
@@ -1069,12 +1174,12 @@
       }
 
       document.addEventListener('DOMContentLoaded', function () {
-        const saved = localStorage.getItem('shiv_site_lang') || 'en';
-        updateLangButtonUI(saved);
-        if (saved !== 'en') {
-          setGoogTransCookie(saved);
-          triggerGoogleTranslateCombo(saved);
+        const widget = document.getElementById('shivLangWidget');
+        if (widget) {
+          widget.classList.add('notranslate');
+          widget.setAttribute('translate', 'no');
         }
+        reapplySavedLanguageIfNeeded(12);
       });
     </script>
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
