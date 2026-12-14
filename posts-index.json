@@ -1,5 +1,16 @@
 [
   {
+    "id": 1797242045315,
+    "title": "PAN Change / Correction Form (CSF) – PAN કાર્ડમાં નામ, સરનામું કે જન્મતારીખ સુધારવાનું ફોર્મ",
+    "mainCat": "Forms",
+    "subCat": "PAN Card Forms",
+    "date": "14 Dec 2026",
+    "status": "live",
+    "summary": "હાલના PAN કાર્ડમાં નામ, પિતા/માતાનું નામ, જન્મતારીખ, સરનામું, મોબાઈલ/ઈમેઈલ અથવા ફોટો/સહીમાં સુધારો કરવા (અથવા reissue/duplicate કાર્ડ માટે) Change Request Form (CSF). જરૂરી સુધારાના માન્ય પુરાવા જોડવા.",
+    "qualification": "All Citizens / Applicants",
+    "fileType": "PDF"
+  },
+  {
     "id": 1797241999860,
     "title": "Form 49A: New PAN Card Application Form (Indian Citizens) – નવું PAN કાર્ડ બનાવવાનું ફોર્મ",
     "mainCat": "Forms",
