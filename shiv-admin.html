@@ -1342,7 +1342,13 @@
             const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));
             if (!auth) return;
             try {
-                const livePosts = posts.filter(p => p.status !== 'draft' && p.mainCat !== 'Legal Format');
+                const livePosts = posts.filter(p => {
+                    const cat = String(p.mainCat || '').toLowerCase();
+                    const type = String(p.type || '').toLowerCase();
+                    const isForm = cat === 'forms' || cat === 'form' || type === 'form' || type === 'forms';
+                    return p.status !== 'draft' && p.mainCat !== 'Legal Format' && !isForm;
+                });
+
                 const todayIso = new Date().toISOString().split('T')[0];
                 const staticPages = ["", "forms.html", "info.html?page=about", "info.html?page=contact", "info.html?page=privacy", "info.html?page=disclaimer", "info.html?page=terms"];
 
@@ -1351,9 +1357,12 @@
                     const prio = sp === "" ? "1.0" : "0.9";
                     return `  <url><loc>${loc.replace(/&/g, '&amp;')}</loc><lastmod>${todayIso}</lastmod><priority>${prio}</priority></url>`;
                 });
+
                 livePosts.forEach(p => {
                     if (p.id) {
-                        const postLoc = getSmartShareUrl(p).replace(/&/g, '&amp;');
+                        const rawUrl = getSmartShareUrl(p);
+                        if (!rawUrl || rawUrl.includes('forms.html?form=')) return;
+                        const postLoc = rawUrl.replace(/&/g, '&amp;');
                         urls.push(`  <url><loc>${postLoc}</loc><lastmod>${todayIso}</lastmod><priority>0.8</priority></url>`);
                     }
                 });
