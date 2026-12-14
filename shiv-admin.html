@@ -2417,44 +2417,70 @@
         }
 
         async function saveFormItem() {
-            const editId = document.getElementById('editFormItemId').value;
-            const subCat = document.getElementById('fmSubCat').value;
-            const title = document.getElementById('fmTitle').value.trim();
-            const reqDocs = (document.getElementById('fmReqDocs')?.value || "").trim();
-            const directUrl = document.getElementById('fmDirectUrl').value.trim();
+    const editId = document.getElementById('editFormItemId').value;
+    const subCat = document.getElementById('fmSubCat').value;
+    const title = document.getElementById('fmTitle').value.trim();
+    const reqDocs = (document.getElementById('fmReqDocs')?.value || "").trim();
+    const vigat = (document.getElementById('fmVigat')?.value || "").trim();
+    const directUrl = document.getElementById('fmDirectUrl').value.trim();
 
-            if (!title) return alert("Please enter the Form Title!");
-            if (!uploadedFormFile && !directUrl) return alert("Please upload a Form file OR provide a direct PDF/Drive link!");
+    if (!title) return alert("Please enter the Form Title!");
+    if (!uploadedFormFile && !directUrl) return alert("Please upload a Form file OR provide a direct PDF/Drive link!");
 
-            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-            const fileFormatLabel = uploadedFormFile ? uploadedFormFile.ext : "PDF";
-            const fileSizeLabel = uploadedFormFile ? uploadedFormFile.size : "Official Form";
-            const finalUrl = directUrl || (uploadedFormFile ? uploadedFormFile.url : "forms.html");
+    const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const fileFormatLabel = uploadedFormFile ? uploadedFormFile.ext : "PDF";
+    const fileSizeLabel = uploadedFormFile ? uploadedFormFile.size : "Official Form";
+    const finalUrl = directUrl || (uploadedFormFile ? uploadedFormFile.url : "forms.html");
 
-            const formPost = {
-                id: editId ? Number(editId) : Date.now(),
-                mainCat: "Forms", subCat, title, reqDocs, date: today,
-                qualification: "All Citizens / Applicants",
-                fileType: fileFormatLabel, fileSize: fileSizeLabel,
-                pdfLink: finalUrl, actionLink: finalUrl, officialSite: "forms.html",
-                summary: reqDocs ? `${title} (${fileFormatLabel}) under ${subCat}. Required Docs: ${reqDocs}.` : `Download official ${title} (${fileFormatLabel}) under ${subCat}.`,
-                content: `<p>Official printable form for <strong>${title}</strong> (${subCat}).</p>${reqDocs ? `<p><strong>Required Documents:</strong> ${reqDocs}</p>` : ""}`,
-                status: "live"
-            };
+    const summaryParts = [];
+    if (vigat) summaryParts.push(vigat);
+    if (reqDocs) summaryParts.push(`Required Docs: ${reqDocs}`);
+    const finalSummary = summaryParts.length
+        ? summaryParts.join(" | ")
+        : `Download official ${title} (${fileFormatLabel}) under ${subCat}.`;
 
-            const btn = document.getElementById('publishFormBtn');
-            btn.innerText = "Publishing Form..."; btn.disabled = true;
-            if (editId) {
-                const idx = posts.findIndex(x => x.id == editId);
-                if (idx !== -1) posts[idx] = formPost;
-            } else {
-                posts.unshift(formPost);
-            }
-            await pushToGitHub(`Publish Form: ${title}`, formPost);
-            btn.innerText = "📄 Publish Form to Website"; btn.disabled = false;
-            resetFormStudio(); refreshStats(); renderHomeRecent(); renderManageTable();
-        }
+    const existingPost = editId ? posts.find(x => x.id == editId) : null;
 
+    const formPost = {
+        ...(existingPost || {}),
+        id: editId ? Number(editId) : Date.now(),
+        mainCat: "Forms",
+        subCat,
+        title,
+        reqDocs,
+        vigat,
+        details: vigat,
+        date: existingPost?.date || today,
+        qualification: "All Citizens / Applicants",
+        fileType: fileFormatLabel,
+        fileSize: fileSizeLabel,
+        pdfLink: finalUrl,
+        actionLink: finalUrl,
+        officialSite: "forms.html",
+        summary: finalSummary,
+        content: `<p>Official printable form for <strong>${title}</strong> (${subCat}).</p>${vigat ? `<p>${vigat}</p>` : ""}${reqDocs ? `<p><strong>Required Documents:</strong> ${reqDocs}</p>` : ""}`,
+        status: "live"
+    };
+
+    const btn = document.getElementById('publishFormBtn');
+    btn.innerText = "Publishing Form...";
+    btn.disabled = true;
+
+    if (editId) {
+        const idx = posts.findIndex(x => x.id == editId);
+        if (idx !== -1) posts[idx] = formPost;
+    } else {
+        posts.unshift(formPost);
+    }
+
+    await pushToGitHub(`Publish Form: ${title}`, formPost);
+    btn.innerText = "📄 Publish Form to Website";
+    btn.disabled = false;
+    resetFormStudio();
+    refreshStats();
+    renderHomeRecent();
+    renderManageTable();
+}
         function resetFormStudio() {
             document.getElementById('editFormItemId').value = "";
             document.getElementById('fmTitle').value = "";
@@ -2680,6 +2706,7 @@
                 document.getElementById('fmSubCat').value = p.subCat;
                 document.getElementById('fmTitle').value = p.title;
                 if (document.getElementById('fmReqDocs')) document.getElementById('fmReqDocs').value = p.reqDocs || "";
+                if (document.getElementById('fmVigat')) document.getElementById('fmVigat').value = p.vigat || p.details || "";
                 document.getElementById('fmDirectUrl').value = p.pdfLink || "";
                 document.getElementById('cancelFormItemBtn').style.display = "inline-block";
                 return;
