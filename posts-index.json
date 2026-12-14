@@ -1,5 +1,16 @@
 [
   {
+    "id": 1797247059556,
+    "title": "Form 6B: Aadhaar Number Information Form for Electoral Roll – મતદાર યાદીમાં આધાર વિગત ફોર્મ",
+    "mainCat": "Forms",
+    "subCat": "Voter ID Forms",
+    "date": "14 Dec 2026",
+    "status": "live",
+    "summary": "મતદાર યાદીમાં ઓળખ/પ્રમાણીકરણના હેતુ માટે Aadhaar નંબરની માહિતી આપવા માટેનું Form 6B. અરજી કરતા પહેલાં EPIC અને Aadhaar વિગતો ચકાસવી.",
+    "qualification": "All Citizens / Applicants",
+    "fileType": "PDF"
+  },
+  {
     "id": 1797247019020,
     "title": "Form 8: Voter ID Correction, Shifting & Replacement Form PDF – મતદાર કાર્ડ સુધારા/બદલી ફોર્મ",
     "mainCat": "Forms",
