@@ -534,6 +534,10 @@
                         <input type="text" id="clLoginReq" style="background:white;" placeholder="Required Details to Download (e.g., Confirmation No. &amp; Birth Date)">
                         <input type="text" id="clExamMode" style="background:white;" placeholder="Exam Mode / Center (e.g., OMR Offline / CBT Exam)">
                     </div>
+                    <div class="form-group" style="margin-top:8px;">
+                    <label for="clLastDate" style="font-size:0.78rem; font-weight:700; color:#15803d; display:block; margin-bottom:4px;">Countdown Badge Last Date (Calendar se chunein):</label>
+                    <input type="date" id="clLastDate" name="clLastDate" style="background:white;" />
+                    </div>
                     <input type="text" id="clExtraTopic" style="background:white; margin-bottom:0;" placeholder="Additional Exam Instruction / Topic (Optional — e.g., Carry Original Photo ID Card)">
                 </div>
 
@@ -737,6 +741,10 @@
                 <div class="studio-box">
                     <h4>1. Service Category, Title &amp; SEO Slug</h4>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                    <div class="form-group" style="margin-top:4px; margin-bottom:10px;">
+                    <label for="osLastDate" style="font-size:0.78rem; font-weight:700; color:#6d28d9; display:block; margin-bottom:4px;">Countdown Badge Last Date (Calendar se chunein):</label>
+                    <input type="date" id="osLastDate" name="osLastDate" style="background:white; margin-bottom:0;" />
+                </div>
                         <select id="osSubCat">
                             <option value="PAN &amp; Aadhaar Services">PAN &amp; Aadhaar Services</option>
                             <option value="Ration Card &amp; Civil Supplies">Ration Card &amp; Civil Supplies</option>
@@ -1512,7 +1520,10 @@
             const title = document.getElementById('pTitle').value.trim();
 
             const qualification = document.getElementById('pQualification').value.trim();
-            const lastDate = document.getElementById('postLastDate')?.value.trim() || document.getElementById('pLastDate').value.trim();
+            const clLastDate = document.getElementById('clLastDate')?.value.trim() || '';
+            const lastDate = document.getElementById('postLastDate')?.value.trim()
+                || document.getElementById('pLastDate')?.value.trim()
+                || (mainCat === 'Call Letter / Admit Card' ? clLastDate : '');
             const ageLimit = document.getElementById('pAgeLimit').value.trim();
             const vacancy = document.getElementById('pVacancy').value.trim();
             const extraTopic = document.getElementById('pExtraTopic').value.trim();
@@ -1532,6 +1543,7 @@
             const actionLabel = document.getElementById('lblActionLink').value.trim() || "Apply Online";
             const pdfLabel = document.getElementById('lblPdfLink').value.trim() || "Official Notification / PDF";
             const siteLabel = document.getElementById('lblOfficialSite').value.trim() || "Official Website";
+
 
             const actionLink = showAction ? document.getElementById('pLink').value.trim() : "";
             const pdfLink = showPdf ? document.getElementById('pPdfLink').value.trim() : "";
@@ -2719,6 +2731,10 @@
                 document.getElementById('editServiceId').value = p.id;
                 document.getElementById('osSubCat').value = p.subCat;
                 document.getElementById('osTitle').value = p.title;
+                if (document.getElementById('osLastDate')) {
+                    const osDateVal = p.osLastDate || p.lastDate || "";
+                    document.getElementById('osLastDate').value = /^\d{4}-\d{2}-\d{2}$/.test(osDateVal) ? osDateVal : "";
+                }
                 document.getElementById('osPortalLink').value = p.actionLink || p.officialSite || "";
                 document.getElementById('osBannerUrl').value = p.bannerImg || "";
                 const osPrev = document.getElementById('osBannerPreview');
@@ -2816,6 +2832,10 @@
             document.getElementById('clLoginReq').value = p.loginReq || "";
             document.getElementById('clExamMode').value = p.examMode || "";
             document.getElementById('clExtraTopic').value = p.clExtraTopic || "";
+            if (document.getElementById('clLastDate')) {
+                const clDateVal = p.clLastDate || p.lastDate || "";
+                document.getElementById('clLastDate').value = /^\d{4}-\d{2}-\d{2}$/.test(clDateVal) ? clDateVal : "";
+            }
 
             const lc = p.linkControls || {};
             document.getElementById('chkActionLink').checked = lc.showAction !== undefined ? lc.showAction : true;
@@ -2848,7 +2868,6 @@
             else { prev.style.display = 'none'; }
             document.getElementById('cancelEditBtn').style.display = 'inline-block';
         }
-
         function resetForm() {
             document.getElementById('formHeading').innerText = "+ Create Job / Yojana / Call Letter Post";
             document.getElementById('editPostId').value = "";
@@ -2866,6 +2885,8 @@
             document.getElementById('clLoginReq').value = "";
             document.getElementById('clExamMode').value = "";
             document.getElementById('clExtraTopic').value = "";
+            if (document.getElementById('clLastDate')) document.getElementById('clLastDate').value = "";
+            if (document.getElementById('osLastDate')) document.getElementById('osLastDate').value = "";
             document.getElementById('bannerStyleSelect').value = "AUTO";
             document.getElementById('bannerCustomTag').value = "";
             document.getElementById('pBannerData').value = "";
@@ -2892,7 +2913,6 @@
             document.getElementById('pMetaDesc').value = "";
             document.getElementById('cancelEditBtn').style.display = 'none';
         }
-
         async function deletePost(id) {
             if (!confirm("Permanently delete this item?")) return;
             posts = posts.filter(x => x.id != id);
@@ -3053,11 +3073,12 @@
             prev.src = ""; prev.style.display = 'none';
         }
 
-        function buildServicePostPayload(postStatus = 'live') {
+       function buildServicePostPayload(postStatus = 'live') {
             const editId = document.getElementById('editServiceId').value;
             const subCat = document.getElementById('osSubCat').value;
             const topPortal = document.getElementById('osPortalLink').value.trim();
             const title = document.getElementById('osTitle').value.trim();
+            const lastDate = document.getElementById('osLastDate')?.value.trim() || "";
             const slug = document.getElementById('osSlug').value.trim();
             const metaDesc = document.getElementById('osMetaDesc').value.trim();
             const seoTitle = document.getElementById('osSeoTitle')?.value.trim() || title;
@@ -3112,9 +3133,10 @@
                 ? `Step-by-step guide for ${title} (${summaryParts.join(" | ")}).`
                 : `Step-by-step guide for ${title} on ShivMitra.in.`);
 
-            return {
+                        return {
                 id: editId ? Number(editId) : Date.now(),
                 mainCat: "Online Service Details", subCat, title, slug, date: today,
+                lastDate,
                 seoTitle, focusKeyword, tags, metaDesc,
                 qualification: "All Indian / Gujarat Citizens",
                 bannerImg,
@@ -3122,7 +3144,7 @@
                 includeSocial: (showWa || showTg),
                 waGroupLink: showWa ? document.getElementById('globalWaLink').value.trim() : "",
                 tgChannelLink: showTg ? document.getElementById('globalTgLink').value.trim() : "",
-                serviceMeta: { fee, procTime, mode, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc, seoTitle, focusKeyword, tags },
+                serviceMeta: { fee, procTime, mode, lastDate, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc, seoTitle, focusKeyword, tags },
                 actionLink: showAction ? rawAction : "",
                 officialSite: showSite ? rawSite : "",
                 pdfLink: showPdf ? rawPdf : "",
