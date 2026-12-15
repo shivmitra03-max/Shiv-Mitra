@@ -861,7 +861,7 @@
     return Math.round((targetUtcMs - todayUtcMs) / 86400000);
   }
 
-  function getPostCountdownDate(post) {
+    function getPostCountdownDate(post) {
     if (!post || typeof post !== "object") return "";
     return (
       post.lastDate ||
@@ -896,7 +896,7 @@
     return ` <span class="sm-last-date notranslate" translate="no">(Last: ${formattedDate})</span> <span class="sm-badge sm-badge--ok notranslate" translate="no">${diffDays} Days Remaining</span>`;
   }
 
-   function renderLatestUpdateRow(post) {
+  function renderLatestUpdateRow(post) {
     const titleText = typeof escapeHtml === "function" ? escapeHtml(post.title || "") : (post.title || "");
     const href = getPostHref(post);
     const mc = (post.mainCat || "").toLowerCase();
@@ -913,45 +913,129 @@
     const listEl = document.getElementById("allLatestUpdatesList");
     if (!listEl) return;
 
-    const latestItems = (Array.isArray(items) ? items : []).filter(p => {
+    const datedUpdates = (Array.isArray(items) ? items : []).filter(p => {
       if (!p || p.status === "draft") return false;
       const mc = (p.mainCat || "").toLowerCase();
-      const sc = (p.subCat || "").toLowerCase();
-      const isAllowed =
-        mc === "jobs" ||
-        mc === "call letter" ||
-        mc === "online service details" ||
-        mc === "online services" ||
-        sc.includes("call letter") ||
-        sc.includes("admit");
-      if (!isAllowed) return false;
+      if (mc === "forms" || mc.includes("legal") || Boolean(p.price)) return false;
 
-      const diffDays = getIstDateDiffDays(getPostCountdownDate(p));
-      if (diffDays !== null && diffDays < -3) return false;
+      const rawDate = getPostCountdownDate(p);
+      const diffDays = getIstDateDiffDays(rawDate);
+      if (diffDays === null) return false;
+      if (diffDays < -5) return false;
       return true;
     });
 
-    latestItems.sort((a, b) => {
+    datedUpdates.sort((a, b) => {
       const dA = getIstDateDiffDays(getPostCountdownDate(a));
       const dB = getIstDateDiffDays(getPostCountdownDate(b));
 
-      const groupA = dA === null ? 1 : (dA < 0 ? 2 : 0);
-      const groupB = dB === null ? 1 : (dB < 0 ? 2 : 0);
+      const groupA = dA < 0 ? 1 : 0;
+      const groupB = dB < 0 ? 1 : 0;
 
       if (groupA !== groupB) return groupA - groupB;
       if (groupA === 0) return dA - dB;
-      if (groupA === 2) return dB - dA;
-      return 0;
+      return dB - dA;
     });
 
-    if (!latestItems.length) {
-      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No active Jobs, Call Letter, or Online Service updates available.</li>`;
+    if (!datedUpdates.length) {
+      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No updates with a Last Date set right now.</li>`;
       return;
     }
 
-    listEl.innerHTML = latestItems.map(renderLatestUpdateRow).join("");
+    listEl.innerHTML = datedUpdates.map(renderLatestUpdateRow).join("");
     keepEnglishUntranslated("#portalMainContainer");
   }
+
+  function refreshQuickFilterCounts() {
+    const tabsWrap = document.getElementById("smQuickFilterTabs");
+    if (!tabsWrap || !Array.isArray(ALL_LIVE_POSTS)) return;
+
+    const baseList = ALL_LIVE_POSTS.filter(p => {
+      if (!p || p.status === "draft") return false;
+      const mc = (p.mainCat || "").toLowerCase();
+      return !(mc.includes("legal") || Boolean(p.price));
+    });
+
+    const closingSoonCount = baseList.filter(p => {
+      const d = getIstDateDiffDays(getPostCountdownDate(p));
+      return d !== null && d >= 0 && d <= 7;
+    }).length;
+
+    const callLetterCount = baseList.filter(p => {
+      const mc = (p.mainCat || "").toLowerCase();
+      const sc = (p.subCat || "").toLowerCase();
+      return mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
+    }).length;
+
+    const yojanaCount = baseList.filter(p => {
+      const mc = (p.mainCat || "").toLowerCase();
+      const sc = (p.subCat || "").toLowerCase();
+      return mc.includes("yojana") || sc.includes("yojana");
+    }).length;
+
+    const labels = {
+      ALL: `All Updates`,
+      CLOSING_SOON: `Closing Soon <span class="sm-qtab-count notranslate" translate="no">${closingSoonCount}</span>`,
+      CALL_LETTER: `Call Letters <span class="sm-qtab-count notranslate" translate="no">${callLetterCount}</span>`,
+      YOJANA: `Schemes <span class="sm-qtab-count notranslate" translate="no">${yojanaCount}</span>`
+    };
+
+    tabsWrap.querySelectorAll(".sm-qtab").forEach(btn => {
+      const mode = btn.getAttribute("data-qfilter");
+      if (mode && labels[mode]) {
+        btn.innerHTML = labels[mode];
+      }
+    });
+  }
+
+  function applyQuickUpdateFilter(mode, btnEl) {
+    CURRENT_QUICK_FILTER = mode;
+    document.querySelectorAll("#smQuickFilterTabs .sm-qtab").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+
+    const listEl = document.getElementById("allLatestUpdatesList");
+    if (!listEl) return;
+
+    const baseList = (ALL_LIVE_POSTS || []).filter(p => {
+      if (!p || p.status === "draft") return false;
+      const mc = (p.mainCat || "").toLowerCase();
+      return !(mc.includes("legal") || Boolean(p.price));
+    });
+
+    if (mode === "ALL") {
+      renderLatestUpdatesTable(baseList);
+      return;
+    }
+
+    let filtered = baseList;
+    if (mode === "CLOSING_SOON") {
+      filtered = baseList.filter(p => {
+        const d = getIstDateDiffDays(getPostCountdownDate(p));
+        return d !== null && d >= 0 && d <= 7;
+      }).sort((a, b) => getIstDateDiffDays(getPostCountdownDate(a)) - getIstDateDiffDays(getPostCountdownDate(b)));
+    } else if (mode === "CALL_LETTER") {
+      filtered = baseList.filter(p => {
+        const mc = (p.mainCat || "").toLowerCase();
+        const sc = (p.subCat || "").toLowerCase();
+        return mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
+      });
+    } else if (mode === "YOJANA") {
+      filtered = baseList.filter(p => {
+        const mc = (p.mainCat || "").toLowerCase();
+        const sc = (p.subCat || "").toLowerCase();
+        return mc.includes("yojana") || sc.includes("yojana");
+      });
+    }
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No items found in this filter right now.</li>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.slice(0, 15).map(renderLatestUpdateRow).join("");
+    keepEnglishUntranslated("#portalMainContainer");
+  }
+
   function refreshQuickFilterCounts() {
     const tabsWrap = document.getElementById("smQuickFilterTabs");
     if (!tabsWrap || !Array.isArray(ALL_LIVE_POSTS)) return;
