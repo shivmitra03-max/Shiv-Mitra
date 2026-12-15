@@ -1522,8 +1522,9 @@
             const qualification = document.getElementById('pQualification').value.trim();
             const clLastDate = document.getElementById('clLastDate')?.value.trim() || '';
             const lastDate = document.getElementById('postLastDate')?.value.trim()
-                || document.getElementById('pLastDate')?.value.trim()
-                || (mainCat === 'Call Letter / Admit Card' ? clLastDate : '');
+            || document.getElementById('pLastDate')?.value.trim()
+            || ((mainCat === 'Call Letter' || mainCat === 'Call Letter / Admit Card') ? clLastDate : '');
+
             const ageLimit = document.getElementById('pAgeLimit').value.trim();
             const vacancy = document.getElementById('pVacancy').value.trim();
             const extraTopic = document.getElementById('pExtraTopic').value.trim();

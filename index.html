@@ -884,11 +884,23 @@
     return Math.round((targetUtcMs - todayUtcMs) / 86400000);
   }
 
+    function getPostCountdownDate(post) {
+    if (!post || typeof post !== "object") return "";
+    return (
+      post.lastDate ||
+      post.clLastDate ||
+      post.osLastDate ||
+      (post.serviceMeta && post.serviceMeta.lastDate) ||
+      ""
+    );
+  }
+
   function getLatestUpdateBadgeHtml(post) {
-    const diffDays = getIstDateDiffDays(post.lastDate);
+    const rawDate = getPostCountdownDate(post);
+    const diffDays = getIstDateDiffDays(rawDate);
     if (diffDays === null) return "";
 
-    const match = String(post.lastDate).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const match = String(rawDate).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
     const formattedDate = `${match[3]}-${match[2]}-${match[1]}`;
 
     if (diffDays < 0) {
@@ -924,14 +936,14 @@
       const isJobOrCl = mc === "jobs" || mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
       if (!isJobOrCl) return false;
 
-      const diffDays = getIstDateDiffDays(p.lastDate);
+      const diffDays = getIstDateDiffDays(getPostCountdownDate(p));
       if (diffDays !== null && diffDays < -3) return false;
       return true;
     });
 
     jobsAndCallLetters.sort((a, b) => {
-      const dA = getIstDateDiffDays(a.lastDate);
-      const dB = getIstDateDiffDays(b.lastDate);
+      const dA = getIstDateDiffDays(getPostCountdownDate(a));
+      const dB = getIstDateDiffDays(getPostCountdownDate(b));
 
       const groupA = dA === null ? 1 : (dA < 0 ? 2 : 0);
       const groupB = dB === null ? 1 : (dB < 0 ? 2 : 0);
@@ -962,7 +974,7 @@
     });
 
     const closingSoonCount = baseList.filter(p => {
-      const d = getIstDateDiffDays(p.lastDate);
+      const d = getIstDateDiffDays(getPostCountdownDate(p));
       return d !== null && d >= 0 && d <= 7;
     }).length;
 
@@ -1015,9 +1027,9 @@
     let filtered = baseList;
     if (mode === "CLOSING_SOON") {
       filtered = baseList.filter(p => {
-        const d = getIstDateDiffDays(p.lastDate);
+        const d = getIstDateDiffDays(getPostCountdownDate(p));
         return d !== null && d >= 0 && d <= 7;
-      }).sort((a, b) => getIstDateDiffDays(a.lastDate) - getIstDateDiffDays(b.lastDate));
+      }).sort((a, b) => getIstDateDiffDays(getPostCountdownDate(a)) - getIstDateDiffDays(getPostCountdownDate(b)));
     } else if (mode === "CALL_LETTER") {
       filtered = baseList.filter(p => {
         const mc = (p.mainCat || "").toLowerCase();
@@ -1051,6 +1063,7 @@
       const res = await fetch(`ads.json?t=${Date.now()}`);
       if (!res.ok) return;
       const cfg = await res.json();
+
 
       if (cfg.waGroupLink) {
         document.querySelectorAll('#topWaGroupLink, #footerWaGroupLink, #footerWaLink, a[href*="chat.whatsapp.com"], a[href*="whatsapp.com/channel"]').forEach(a => {
