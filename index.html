@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShivMitra.in | Government Jobs, Call Letters, Schemes, Online Services &amp; Downloadable Forms</title>
   <meta name="description" content="Shiv Online Center (ShivMitra.in) - Latest Gujarat & Central Government Jobs, Call Letters, Government Schemes, Online Citizen Service Guides, Legal Formats & Forms." />
+  <link rel="canonical" href="https://shivmitra.in/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f2942'/%3E%3Cpath d='M12 48 L52 16' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' opacity='0.45'/%3E%3Ctext x='32' y='44' font-size='32' font-family='Arial,sans-serif' font-weight='900' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='49' cy='49' r='6' fill='%2322c55e'/%3E%3C/svg%3E" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMZLEDKLKV"></script>
   <script>
@@ -385,7 +386,6 @@
   <ul class="nav-list">
     <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
 
-    <!-- 1. FIRST PRIORITY: Government Jobs -->
     <li class="nav-item">
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Government Jobs <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
@@ -398,7 +398,6 @@
       </ul>
     </li>
 
-    <!-- 2. FIRST PRIORITY: Call Letters -->
     <li class="nav-item">
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Call Letters <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
@@ -409,7 +408,6 @@
       </ul>
     </li>
 
-    <!-- 3. Bank & Private Jobs -->
     <li class="nav-item">
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Bank & Private Jobs <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
@@ -421,7 +419,6 @@
       </ul>
     </li>
 
-    <!-- 4. SECOND PRIORITY: Government Schemes -->
     <li class="nav-item">
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Government Schemes <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
@@ -431,7 +428,6 @@
       </ul>
     </li>
 
-    <!-- 5. THIRD PRIORITY: Online Service Guides -->
     <li class="nav-item">
       <a class="nav-link" onclick="toggleNavDropdown(event, this)">Online Services <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
@@ -447,7 +443,6 @@
       </ul>
     </li>
 
-    <!-- 6. SEPARATE PAGE: Legal Formats -->
     <li class="nav-item" style="display:none;">
       <a href="legal-formats.html" class="nav-link" onclick="if(window.innerWidth <= 900){ toggleNavDropdown(event, this); }">Legal Formats <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
@@ -459,7 +454,6 @@
       </ul>
     </li>
 
-    <!-- 7. SEPARATE PAGE: Download Forms -->
     <li class="nav-item">
       <a href="forms.html" class="nav-link" onclick="if(window.innerWidth <= 900){ toggleNavDropdown(event, this); }">Download Forms <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
@@ -474,7 +468,6 @@
   </ul>
 </nav>
 
-<!-- Social Join Strip -->
 <div class="social-strip">
   <div class="social-bar">
     <span style="font-size:0.9rem; font-weight:700; color:#0f2942;">&#128276; Join Our Community for Daily Government Job & Call Letter Updates:</span>
@@ -499,7 +492,6 @@
 <div class="ad-slot" id="headerAdSlot"></div>
 
 <div class="container" id="portalMainContainer">
-  <!-- Full Category & Sub-Category View Box -->
   <div id="filteredSection">
     <div class="filter-header">
       <h3 id="filteredHeading" style="color:#0f2942;">Filtered Results</h3>
@@ -509,7 +501,6 @@
     <ul class="cat-list" id="filteredResultsList"></ul>
   </div>
 
-  <!-- Quick Filter Tabs & Official Portals Bar -->
   <div class="sm-quick-bar">
     <div class="sm-filter-tabs" id="smQuickFilterTabs">
       <button type="button" class="sm-qtab active" data-qfilter="ALL" onclick="applyQuickUpdateFilter('ALL', this)">All Updates</button>
@@ -519,7 +510,6 @@
     </div>
   </div>
 
-  <!-- All Latest Important Updates Scrollable Table (Jobs & Call Letters Only) -->
   <section class="sm-latest-updates-wrap" id="allLatestUpdatesSection">
     <div class="sm-latest-updates-header">
       &#128276; All Latest Important Updates &#128276;
@@ -529,44 +519,37 @@
     </ul>
   </section>
 
-  <!-- PRIORITY ORDERED 6-BOX PORTAL GRID (No Last Date Badge in Cards) -->
   <div class="portal-grid">
-    <!-- 1st Priority: Government Jobs -->
     <section class="cat-box" id="sarkari-jobs">
       <div class="cat-header bg-navy"><span>Government Jobs (OJAS / GPSC / SSC)</span><span>&#128188;</span></div>
       <ul class="cat-list" id="listSarkari"><li>Loading...</li></ul>
       <div class="cat-footer"><button onclick="openCategoryView('SARKARI', 'ALL')">View All Government Jobs &rarr;</button></div>
     </section>
 
-    <!-- 1st Priority: Call Letters -->
     <section class="cat-box" id="call-letters">
       <div class="cat-header bg-green"><span>Call Letter / Admit Card</span><span>&#127915;</span></div>
       <ul class="cat-list" id="listCallLetter"><li>Loading...</li></ul>
       <div class="cat-footer"><button onclick="openCategoryView('CALL_LETTER', 'ALL')">View All Call Letters &rarr;</button></div>
     </section>
 
-    <!-- 1st Priority: Bank, Private & Apprentice Jobs -->
     <section class="cat-box" id="bank-private">
       <div class="cat-header bg-blue"><span>Bank, Private & Apprentice Jobs</span><span>&#127974;</span></div>
       <ul class="cat-list" id="listBankPrivate"><li>Loading...</li></ul>
       <div class="cat-footer"><button onclick="openCategoryView('BANK_PRIVATE', 'ALL')">View All Bank & Private &rarr;</button></div>
     </section>
 
-    <!-- 2nd Priority: Government Schemes -->
     <section class="cat-box" id="sarkari-yojana">
       <div class="cat-header bg-orange"><span>Government Schemes</span><span>&#127963;</span></div>
       <ul class="cat-list" id="listYojana"><li>Loading...</li></ul>
       <div class="cat-footer"><button onclick="openCategoryView('YOJANA', 'ALL')">View All Schemes &rarr;</button></div>
     </section>
 
-    <!-- 3rd Priority: Online Service Guides -->
     <section class="cat-box" id="online-services">
       <div class="cat-header bg-purple"><span>Online Citizen Service Guides</span><span>&#128187;</span></div>
       <ul class="cat-list" id="listOnlineServices"><li>Loading...</li></ul>
       <div class="cat-footer"><button onclick="openCategoryView('ONLINE_SERVICES', 'ALL')">View All Service Guides &rarr;</button></div>
     </section>
 
-    <!-- Forms Directory Card -->
     <section class="cat-box" id="download-forms">
       <div class="cat-header bg-teal"><span>Download Bank & Govt Forms</span><span>&#128196;</span></div>
       <ul class="cat-list" id="listForms"><li>Loading...</li></ul>
@@ -574,7 +557,6 @@
     </section>
   </div>
 
-  <!-- Dedicated Legal Formats Store Strip (Links to legal-formats.html) -->
   <div class="legal-store-banner" style="display:none;">
     <div>
       <strong style="font-size:1.12rem;">&#9878; Advocate-Verified Legal Formats Store (Rent Agreement, Affidavit, NOC)</strong>
@@ -603,7 +585,7 @@
     <div class="footer-social">
       <a id="footerWaGroupLink" href="#" target="_blank" rel="noopener" style="background:#16a34a;">Join WhatsApp Group</a>
       <a id="footerTgLink" href="#" target="_blank" rel="noopener" style="background:#0284c7;">Join Telegram Channel</a>
-      <a id="footerMailLink" href="mailto:contact@shivmitra.in" style="background:#334155;">Email: contact@shivmitra.in</a>
+      <span id="footerMailLink" style="background:#334155; padding:6px 14px; border-radius:5px; color:#fff; font-size:0.84rem; font-weight:700;">Email: contact@shivmitra.in</span>
     </div>
     <p>&copy; 2026 <span class="notranslate" translate="no">Shiv Online Center</span> <span class="notranslate" translate="no">(ShivMitra.in)</span>. All Rights Reserved.</p>
     <p style="font-size:0.78rem; color:#94a3b8; margin-top:6px;">
@@ -613,21 +595,18 @@
 </footer>
 
 <script>
-  // =========================================================================
-  // APNE ASLI LINKS AUR EMAIL ID YAHAN PASTE KAREIN (SIRF IN 3 LINES MEIN)
-  // =========================================================================
   const WHATSAPP_GROUP_LINK   = "https://chat.whatsapp.com/CQD994D6bTH9Rqpoh8CtO5";
   const TELEGRAM_CHANNEL_LINK = "https://t.me/+4Wt4gq7K_UszMzA1";
   const OFFICIAL_EMAIL_ID     = "shivmitra03@gmail.com";
-  // =========================================================================
 
   document.getElementById("topWaGroupLink").href = WHATSAPP_GROUP_LINK;
   document.getElementById("topTgLink").href = TELEGRAM_CHANNEL_LINK;
   document.getElementById("footerWaGroupLink").href = WHATSAPP_GROUP_LINK;
   document.getElementById("footerTgLink").href = TELEGRAM_CHANNEL_LINK;
   const footerMail = document.getElementById("footerMailLink");
-  footerMail.href = `mailto:${OFFICIAL_EMAIL_ID}`;
-  footerMail.textContent = `Email: ${OFFICIAL_EMAIL_ID}`;
+  if (footerMail) {
+    footerMail.textContent = `Email: ${OFFICIAL_EMAIL_ID}`;
+  }
 
   let ALL_LIVE_POSTS = [];
   let CAT_BUCKETS = {};
@@ -835,7 +814,6 @@
     return `post.html?id=${post.id}`;
   }
 
-  // Sirf 2 din tak ki nayi posts par NEW dikhane ke liye
   function isRecentPost(post, maxDays = 2) {
     if (!post || !post.date) return false;
     const parsedMs = Date.parse(String(post.date).trim());
@@ -856,7 +834,6 @@
     return ageDays >= 0 && ageDays <= maxDays;
   }
 
-  // Category cards me last date show nahi hogi, aur NEW sirf 2 din dikhega
   function renderItemRow(post) {
     const titleText = typeof escapeHtml === "function" ? escapeHtml(post.title) : post.title;
     const newBadge = isRecentPost(post, 2) ? `<span class="tag-new notranslate" translate="no">NEW</span>` : "";
@@ -884,7 +861,7 @@
     return Math.round((targetUtcMs - todayUtcMs) / 86400000);
   }
 
-    function getPostCountdownDate(post) {
+  function getPostCountdownDate(post) {
     if (!post || typeof post !== "object") return "";
     return (
       post.lastDate ||
@@ -901,6 +878,7 @@
     if (diffDays === null) return "";
 
     const match = String(rawDate).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return "";
     const formattedDate = `${match[3]}-${match[2]}-${match[1]}`;
 
     if (diffDays < 0) {
@@ -1063,7 +1041,6 @@
       const res = await fetch(`ads.json?t=${Date.now()}`);
       if (!res.ok) return;
       const cfg = await res.json();
-
 
       if (cfg.waGroupLink) {
         document.querySelectorAll('#topWaGroupLink, #footerWaGroupLink, #footerWaLink, a[href*="chat.whatsapp.com"], a[href*="whatsapp.com/channel"]').forEach(a => {
@@ -1254,7 +1231,6 @@
   initPortal();
 </script>
 
-<!-- Floating Auto-Translate Switcher (EN / GU / HI) -->
 <style>
   .goog-te-banner-frame.skiptranslate,
   iframe.skiptranslate,
