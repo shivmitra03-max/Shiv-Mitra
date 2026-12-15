@@ -896,10 +896,16 @@
     return ` <span class="sm-last-date notranslate" translate="no">(Last: ${formattedDate})</span> <span class="sm-badge sm-badge--ok notranslate" translate="no">${diffDays} Days Remaining</span>`;
   }
 
-  function renderLatestUpdateRow(post) {
+   function renderLatestUpdateRow(post) {
     const titleText = typeof escapeHtml === "function" ? escapeHtml(post.title || "") : (post.title || "");
     const href = getPostHref(post);
-    const prefixText = (post.mainCat || "").toLowerCase() === "call letter" ? "Download >" : "Apply Online >";
+    const mc = (post.mainCat || "").toLowerCase();
+    let prefixText = "Apply Online >";
+    if (mc === "call letter" || mc.includes("call letter")) {
+      prefixText = "Download >";
+    } else if (mc === "online service details" || mc === "online services") {
+      prefixText = "Guide >";
+    }
     return `<li><span class="sm-apply-tag notranslate" translate="no">${prefixText}</span><a href="${href}">${titleText}</a>${getLatestUpdateBadgeHtml(post)}</li>`;
   }
 
@@ -907,19 +913,25 @@
     const listEl = document.getElementById("allLatestUpdatesList");
     if (!listEl) return;
 
-    const jobsAndCallLetters = (Array.isArray(items) ? items : []).filter(p => {
+    const latestItems = (Array.isArray(items) ? items : []).filter(p => {
       if (!p || p.status === "draft") return false;
       const mc = (p.mainCat || "").toLowerCase();
       const sc = (p.subCat || "").toLowerCase();
-      const isJobOrCl = mc === "jobs" || mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
-      if (!isJobOrCl) return false;
+      const isAllowed =
+        mc === "jobs" ||
+        mc === "call letter" ||
+        mc === "online service details" ||
+        mc === "online services" ||
+        sc.includes("call letter") ||
+        sc.includes("admit");
+      if (!isAllowed) return false;
 
       const diffDays = getIstDateDiffDays(getPostCountdownDate(p));
       if (diffDays !== null && diffDays < -3) return false;
       return true;
     });
 
-    jobsAndCallLetters.sort((a, b) => {
+    latestItems.sort((a, b) => {
       const dA = getIstDateDiffDays(getPostCountdownDate(a));
       const dB = getIstDateDiffDays(getPostCountdownDate(b));
 
@@ -932,15 +944,14 @@
       return 0;
     });
 
-    if (!jobsAndCallLetters.length) {
-      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No active Jobs or Call Letter updates available.</li>`;
+    if (!latestItems.length) {
+      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No active Jobs, Call Letter, or Online Service updates available.</li>`;
       return;
     }
 
-    listEl.innerHTML = jobsAndCallLetters.map(renderLatestUpdateRow).join("");
+    listEl.innerHTML = latestItems.map(renderLatestUpdateRow).join("");
     keepEnglishUntranslated("#portalMainContainer");
   }
-
   function refreshQuickFilterCounts() {
     const tabsWrap = document.getElementById("smQuickFilterTabs");
     if (!tabsWrap || !Array.isArray(ALL_LIVE_POSTS)) return;
