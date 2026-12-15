@@ -1512,7 +1512,6 @@
             const file = new File([blob], `${prefix}_${Date.now()}.${ext}`, { type: blob.type || "image/webp" });
             return await uploadBinaryToGitHubUploads(file);
         }
-
         function getDraftFormObject() {
             const editId = document.getElementById('editPostId').value;
             const mainCat = document.getElementById('pMainCat').value;
@@ -1521,10 +1520,10 @@
 
             const qualification = document.getElementById('pQualification').value.trim();
             const clLastDate = document.getElementById('clLastDate')?.value.trim() || '';
-            const lastDate = document.getElementById('postLastDate')?.value.trim()
-            || document.getElementById('pLastDate')?.value.trim()
-            || ((mainCat === 'Call Letter' || mainCat === 'Call Letter / Admit Card') ? clLastDate : '');
-
+            const postCalDate = document.getElementById('postLastDate')?.value.trim() || '';
+            const lastDate = (mainCat === 'Call Letter' || mainCat === 'Call Letter / Admit Card')
+                ? (clLastDate || postCalDate || document.getElementById('pLastDate')?.value.trim() || '')
+                : (postCalDate || document.getElementById('pLastDate')?.value.trim() || clLastDate || '');
             const ageLimit = document.getElementById('pAgeLimit').value.trim();
             const vacancy = document.getElementById('pVacancy').value.trim();
             const extraTopic = document.getElementById('pExtraTopic').value.trim();
@@ -1544,7 +1543,6 @@
             const actionLabel = document.getElementById('lblActionLink').value.trim() || "Apply Online";
             const pdfLabel = document.getElementById('lblPdfLink').value.trim() || "Official Notification / PDF";
             const siteLabel = document.getElementById('lblOfficialSite').value.trim() || "Official Website";
-
 
             const actionLink = showAction ? document.getElementById('pLink').value.trim() : "";
             const pdfLink = showPdf ? document.getElementById('pPdfLink').value.trim() : "";
@@ -1572,7 +1570,7 @@
             return {
                 id: editId ? Number(editId) : Date.now(),
                 mainCat, subCat, title, date: today,
-                qualification, lastDate, ageLimit, vacancy, extraTopic,
+                qualification, lastDate, clLastDate, ageLimit, vacancy, extraTopic,
                 examDate, releaseDate, loginReq, examMode, clExtraTopic,
                 actionLink, pdfLink, officialSite,
                 linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
