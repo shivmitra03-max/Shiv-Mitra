@@ -473,20 +473,28 @@
           formsList.slice(0, 5).map(f => `<li><a href="forms.html?form=${f.id}">&#9656; ${f.title}</a></li>`).join("") || "<li>No forms uploaded yet</li>";
       }
 
-      const post = livePosts.find(p => String(p.id) === String(idParam)) || livePosts[0];
+            const post = idParam ? livePosts.find(p => String(p.id) === String(idParam)) : null;
       if (!post) {
+        let robotsMeta = document.querySelector('meta[name="robots"]');
+        if (!robotsMeta) {
+          robotsMeta = document.createElement("meta");
+          robotsMeta.name = "robots";
+          document.head.appendChild(robotsMeta);
+        }
+        robotsMeta.setAttribute("content", "noindex, follow");
         container.innerHTML = `<h2>Post Not Found</h2><p><a href="index.html">&larr; Back to Home</a></p>`;
         return;
       }
-
       currentLoadedPost = post;
 
-      const canonicalUrl = `https://shivmitra.in/post.html?id=${encodeURIComponent(post.id)}`;
+      const canonicalUrl = post.staticPath
+        ? `https://shivmitra.in/${String(post.staticPath).replace(/^\/+|\/+$/g, "")}/`
+        : `https://shivmitra.in/post.html?id=${encodeURIComponent(post.id)}`;
       const canonicalEl = document.getElementById("canonicalLink");
       if (canonicalEl) {
         canonicalEl.setAttribute("href", canonicalUrl);
       }
-
+      
       document.title = `${post.seoTitle || post.title} | ShivMitra.in`;
       document.getElementById("metaDesc").setAttribute("content", post.metaDesc || post.summary || post.title);
       document.getElementById("ogTitle").setAttribute("content", post.seoTitle || post.title);

@@ -1140,6 +1140,24 @@
             'Sarkari Yojana': ['Central Yojana', 'State Yojana']
         };
 
+function toCleanSlug(raw, fallbackId) {
+    const base = (raw || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .slice(0, 70);
+    return base || `post-${fallbackId}`;
+}
+
+function getYearMonthPrefix(dateStr) {
+    const parsed = dateStr ? new Date(dateStr) : new Date();
+    const dt = isNaN(parsed.getTime()) ? new Date() : parsed;
+    const yyyy = dt.getFullYear();
+    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+    return `${yyyy}/${mm}`;
+}
         let posts = [];
         let fileSha = "";
         let configSha = "";
@@ -1423,12 +1441,72 @@
                 const body = { message: "Auto-update posts-index.json", content: encoded };
                 if (sha) body.sha = sha;
 
-                await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/posts-index.json`, {
+                              await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/posts-index.json`, {
                     method: 'PUT',
                     headers: { 'Authorization': `Bearer ${auth.token}`, 'Content-Type': 'application/json' },
                     body: JSON.stringify(body)
                 });
             } catch (_) {}
+        }
+
+        async function writeStaticPostHtml(auth, p) {
+            if (!p || !p.staticPath || p.status === 'draft') return;
+            const relDir = String(p.staticPath).replace(/^\/+|\/+$/g, '');
+            const ghPath = `${relDir}/index.html`;
+            const canonicalUrl = `${SITE_DOMAIN}/${relDir}/`;
+
+            const safeTitle = (p.seoTitle || p.title || "ShivMitra.in").replace(/</g, "&lt;");
+            const safeDesc = (p.metaDesc || p.summary || "").replace(/"/g, "&quot;");
+            const bannerSrc = p.bannerImg
+                ? (String(p.bannerImg).startsWith("data:") || String(p.bannerImg).startsWith("http")
+                    ? p.bannerImg
+                    : `/${String(p.bannerImg).replace(/^\/+/, '')}`)
+                : "";
+            const bannerBlock = bannerSrc
+                ? `<img src="${bannerSrc}" alt="${safeTitle}" style="max-width:100%;border-radius:8px;margin-bottom:14px;">`
+                : "";
+
+            const htmlDoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${safeTitle} | ShivMitra.in</title>
+  <meta name="description" content="${safeDesc}">
+  <link rel="canonical" href="${canonicalUrl}">
+</head>
+<body>
+  <main style="max-width:860px;margin:24px auto;padding:0 16px;font-family:Inter,system-ui,sans-serif;">
+    <a href="/">← ShivMitra.in</a>
+    <h1>${safeTitle}</h1>
+    <p><small>${p.subCat || p.mainCat} • ${p.date || ""}</small></p>
+    ${bannerBlock}
+    <div>${p.content || ""}</div>
+  </main>
+</body>
+</html>`;
+
+            let sha = "";
+            const chk = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}?t=${Date.now()}`, {
+                headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
+            });
+            if (chk.ok) sha = (await chk.json()).sha || "";
+
+            const body = {
+                message: `Create static post ${ghPath}`,
+                content: btoa(unescape(encodeURIComponent(htmlDoc)))
+            };
+            if (sha) body.sha = sha;
+
+            await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${auth.token}`,
+                    'Accept': 'application/vnd.github.v3+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
         }
 
         async function pushToGitHub(commitMsg, postForShare = null) {
@@ -1456,6 +1534,11 @@
                 const result = await res.json();
                 if (!res.ok) throw new Error(result.message || "Update failed");
                 fileSha = result.content.sha;
+
+                if (postForShare && postForShare.staticPath && postForShare.status !== 'draft') {
+                    await writeStaticPostHtml(auth, postForShare);
+                }
+
                 await updateSitemapXml();
                 await updatePostsIndexJson();
                 document.getElementById('syncStatus').style.color = "#15803d";
@@ -1513,72 +1596,77 @@
             return await uploadBinaryToGitHubUploads(file);
         }
         function getDraftFormObject() {
-            const editId = document.getElementById('editPostId').value;
-            const mainCat = document.getElementById('pMainCat').value;
-            const subCat = getFinalSubCatValue();
-            const title = document.getElementById('pTitle').value.trim();
+    const editId = document.getElementById('editPostId').value;
+    const existingPost = editId ? posts.find(x => x.id == editId) : null;
+    const mainCat = document.getElementById('pMainCat').value;
+    const subCat = getFinalSubCatValue();
+    const title = document.getElementById('pTitle').value.trim();
 
-            const qualification = document.getElementById('pQualification').value.trim();
-            const clLastDate = document.getElementById('clLastDate')?.value.trim() || '';
-            const postCalDate = document.getElementById('postLastDate')?.value.trim() || '';
-            const lastDate = (mainCat === 'Call Letter' || mainCat === 'Call Letter / Admit Card')
-                ? (clLastDate || postCalDate || document.getElementById('pLastDate')?.value.trim() || '')
-                : (postCalDate || document.getElementById('pLastDate')?.value.trim() || clLastDate || '');
-            const ageLimit = document.getElementById('pAgeLimit').value.trim();
-            const vacancy = document.getElementById('pVacancy').value.trim();
-            const extraTopic = document.getElementById('pExtraTopic').value.trim();
+    const qualification = document.getElementById('pQualification').value.trim();
+    const clLastDate = document.getElementById('clLastDate')?.value.trim() || '';
+    const postCalDate = document.getElementById('postLastDate')?.value.trim() || '';
+    const lastDate = (mainCat === 'Call Letter' || mainCat === 'Call Letter / Admit Card')
+        ? (clLastDate || postCalDate || document.getElementById('pLastDate')?.value.trim() || '')
+        : (postCalDate || document.getElementById('pLastDate')?.value.trim() || clLastDate || '');
+    const ageLimit = document.getElementById('pAgeLimit').value.trim();
+    const vacancy = document.getElementById('pVacancy').value.trim();
+    const extraTopic = document.getElementById('pExtraTopic').value.trim();
 
-            const examDate = document.getElementById('clExamDate').value.trim();
-            const releaseDate = document.getElementById('clReleaseDate').value.trim();
-            const loginReq = document.getElementById('clLoginReq').value.trim();
-            const examMode = document.getElementById('clExamMode').value.trim();
-            const clExtraTopic = document.getElementById('clExtraTopic').value.trim();
+    const examDate = document.getElementById('clExamDate').value.trim();
+    const releaseDate = document.getElementById('clReleaseDate').value.trim();
+    const loginReq = document.getElementById('clLoginReq').value.trim();
+    const examMode = document.getElementById('clExamMode').value.trim();
+    const clExtraTopic = document.getElementById('clExtraTopic').value.trim();
 
-            const showAction = document.getElementById('chkActionLink').checked;
-            const showPdf = document.getElementById('chkPdfLink').checked;
-            const showSite = document.getElementById('chkOfficialSite').checked;
-            const showWa = document.getElementById('chkShowWa').checked;
-            const showTg = document.getElementById('chkShowTg').checked;
+    const showAction = document.getElementById('chkActionLink').checked;
+    const showPdf = document.getElementById('chkPdfLink').checked;
+    const showSite = document.getElementById('chkOfficialSite').checked;
+    const showWa = document.getElementById('chkShowWa').checked;
+    const showTg = document.getElementById('chkShowTg').checked;
 
-            const actionLabel = document.getElementById('lblActionLink').value.trim() || "Apply Online";
-            const pdfLabel = document.getElementById('lblPdfLink').value.trim() || "Official Notification / PDF";
-            const siteLabel = document.getElementById('lblOfficialSite').value.trim() || "Official Website";
+    const actionLabel = document.getElementById('lblActionLink').value.trim() || "Apply Online";
+    const pdfLabel = document.getElementById('lblPdfLink').value.trim() || "Official Notification / PDF";
+    const siteLabel = document.getElementById('lblOfficialSite').value.trim() || "Official Website";
 
-            const actionLink = showAction ? document.getElementById('pLink').value.trim() : "";
-            const pdfLink = showPdf ? document.getElementById('pPdfLink').value.trim() : "";
-            const officialSite = showSite ? document.getElementById('pOfficialSite').value.trim() : "";
+    const actionLink = showAction ? document.getElementById('pLink').value.trim() : "";
+    const pdfLink = showPdf ? document.getElementById('pPdfLink').value.trim() : "";
+    const officialSite = showSite ? document.getElementById('pOfficialSite').value.trim() : "";
 
-            const summary = document.getElementById('pSummary').value.trim();
-            const content = document.getElementById('pContent').value.trim();
-            const tipBox = document.getElementById('pTipBox')?.value.trim() || "";
-            let finalContent = content.replace(/\n?<div[^>]*><strong>(?:&#128161;|💡)\s*(?:Shiv Online Tip:|SHIV ONLINE CENTER Tip:)<\/strong>[\s\S]*?<\/div>/gi, '').trim();
-            if (tipBox) {
-                finalContent += `\n<div style="background:#eff6ff; border-left:4px solid #1d4ed8; padding:12px 15px; border-radius:6px; margin-top:16px; color:#1e3a8a;"><strong>&#128161; Shiv Online Tip:</strong> ${tipBox}</div>`;
-            }
-            const bannerImg = document.getElementById('pBannerData').value;
-            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const summary = document.getElementById('pSummary').value.trim();
+    const content = document.getElementById('pContent').value.trim();
+    const tipBox = document.getElementById('pTipBox')?.value.trim() || "";
+    let finalContent = content.replace(/\n?<div[^>]*><strong>(?:&#128161;|💡)\s*(?:Shiv Online Tip:|SHIV ONLINE CENTER Tip:)<\/strong>[\s\S]*?<\/div>/gi, '').trim();
+    if (tipBox) {
+        finalContent += `\n<div style="background:#eff6ff; border-left:4px solid #1d4ed8; padding:12px 15px; border-radius:6px; margin-top:16px; color:#1e3a8a;"><strong>&#128161; Shiv Online Tip:</strong> ${tipBox}</div>`;
+    }
+    const bannerImg = document.getElementById('pBannerData').value;
+    const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-            const waGroupLink = showWa ? document.getElementById('globalWaLink').value.trim() : "";
-            const tgChannelLink = showTg ? document.getElementById('globalTgLink').value.trim() : "";
+    const waGroupLink = showWa ? document.getElementById('globalWaLink').value.trim() : "";
+    const tgChannelLink = showTg ? document.getElementById('globalTgLink').value.trim() : "";
 
-            const seoTitle = document.getElementById('pSeoTitle')?.value.trim() || title;
-            const focusKeyword = document.getElementById('pFocusKeyword')?.value.trim() || "";
-            const slug = document.getElementById('pSeoSlug')?.value.trim() || "";
-            const tags = document.getElementById('pSeoTags')?.value.trim() || "";
-            const metaDesc = document.getElementById('pMetaDesc')?.value.trim() || summary;
+    const seoTitle = document.getElementById('pSeoTitle')?.value.trim() || title;
+    const focusKeyword = document.getElementById('pFocusKeyword')?.value.trim() || "";
+    const rawSlug = document.getElementById('pSeoSlug')?.value.trim() || "";
+    const tags = document.getElementById('pSeoTags')?.value.trim() || "";
+    const metaDesc = document.getElementById('pMetaDesc')?.value.trim() || summary;
 
-            return {
-                id: editId ? Number(editId) : Date.now(),
-                mainCat, subCat, title, date: today,
-                qualification, lastDate, clLastDate, ageLimit, vacancy, extraTopic,
-                examDate, releaseDate, loginReq, examMode, clExtraTopic,
-                actionLink, pdfLink, officialSite,
-                linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
-                includeSocial: (showWa || showTg), waGroupLink, tgChannelLink,
-                price: "", summary, content: finalContent, tipBox, bannerImg, status: 'live',
-                seoTitle, focusKeyword, slug, tags, metaDesc
-            };
-        }
+    const cleanSlug = existingPost?.slug || toCleanSlug(rawSlug || title, editId || Date.now());
+    const ymPrefix = getYearMonthPrefix(existingPost?.date || today);
+    const staticPath = existingPost?.staticPath || (editId ? "" : `${ymPrefix}/${cleanSlug}/`);
+
+    return {
+        id: editId ? Number(editId) : Date.now(),
+        mainCat, subCat, title, date: today,
+        qualification, lastDate, clLastDate, ageLimit, vacancy, extraTopic,
+        examDate, releaseDate, loginReq, examMode, clExtraTopic,
+        actionLink, pdfLink, officialSite,
+        linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
+        includeSocial: (showWa || showTg), waGroupLink, tgChannelLink,
+        price: "", summary, content: finalContent, tipBox, bannerImg, status: 'live',
+        seoTitle, focusKeyword, slug: cleanSlug, staticPath, tags, metaDesc
+    };
+}
 
         async function savePost() {
             const p = getDraftFormObject();
@@ -1691,13 +1779,17 @@
             openWaShareModal(p, 'MODAL');
         }
 
-        function getSmartShareUrl(p) {
-            const isLegalItem = (p.mainCat || '').toLowerCase().includes('legal') || Boolean(p.price);
-            const isFormItem = (p.mainCat || '').toLowerCase().includes('form');
-            if (isLegalItem) return `${SITE_DOMAIN}/legal-formats.html?item=${p.id}`;
-            if (isFormItem) return `${SITE_DOMAIN}/forms.html?form=${p.id}`;
-            return `${SITE_DOMAIN}/post.html?id=${p.id}`;
-        }
+       function getSmartShareUrl(p) {
+    const isLegalItem = (p.mainCat || '').toLowerCase().includes('legal') || Boolean(p.price);
+    const isFormItem = (p.mainCat || '').toLowerCase().includes('form');
+    if (isLegalItem) return `${SITE_DOMAIN}/legal-formats.html?item=${p.id}`;
+    if (isFormItem) return `${SITE_DOMAIN}/forms.html?form=${p.id}`;
+    if (p.staticPath) {
+        const cleanPath = String(p.staticPath).replace(/^\/+/, '');
+        return `${SITE_DOMAIN}/${cleanPath.endsWith('/') ? cleanPath : cleanPath + '/'}`;
+    }
+    return `${SITE_DOMAIN}/post.html?id=${p.id}`;
+}
 
         function stripExternalLinks(text) {
             if (!text) return "";
@@ -3014,16 +3106,21 @@
             renderDrafts(); refreshStats();
         }
 
-        async function publishDraft(id) {
+            async function publishDraft(id) {
             const idx = posts.findIndex(x => x.id == id);
             if (idx !== -1) {
+                const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
                 posts[idx].status = 'live';
-                posts[idx].date = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+                posts[idx].date = today;
+                if (!posts[idx].staticPath) {
+                    const slugPart = toCleanSlug(posts[idx].slug || posts[idx].title, posts[idx].id);
+                    posts[idx].staticPath = `${getYearMonthPrefix(today)}/${slugPart}/`;
+                }
                 await pushToGitHub(`Approve draft: ${posts[idx].title}`, posts[idx]);
                 renderDrafts(); refreshStats(); renderHomeRecent(); renderManageTable();
             }
         }
-
+        
         function refreshStats() {
             document.getElementById('statTotal').innerText = posts.filter(p => p.status !== 'draft').length;
             document.getElementById('statDrafts').innerText = posts.filter(p => p.status === 'draft').length;
@@ -3073,84 +3170,89 @@
         }
 
        function buildServicePostPayload(postStatus = 'live') {
-            const editId = document.getElementById('editServiceId').value;
-            const subCat = document.getElementById('osSubCat').value;
-            const topPortal = document.getElementById('osPortalLink').value.trim();
-            const title = document.getElementById('osTitle').value.trim();
-            const lastDate = document.getElementById('osLastDate')?.value.trim() || "";
-            const slug = document.getElementById('osSlug').value.trim();
-            const metaDesc = document.getElementById('osMetaDesc').value.trim();
-            const seoTitle = document.getElementById('osSeoTitle')?.value.trim() || title;
-            const focusKeyword = document.getElementById('osFocusKeyword')?.value.trim() || "";
-            const tags = document.getElementById('osSeoTags')?.value.trim() || "";
-            const bannerImg = document.getElementById('osBannerUrl').value.trim();
-            const fee = document.getElementById('osFee').value.trim();
-            const procTime = document.getElementById('osTime').value.trim();
-            const mode = document.getElementById('osMode').value.trim();
-            const tipBox = document.getElementById('osTipBox').value.trim();
-            const docsRaw = document.getElementById('osDocs').value.trim();
-            const stepsRaw = document.getElementById('osSteps').value.trim();
-            const fullArticle = document.getElementById('osFullArticle').value.trim();
+    const editId = document.getElementById('editServiceId').value;
+    const existingPost = editId ? posts.find(x => x.id == editId) : null;
+    const subCat = document.getElementById('osSubCat').value;
+    const topPortal = document.getElementById('osPortalLink').value.trim();
+    const title = document.getElementById('osTitle').value.trim();
+    const lastDate = document.getElementById('osLastDate')?.value.trim() || "";
+    const slug = document.getElementById('osSlug').value.trim();
+    const metaDesc = document.getElementById('osMetaDesc').value.trim();
+    const seoTitle = document.getElementById('osSeoTitle')?.value.trim() || title;
+    const focusKeyword = document.getElementById('osFocusKeyword')?.value.trim() || "";
+    const tags = document.getElementById('osSeoTags')?.value.trim() || "";
+    const bannerImg = document.getElementById('osBannerUrl').value.trim();
+    const fee = document.getElementById('osFee').value.trim();
+    const procTime = document.getElementById('osTime').value.trim();
+    const mode = document.getElementById('osMode').value.trim();
+    const tipBox = document.getElementById('osTipBox').value.trim();
+    const docsRaw = document.getElementById('osDocs').value.trim();
+    const stepsRaw = document.getElementById('osSteps').value.trim();
+    const fullArticle = document.getElementById('osFullArticle').value.trim();
 
-            const showAction = document.getElementById('osChkAction').checked;
-            const showPdf = document.getElementById('osChkPdf').checked;
-            const showSite = document.getElementById('osChkSite').checked;
-            const showWa = document.getElementById('osChkWa').checked;
-            const showTg = document.getElementById('osChkTg').checked;
+    const showAction = document.getElementById('osChkAction').checked;
+    const showPdf = document.getElementById('osChkPdf').checked;
+    const showSite = document.getElementById('osChkSite').checked;
+    const showWa = document.getElementById('osChkWa').checked;
+    const showTg = document.getElementById('osChkTg').checked;
 
-            const actionLabel = document.getElementById('osLblAction').value.trim() || "Official Service Portal";
-            const pdfLabel = document.getElementById('osLblPdf').value.trim() || "Official Guidelines / PDF";
-            const siteLabel = document.getElementById('osLblSite').value.trim() || "Official Website Homepage";
+    const actionLabel = document.getElementById('osLblAction').value.trim() || "Official Service Portal";
+    const pdfLabel = document.getElementById('osLblPdf').value.trim() || "Official Guidelines / PDF";
+    const siteLabel = document.getElementById('osLblSite').value.trim() || "Official Website Homepage";
 
-            const rawAction = document.getElementById('osActionUrl').value.trim() || topPortal;
-            const rawPdf = document.getElementById('osPdfUrl').value.trim();
-            const rawSite = document.getElementById('osSiteUrl').value.trim() || topPortal;
+    const rawAction = document.getElementById('osActionUrl').value.trim() || topPortal;
+    const rawPdf = document.getElementById('osPdfUrl').value.trim();
+    const rawSite = document.getElementById('osSiteUrl').value.trim() || topPortal;
 
-            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-            const summaryParts = [
-                fee ? `Govt Fee: ${fee}` : "",
-                procTime ? `Processing Time: ${procTime}` : "",
-                mode ? `Mode: ${mode}` : ""
-            ].filter(Boolean);
+    const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const summaryParts = [
+        fee ? `Govt Fee: ${fee}` : "",
+        procTime ? `Processing Time: ${procTime}` : "",
+        mode ? `Mode: ${mode}` : ""
+    ].filter(Boolean);
 
-            let finalHtml = "";
-            if (summaryParts.length > 0) {
-                finalHtml += `<div class="note-box"><strong>Quick Service Summary:</strong> ${title} | ${summaryParts.join(" | ")}</div>`;
-            }
-            if (docsRaw) {
-                const docsRows = docsRaw.split('\n').filter(Boolean).map(d => `<tr><td>&#10004; ${d}</td></tr>`).join('');
-                finalHtml += `<h3>Required Documents</h3><table><tr><th>Documents</th></tr>${docsRows}</table>`;
-            }
-            if (stepsRaw) {
-                const stepsHtml = stepsRaw.split('\n').filter(Boolean).map((s, idx) => `<p><strong>Step ${idx + 1}:</strong> ${s}</p>`).join('');
-                finalHtml += `<h3>Step-by-Step Process</h3>${stepsHtml}`;
-            }
-            if (fullArticle) finalHtml += `\n${fullArticle}`;
-            if (tipBox) finalHtml += `\n<div class="note-box" style="background:#eff6ff; border-color:#93c5fd; border-left-color:#1d4ed8;"><strong>💡 Shiv Online Tip:</strong> ${tipBox}</div>`;
+    let finalHtml = "";
+    if (summaryParts.length > 0) {
+        finalHtml += `<div class="note-box"><strong>Quick Service Summary:</strong> ${title} | ${summaryParts.join(" | ")}</div>`;
+    }
+    if (docsRaw) {
+        const docsRows = docsRaw.split('\n').filter(Boolean).map(d => `<tr><td>&#10004; ${d}</td></tr>`).join('');
+        finalHtml += `<h3>Required Documents</h3><table><tr><th>Documents</th></tr>${docsRows}</table>`;
+    }
+    if (stepsRaw) {
+        const stepsHtml = stepsRaw.split('\n').filter(Boolean).map((s, idx) => `<p><strong>Step ${idx + 1}:</strong> ${s}</p>`).join('');
+        finalHtml += `<h3>Step-by-Step Process</h3>${stepsHtml}`;
+    }
+    if (fullArticle) finalHtml += `\n${fullArticle}`;
+    if (tipBox) finalHtml += `\n<div class="note-box" style="background:#eff6ff; border-color:#93c5fd; border-left-color:#1d4ed8;"><strong>💡 Shiv Online Tip:</strong> ${tipBox}</div>`;
 
-            const summaryText = metaDesc || (summaryParts.length > 0
-                ? `Step-by-step guide for ${title} (${summaryParts.join(" | ")}).`
-                : `Step-by-step guide for ${title} on ShivMitra.in.`);
+    const summaryText = metaDesc || (summaryParts.length > 0
+        ? `Step-by-step guide for ${title} (${summaryParts.join(" | ")}).`
+        : `Step-by-step guide for ${title} on ShivMitra.in.`);
 
-                        return {
-                id: editId ? Number(editId) : Date.now(),
-                mainCat: "Online Service Details", subCat, title, slug, date: today,
-                lastDate,
-                seoTitle, focusKeyword, tags, metaDesc,
-                qualification: "All Indian / Gujarat Citizens",
-                bannerImg,
-                linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
-                includeSocial: (showWa || showTg),
-                waGroupLink: showWa ? document.getElementById('globalWaLink').value.trim() : "",
-                tgChannelLink: showTg ? document.getElementById('globalTgLink').value.trim() : "",
-                serviceMeta: { fee, procTime, mode, lastDate, tipBox, docsRaw, stepsRaw, fullArticle, slug, metaDesc, seoTitle, focusKeyword, tags },
-                actionLink: showAction ? rawAction : "",
-                officialSite: showSite ? rawSite : "",
-                pdfLink: showPdf ? rawPdf : "",
-                summary: summaryText,
-                content: finalHtml, status: postStatus
-            };
-        }
+    const cleanSlug = existingPost?.slug || toCleanSlug(slug || title, editId || Date.now());
+    const ymPrefix = getYearMonthPrefix(existingPost?.date || today);
+    const staticPath = existingPost?.staticPath || (editId ? "" : `${ymPrefix}/${cleanSlug}/`);
+
+    return {
+        id: editId ? Number(editId) : Date.now(),
+        mainCat: "Online Service Details", subCat, title, slug: cleanSlug, staticPath, date: today,
+        lastDate,
+        seoTitle, focusKeyword, tags, metaDesc,
+        qualification: "All Indian / Gujarat Citizens",
+        bannerImg,
+        linkControls: { showAction, showPdf, showSite, showWa, showTg, actionLabel, pdfLabel, siteLabel },
+        includeSocial: (showWa || showTg),
+        waGroupLink: showWa ? document.getElementById('globalWaLink').value.trim() : "",
+        tgChannelLink: showTg ? document.getElementById('globalTgLink').value.trim() : "",
+        serviceMeta: { fee, procTime, mode, lastDate, tipBox, docsRaw, stepsRaw, fullArticle, slug: cleanSlug, metaDesc, seoTitle, focusKeyword, tags },
+        actionLink: showAction ? rawAction : "",
+        officialSite: showSite ? rawSite : "",
+        pdfLink: showPdf ? rawPdf : "",
+        summary: summaryText,
+        content: finalHtml, status: postStatus
+    };
+}
 
         function previewOnlineService() {
             const p = buildServicePostPayload('live');

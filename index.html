@@ -811,6 +811,10 @@
     const mc = (post.mainCat || "").toLowerCase();
     if (mc === "forms" || mc.includes("form")) return `forms.html?form=${post.id}`;
     if (mc.includes("legal") || Boolean(post.price)) return `legal-formats.html?item=${post.id}`;
+    if (post.staticPath) {
+      const clean = String(post.staticPath).replace(/^\/+|\/+$/g, "");
+      return `/${clean}/`;
+    }
     return `post.html?id=${post.id}`;
   }
 
@@ -861,7 +865,7 @@
     return Math.round((targetUtcMs - todayUtcMs) / 86400000);
   }
 
-    function getPostCountdownDate(post) {
+  function getPostCountdownDate(post) {
     if (!post || typeof post !== "object") return "";
     return (
       post.lastDate ||
@@ -1036,96 +1040,6 @@
     keepEnglishUntranslated("#portalMainContainer");
   }
 
-  function refreshQuickFilterCounts() {
-    const tabsWrap = document.getElementById("smQuickFilterTabs");
-    if (!tabsWrap || !Array.isArray(ALL_LIVE_POSTS)) return;
-
-    const baseList = ALL_LIVE_POSTS.filter(p => {
-      if (!p || p.status === "draft") return false;
-      const mc = (p.mainCat || "").toLowerCase();
-      return !(mc.includes("legal") || Boolean(p.price));
-    });
-
-    const closingSoonCount = baseList.filter(p => {
-      const d = getIstDateDiffDays(getPostCountdownDate(p));
-      return d !== null && d >= 0 && d <= 7;
-    }).length;
-
-    const callLetterCount = baseList.filter(p => {
-      const mc = (p.mainCat || "").toLowerCase();
-      const sc = (p.subCat || "").toLowerCase();
-      return mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
-    }).length;
-
-    const yojanaCount = baseList.filter(p => {
-      const mc = (p.mainCat || "").toLowerCase();
-      const sc = (p.subCat || "").toLowerCase();
-      return mc.includes("yojana") || sc.includes("yojana");
-    }).length;
-
-    const labels = {
-      ALL: `All Updates`,
-      CLOSING_SOON: `Closing Soon <span class="sm-qtab-count notranslate" translate="no">${closingSoonCount}</span>`,
-      CALL_LETTER: `Call Letters <span class="sm-qtab-count notranslate" translate="no">${callLetterCount}</span>`,
-      YOJANA: `Schemes <span class="sm-qtab-count notranslate" translate="no">${yojanaCount}</span>`
-    };
-
-    tabsWrap.querySelectorAll(".sm-qtab").forEach(btn => {
-      const mode = btn.getAttribute("data-qfilter");
-      if (mode && labels[mode]) {
-        btn.innerHTML = labels[mode];
-      }
-    });
-  }
-
-  function applyQuickUpdateFilter(mode, btnEl) {
-    CURRENT_QUICK_FILTER = mode;
-    document.querySelectorAll("#smQuickFilterTabs .sm-qtab").forEach(b => b.classList.remove("active"));
-    if (btnEl) btnEl.classList.add("active");
-
-    const listEl = document.getElementById("allLatestUpdatesList");
-    if (!listEl) return;
-
-    const baseList = (ALL_LIVE_POSTS || []).filter(p => {
-      if (!p || p.status === "draft") return false;
-      const mc = (p.mainCat || "").toLowerCase();
-      return !(mc.includes("legal") || Boolean(p.price));
-    });
-
-    if (mode === "ALL") {
-      renderLatestUpdatesTable(baseList);
-      return;
-    }
-
-    let filtered = baseList;
-    if (mode === "CLOSING_SOON") {
-      filtered = baseList.filter(p => {
-        const d = getIstDateDiffDays(getPostCountdownDate(p));
-        return d !== null && d >= 0 && d <= 7;
-      }).sort((a, b) => getIstDateDiffDays(getPostCountdownDate(a)) - getIstDateDiffDays(getPostCountdownDate(b)));
-    } else if (mode === "CALL_LETTER") {
-      filtered = baseList.filter(p => {
-        const mc = (p.mainCat || "").toLowerCase();
-        const sc = (p.subCat || "").toLowerCase();
-        return mc === "call letter" || sc.includes("call letter") || sc.includes("admit");
-      });
-    } else if (mode === "YOJANA") {
-      filtered = baseList.filter(p => {
-        const mc = (p.mainCat || "").toLowerCase();
-        const sc = (p.subCat || "").toLowerCase();
-        return mc.includes("yojana") || sc.includes("yojana");
-      });
-    }
-
-    if (!filtered.length) {
-      listEl.innerHTML = `<li style="color:#64748b; font-size:0.86rem;">No items found in this filter right now.</li>`;
-      return;
-    }
-
-    listEl.innerHTML = filtered.slice(0, 15).map(renderLatestUpdateRow).join("");
-    keepEnglishUntranslated("#portalMainContainer");
-  }
-
   function fillBox(elementId, items, emptyMsg) {
     const el = document.getElementById(elementId);
     el.innerHTML = items.length ? items.slice(0, 10).map(renderItemRow).join("") : `<li style="color:#64748b; font-size:0.86rem;">${emptyMsg}</li>`;
@@ -1148,11 +1062,13 @@
         });
       }
 
-      if (cfg.gaId && cfg.gaId.startsWith("G-")) {
-        const s1 = document.createElement("script");
-        s1.async = true;
-        s1.src = `https://www.googletagmanager.com/gtag/js?id=${cfg.gaId}`;
-        document.head.appendChild(s1);
+      if (cfg.gaId && cfg.gaId.startsWith("G-") && cfg.gaId !== "G-PMZLEDKLKV") {
+        if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${cfg.gaId}"]`)) {
+          const s1 = document.createElement("script");
+          s1.async = true;
+          s1.src = `https://www.googletagmanager.com/gtag/js?id=${cfg.gaId}`;
+          document.head.appendChild(s1);
+        }
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
