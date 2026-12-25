@@ -612,6 +612,14 @@
   let CAT_BUCKETS = {};
   let CURRENT_QUICK_FILTER = "ALL";
 
+    function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function applyNotranslateSpacing(containerSelector = '#portalMainContainer') {
     const root = document.querySelector(containerSelector);
     if (!root) return;
@@ -1152,8 +1160,8 @@
         .sort((a, b) => getPostSortScore(b) - getPostSortScore(a));
 
       const marquee = document.getElementById("breakingMarquee");
-      marquee.innerHTML = latestUploadedPosts.length
-        ? latestUploadedPosts.slice(0, 8).map(p => `<a href="${getPostHref(p)}">&#9733; ${p.title}</a>`).join("")
+        marquee.innerHTML = latestUploadedPosts.length
+        ? latestUploadedPosts.slice(0, 8).map(p => `<a href="${getPostHref(p)}">&#9733; ${escapeHtml(p.title)}</a>`).join("")
         : "Welcome to ShivMitra.in — Latest Government Jobs & Call Letter Updates";
 
       refreshQuickFilterCounts();

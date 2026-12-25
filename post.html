@@ -418,7 +418,7 @@
     });
   }
 
-  function applySocialLinksFromConfig() {
+   function applySocialLinksFromConfig() {
     if (WHATSAPP_CHANNEL_LINK) {
       document.querySelectorAll('#footerWaLink, #footerWaGroupLink, #topWaGroupLink, a[href*="chat.whatsapp.com"], a[href*="whatsapp.com/channel"]').forEach(a => {
         a.href = WHATSAPP_CHANNEL_LINK;
@@ -429,6 +429,18 @@
         if (!a.href.includes('t.me/share/url')) a.href = TELEGRAM_CHANNEL_LINK;
       });
     }
+  }
+
+  function getDetailHref(p) {
+    if (!p) return "index.html";
+    const mc = (p.mainCat || "").toLowerCase();
+    if (mc === "forms" || mc.includes("form")) return `forms.html?form=${p.id}`;
+    if (mc.includes("legal") || Boolean(p.price)) return `legal-formats.html?item=${p.id}`;
+    if (p.staticPath) {
+      const clean = String(p.staticPath).replace(/^\/+|\/+$/g, "");
+      return `/${clean}/`;
+    }
+    return `post.html?id=${p.id}`;
   }
 
   async function renderSinglePost() {
