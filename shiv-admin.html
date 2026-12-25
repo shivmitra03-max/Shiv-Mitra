@@ -1677,12 +1677,7 @@ function getYearMonthPrefix(dateStr) {
 </body>
 </html>`;
 }
-   function sanitizeStaticUrl(rawUrl, fallback = "#") {
-    const val = String(rawUrl || "").trim();
-    if (!val) return "";
-    if (/^https?:\/\//i.test(val) || /^mailto:/i.test(val) || /^\/[^/]/.test(val)) return val;
-    return fallback;
-}     
+        
        async function writeStaticPostHtml(auth, p) {
     if (!p || !p.staticPath || p.status === 'draft') return;
     const relDir = String(p.staticPath).replace(/^\/+|\/+$/g, '');
