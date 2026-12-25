@@ -1678,51 +1678,122 @@ function getYearMonthPrefix(dateStr) {
 </html>`;
 }
         
-        async function writeStaticPostHtml(auth, p) {
-            if (!p || !p.staticPath || p.status === 'draft') return;
-            const relDir = String(p.staticPath).replace(/^\/+|\/+$/g, '');
-            const ghPath = `${relDir}/index.html`;
+       async function writeStaticPostHtml(auth, p) {
+    if (!p || !p.staticPath || p.status === 'draft') return;
+    const relDir = String(p.staticPath).replace(/^\/+|\/+$/g, '');
+    const ghPath = `${relDir}/index.html`;
+    const canonicalUrl = `${SITE_DOMAIN}/${relDir}/`;
 
-            const normalizedBanner = p.bannerImg
-                ? (String(p.bannerImg).startsWith("data:") || String(p.bannerImg).startsWith("http")
-                    ? p.bannerImg
-                    : `/${String(p.bannerImg).replace(/^\/+/, '')}`)
-                : "";
+    const normalizedBanner = p.bannerImg
+        ? (String(p.bannerImg).startsWith("data:") || /^https?:\/\//i.test(p.bannerImg)
+            ? p.bannerImg
+            : `/${String(p.bannerImg).replace(/^\/+/, '')}`)
+        : "";
 
-            const htmlDoc = buildStaticPostHtml(
-                { ...p, staticPath: relDir, bannerImg: normalizedBanner },
-                {
-                    waGroupLink: document.getElementById('globalWaLink')?.value.trim() || "",
-                    tgChannelLink: document.getElementById('globalTgLink')?.value.trim() || ""
-                }
-            );
+    const waLink = sanitizeStaticUrl(document.getElementById('globalWaLink')?.value.trim() || p.waGroupLink || "https://chat.whatsapp.com/CQD994D6bTH9Rqpoh8CtO5");
+    const tgLink = sanitizeStaticUrl(document.getElementById('globalTgLink')?.value.trim() || p.tgChannelLink || "https://t.me/+4Wt4gq7K_UszMzA1");
+    const emailId = "shivmitra03@gmail.com";
 
-            let sha = "";
-            const chk = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}?t=${Date.now()}`, {
-                headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
-            });
-            if (chk.ok) sha = (await chk.json()).sha || "";
+    const lc = p.linkControls || {};
+    const actionUrl = sanitizeStaticUrl(p.actionLink);
+    const pdfUrl = sanitizeStaticUrl(p.pdfLink);
+    const siteUrl = sanitizeStaticUrl(p.officialSite);
 
-            const body = {
-                message: `Create static post ${ghPath}`,
-                content: btoa(unescape(encodeURIComponent(htmlDoc)))
-            };
-            if (sha) body.sha = sha;
+    const linkRows = [
+        (lc.showAction !== false && actionUrl)
+            ? `<tr><td>${escapeStaticHtml(lc.actionLabel || "Apply / Direct Link")}</td><td><a class="btn green" href="${escapeStaticHtml(actionUrl)}" target="_blank" rel="nofollow noopener noreferrer">Click Here &rarr;</a></td></tr>`
+            : "",
+        (lc.showPdf !== false && pdfUrl)
+            ? `<tr><td>${escapeStaticHtml(lc.pdfLabel || "Official PDF / Notification")}</td><td><a class="btn blue" href="${escapeStaticHtml(pdfUrl)}" target="_blank" rel="nofollow noopener noreferrer">Download PDF &rarr;</a></td></tr>`
+            : "",
+        (lc.showSite !== false && siteUrl)
+            ? `<tr><td>${escapeStaticHtml(lc.siteLabel || "Official Website")}</td><td><a class="btn orange" href="${escapeStaticHtml(siteUrl)}" target="_blank" rel="nofollow noopener noreferrer">Visit Website &rarr;</a></td></tr>`
+            : "",
+        (lc.showWa !== false && waLink)
+            ? `<tr><td>WhatsApp Channel</td><td><a class="btn green" href="${escapeStaticHtml(waLink)}" target="_blank" rel="nofollow noopener noreferrer">Join WhatsApp &rarr;</a></td></tr>`
+            : "",
+        (lc.showTg !== false && tgLink)
+            ? `<tr><td>Telegram Channel</td><td><a class="btn tg" href="${escapeStaticHtml(tgLink)}" target="_blank" rel="nofollow noopener noreferrer">Join Telegram &rarr;</a></td></tr>`
+            : ""
+    ].filter(Boolean).join("");
 
-            const putRes = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}`, {
-                method: 'PUT',
-                headers: {
-                    'Authorization': `Bearer ${auth.token}`,
-                    'Accept': 'application/vnd.github.v3+json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(body)
-            });
-            if (!putRes.ok) {
-                const errJson = await putRes.json().catch(() => ({}));
-                throw new Error(`Static HTML failed (${putRes.status}): ${errJson.message || ghPath}`);
-            }
+    const quickMetaRows = [
+        p.qualification ? `<tr><th>Qualification</th><td>${escapeStaticHtml(p.qualification)}</td></tr>` : "",
+        p.vacancy ? `<tr><th>Vacancy / Pay</th><td>${escapeStaticHtml(p.vacancy)}</td></tr>` : "",
+        p.ageLimit ? `<tr><th>Age Limit</th><td>${escapeStaticHtml(p.ageLimit)}</td></tr>` : "",
+        p.examDate ? `<tr><th>Exam Date</th><td>${escapeStaticHtml(p.examDate)}</td></tr>` : "",
+        p.lastDate ? `<tr><th>Last Date</th><td>${escapeStaticHtml(p.lastDate)}</td></tr>` : ""
+    ].filter(Boolean).join("");
+
+    const hasTipAlready = /Shiv Online Tip/i.test(String(p.content || ""));
+    const tipHtml = (!hasTipAlready && p.tipBox)
+        ? `<div class="tip-box"><strong>Shiv Online Tip:</strong> ${escapeStaticHtml(p.tipBox)}</div>`
+        : "";
+
+    let htmlDoc = "";
+    try {
+        const tplRes = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/post-template.html?t=${Date.now()}`, {
+            headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!tplRes.ok) throw new Error(`post-template.html missing (${tplRes.status})`);
+        const tplData = await tplRes.json();
+        const tpl = decodeUtf8Base64(tplData.content);
+
+        const replacements = {
+            "{{SEO_TITLE}}": escapeStaticHtml(p.seoTitle || p.title),
+            "{{META_DESC}}": escapeStaticHtml(p.metaDesc || p.summary || p.title),
+            "{{CANONICAL}}": escapeStaticHtml(canonicalUrl),
+            "{{OG_IMAGE}}": normalizedBanner ? `<meta property="og:image" content="${escapeStaticHtml(normalizedBanner)}" />` : "",
+            "{{BREADCRUMB_CAT}}": escapeStaticHtml(p.mainCat || "Updates"),
+            "{{BREADCRUMB_SUB}}": escapeStaticHtml(p.subCat || p.mainCat || "Details"),
+            "{{TAG}}": escapeStaticHtml(p.subCat || p.mainCat || "Update"),
+            "{{DATE}}": escapeStaticHtml(p.date || ""),
+            "{{TITLE}}": escapeStaticHtml(p.title),
+            "{{HERO}}": normalizedBanner ? `<img class="hero" src="${escapeStaticHtml(normalizedBanner)}" alt="${escapeStaticHtml(p.title)}" />` : "",
+            "{{QUICK_META}}": quickMetaRows ? `<div class="quick-box"><table>${quickMetaRows}</table></div>` : "",
+            "{{CONTENT}}": p.content || "",
+            "{{TIP_BOX}}": tipHtml,
+            "{{LINKS}}": linkRows || '<tr><td colspan="2">Visit ShivMitra.in for latest official updates.</td></tr>',
+            "{{EMAIL}}": escapeStaticHtml(emailId)
+        };
+
+        htmlDoc = tpl;
+        for (const [token, val] of Object.entries(replacements)) {
+            htmlDoc = htmlDoc.split(token).join(val);
         }
+    } catch (_) {
+        htmlDoc = buildStaticPostHtml(
+            { ...p, staticPath: relDir, bannerImg: normalizedBanner },
+            { waGroupLink: waLink, tgChannelLink: tgLink }
+        );
+    }
+
+    let sha = "";
+    const chk = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}?t=${Date.now()}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    if (chk.ok) sha = (await chk.json()).sha || "";
+
+    const body = {
+        message: `Create static post ${ghPath}`,
+        content: encodeUtf8Base64(htmlDoc)
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}`, {
+        method: 'PUT',
+        headers: {
+            'Authorization': `Bearer ${auth.token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+    });
+    if (!putRes.ok) {
+        const errJson = await putRes.json().catch(() => ({}));
+        throw new Error(`Static HTML failed (${putRes.status}): ${errJson.message || ghPath}`);
+    }
+}
 
         async function pushToGitHub(commitMsg, postForShare = null) {
             const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));
