@@ -468,13 +468,13 @@
       );
       document.getElementById("sidebarLatest").innerHTML =
         (jobPosts.length ? jobPosts : livePosts).slice(0, 6)
-          .map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>No jobs available</li>";
+          .map(p => `<li><a href="${getDetailHref(p)}">&#9656; ${p.title}</a></li>`).join("") || "<li>No jobs available</li>";
 
       const services = livePosts.filter(p =>
         p.mainCat === "Online Service Details" || (p.subCat || "").toLowerCase().includes("service")
       );
       document.getElementById("sidebarServices").innerHTML =
-        services.slice(0, 5).map(p => `<li><a href="post.html?id=${p.id}">&#9656; ${p.title}</a></li>`).join("") || "<li>No service guides yet</li>";
+        services.slice(0, 5).map(p => `<li><a href="${getDetailHref(p)}">&#9656; ${p.title}</a></li>`).join("") || "<li>No service guides yet</li>";
 
       const formsList = livePosts.filter(p =>
         p.mainCat === "Forms" || (p.subCat || "").toLowerCase().includes("form")
@@ -592,7 +592,7 @@
         <div style="margin-top:20px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:14px 16px;">
           <h4 style="color:#1e3a8a; font-size:0.98rem; margin-bottom:8px;">&#128204; Related Updates & Useful Guides</h4>
           <ul style="margin:0; padding-left:18px; font-size:0.9rem; line-height:1.8;">
-            ${livePosts.filter(x => String(x.id) !== String(post.id)).slice(0, 4).map(r => `<li><a href="post.html?id=${r.id}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${r.title}</a></li>`).join('')}
+           ${livePosts.filter(x => String(x.id) !== String(post.id)).slice(0, 4).map(r => `<li><a href="${getDetailHref(r)}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">${r.title}</a></li>`).join('')}
           </ul>
         </div>
 
