@@ -1425,7 +1425,7 @@ function getYearMonthPrefix(dateStr) {
                         date: p.date,
                         status: p.status || 'live'
                     };
-                    ['slug', 'bannerImg', 'summary', 'qualification', 'lastDate', 'examDate', 'price', 'fileType'].forEach(k => {
+                    ['slug', 'staticPath', 'bannerImg', 'summary', 'qualification', 'lastDate', 'examDate', 'price', 'fileType'].forEach(k => {
                         if (p[k] !== undefined && p[k] !== "") item[k] = p[k];
                     });
                     return item;
@@ -1818,8 +1818,8 @@ function getYearMonthPrefix(dateStr) {
             const p = getDraftFormObject();
             openWaShareModal(p, 'MODAL');
         }
-
-       function getSmartShareUrl(p) {
+        
+function getSmartShareUrl(p) {
     const isLegalItem = (p.mainCat || '').toLowerCase().includes('legal') || Boolean(p.price);
     const isFormItem = (p.mainCat || '').toLowerCase().includes('form');
     if (isLegalItem) return `${SITE_DOMAIN}/legal-formats.html?item=${p.id}`;
@@ -1827,6 +1827,10 @@ function getYearMonthPrefix(dateStr) {
     if (p.staticPath) {
         const cleanPath = String(p.staticPath).replace(/^\/+/, '');
         return `${SITE_DOMAIN}/${cleanPath.endsWith('/') ? cleanPath : cleanPath + '/'}`;
+    }
+    if (p.slug) {
+        const ym = getYearMonthPrefix(p.date);
+        return `${SITE_DOMAIN}/${ym}/${p.slug}/`;
     }
     return `${SITE_DOMAIN}/post.html?id=${p.id}`;
 }
