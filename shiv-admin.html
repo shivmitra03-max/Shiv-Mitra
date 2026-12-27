@@ -976,6 +976,7 @@
                         <button type="button" class="btn-sm" style="background:#d97706; color:#fff; padding:8px 14px; font-weight:700;" onclick="removeDuplicatePosts()">
                             &#128257; Remove Duplicate Posts
                         </button>
+                        <button type="button" class="btn-sm btn-pub" style="padding:7px 14px;" onclick="rebuildAllStaticPages()">&#9889; Rebuild All Static Pages</button>
                         <button type="button" class="btn-sm btn-del" style="padding:8px 14px; font-weight:700;" onclick="deleteFilteredDrafts()">
                             &#128465; Delete All (<span id="deleteCountBadge">0</span>)
                         </button>
@@ -1460,6 +1461,7 @@ function getYearMonthPrefix(dateStr) {
     const ghPath = `${relDir}/index.html`;
     const canonicalUrl = `${SITE_DOMAIN}/${relDir}/`;
 
+
     // Fetch post-template.html from GitHub repo
     let tpl = '';
     try {
@@ -1547,6 +1549,67 @@ function getYearMonthPrefix(dateStr) {
         },
         body: JSON.stringify(body)
     });
+}
+async function rebuildAllStaticPages() {
+    const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));
+    if (!auth || !auth.token) return alert("Pehle GitHub se connect karein!");
+
+    const targets = posts.filter(p => {
+        if (!p || p.status === 'draft') return false;
+        const cat = String(p.mainCat || '').toLowerCase();
+        const type = String(p.type || '').toLowerCase();
+        const isForm = cat === 'forms' || cat === 'form' || type === 'form' || type === 'forms';
+        const isLegal = cat.includes('legal') || Boolean(p.price);
+        return !isForm && !isLegal;
+    });
+
+    if (!targets.length) return alert("Rebuild karne ke liye koi live post nahi mili.");
+    if (!confirm(`Total ${targets.length} live posts ke static slug pages regenerate karein?`)) return;
+
+    // Template ko 1 hi baar fetch karein taaki baar-baar API call na ho
+    let tpl = '';
+    try {
+        const tplRes = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/post-template.html?t=${Date.now()}`, {
+            headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!tplRes.ok) throw new Error(`HTTP ${tplRes.status}`);
+        const tplData = await tplRes.json();
+        tpl = decodeURIComponent(escape(atob(tplData.content.replace(/\n/g, ''))));
+    } catch (e) {
+        return alert("post-template.html load nahi ho saki: " + e.message);
+    }
+
+    const statusEl = document.getElementById('syncStatus');
+    let done = 0, failed = 0;
+
+    for (const p of targets) {
+        const slugPart = toCleanSlug(p.slug || p.title, p.id);
+        const ymPrefix = getYearMonthPrefix(p.date);
+        p.staticPath = p.staticPath || `${ymPrefix}/${slugPart}/`;
+
+        try {
+            await writeStaticPostHtml(auth, p);
+            done++;
+        } catch (_) {
+            failed++;
+        }
+
+        if (statusEl) {
+            statusEl.style.color = "#0284c7";
+            statusEl.innerText = `(Rebuilding ${done + failed}/${targets.length}...)`;
+        }
+        // GitHub API rate-limit se bachne ke liye chhota pause
+        await new Promise(r => setTimeout(r, 350));
+    }
+
+    await updatePostsIndexJson();
+    await updateSitemapXml();
+
+    if (statusEl) {
+        statusEl.style.color = "#15803d";
+        statusEl.innerText = `(Rebuild Done: ${done} OK, ${failed} Failed)`;
+    }
+    alert(`Bulk Rebuild Complete!\nSuccess: ${done}\nFailed: ${failed}`);
 }
 
         async function pushToGitHub(commitMsg, postForShare = null) {
@@ -1818,7 +1881,7 @@ function getYearMonthPrefix(dateStr) {
             const p = getDraftFormObject();
             openWaShareModal(p, 'MODAL');
         }
-        
+
 function getSmartShareUrl(p) {
     const isLegalItem = (p.mainCat || '').toLowerCase().includes('legal') || Boolean(p.price);
     const isFormItem = (p.mainCat || '').toLowerCase().includes('form');
