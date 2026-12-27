@@ -1,38 +1,45 @@
 export async function onRequest(context) {
-  const url = new URL(context.request.url);
-  const id = url.searchParams.get("id");
+  const { request, env } = context;
+  const url = new URL(request.url);
+  const idParam = url.searchParams.get('id');
 
-  if (!id) {
-    return context.next();
+  // Agar ?id= nahi hai to normal post.html serve karein
+  if (!idParam) {
+    return env.ASSETS ? env.ASSETS.fetch(request) : fetch(request);
   }
 
   try {
-    const indexUrl = new URL("/posts-index.json", url.origin);
-    const res = await fetch(indexUrl.toString(), { cf: { cacheTtl: 300 } });
+    const indexUrl = new URL('/posts-index.json', url.origin);
+    const res = await fetch(indexUrl.toString(), {
+      cf: { cacheTtl: 300, cacheEverything: true }
+    });
+
     if (res.ok) {
-      const list = await res.json();
-      const match = Array.isArray(list)
-        ? list.find((item) => String(item.id) === String(id))
+      const items = await res.json();
+      const post = Array.isArray(items)
+        ? items.find(p => String(p.id) === String(idParam) && p.status !== 'draft')
         : null;
 
-      if (match) {
-        let targetPath = "";
-        if (match.staticPath) {
-          const clean = String(match.staticPath).replace(/^\/+|\/+$/g, "");
+      if (post) {
+        let targetPath = '';
+        if (post.staticPath) {
+          const clean = String(post.staticPath).replace(/^\/+|\/+$/g, '');
           if (clean) targetPath = `/${clean}/`;
+        } else if (post.slug) {
+          const dt = post.date ? new Date(post.date) : new Date();
+          const yyyy = isNaN(dt.getTime()) ? '2026' : dt.getFullYear();
+          const mm = isNaN(dt.getTime()) ? '12' : String(dt.getMonth() + 1).padStart(2, '0');
+          targetPath = `/${yyyy}/${mm}/${post.slug}/`;
         }
-        if (!targetPath && match.slug) {
-          const dt = match.date ? new Date(match.date) : new Date();
-          const yyyy = isNaN(dt.getTime()) ? "2026" : String(dt.getFullYear());
-          const mm = isNaN(dt.getTime()) ? "12" : String(dt.getMonth() + 1).padStart(2, "0");
-          targetPath = `/${yyyy}/${mm}/${match.slug}/`;
-        }
+
         if (targetPath) {
-          return Response.redirect(new URL(targetPath, url.origin).toString(), 301);
+          const targetUrl = new URL(targetPath, url.origin).toString();
+          return Response.redirect(targetUrl, 301);
         }
       }
     }
   } catch (_) {}
 
-  return context.next();
+  // Fallback: agar index mein nahi mila to normal post.html
+  return env.ASSETS ? env.ASSETS.fetch(request) : fetch(request);
 }
