@@ -1450,66 +1450,104 @@ function getYearMonthPrefix(dateStr) {
         }
 
         async function writeStaticPostHtml(auth, p) {
-            if (!p || !p.staticPath || p.status === 'draft') return;
-            const catLower = String(p.mainCat || '').toLowerCase();
-            if (catLower === 'forms' || catLower.includes('legal') || Boolean(p.price)) return;
-            const relDir = String(p.staticPath).replace(/^\/+|\/+$/g, '');
-            const ghPath = `${relDir}/index.html`;
-            const canonicalUrl = `${SITE_DOMAIN}/${relDir}/`;
+    if (!p || !p.staticPath || p.status === 'draft') return;
+    const catLower = String(p.mainCat || '').toLowerCase();
+    if (catLower === 'forms' || catLower.includes('legal') || Boolean(p.price)) return;
 
-            const safeTitle = (p.seoTitle || p.title || "ShivMitra.in").replace(/</g, "&lt;");
-            const safeDesc = (p.metaDesc || p.summary || "").replace(/"/g, "&quot;");
-            const bannerSrc = p.bannerImg
-                ? (String(p.bannerImg).startsWith("data:") || String(p.bannerImg).startsWith("http")
-                    ? p.bannerImg
-                    : `/${String(p.bannerImg).replace(/^\/+/, '')}`)
-                : "";
-            const bannerBlock = bannerSrc
-                ? `<img src="${bannerSrc}" alt="${safeTitle}" style="max-width:100%;border-radius:8px;margin-bottom:14px;">`
-                : "";
+    const relDir = String(p.staticPath).replace(/^\/+|\/+$/g, '');
+    if (!relDir || relDir.includes('..')) return;
 
-            const htmlDoc = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${safeTitle} | ShivMitra.in</title>
-  <meta name="description" content="${safeDesc}">
-  <link rel="canonical" href="${canonicalUrl}">
-</head>
-<body>
-  <main style="max-width:860px;margin:24px auto;padding:0 16px;font-family:Inter,system-ui,sans-serif;">
-    <a href="/">← ShivMitra.in</a>
-    <h1>${safeTitle}</h1>
-    <p><small>${p.subCat || p.mainCat} • ${p.date || ""}</small></p>
-    ${bannerBlock}
-    <div>${p.content || ""}</div>
-  </main>
-</body>
-</html>`;
+    const ghPath = `${relDir}/index.html`;
+    const canonicalUrl = `${SITE_DOMAIN}/${relDir}/`;
 
-            let sha = "";
-            const chk = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}?t=${Date.now()}`, {
-                headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
-            });
-            if (chk.ok) sha = (await chk.json()).sha || "";
-
-            const body = {
-                message: `Create static post ${ghPath}`,
-                content: btoa(unescape(encodeURIComponent(htmlDoc)))
-            };
-            if (sha) body.sha = sha;
-
-            await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}`, {
-                method: 'PUT',
-                headers: {
-                    'Authorization': `Bearer ${auth.token}`,
-                    'Accept': 'application/vnd.github.v3+json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(body)
-            });
+    // Fetch post-template.html from GitHub repo
+    let tpl = '';
+    try {
+        const tplRes = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/post-template.html?t=${Date.now()}`, {
+            headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (tplRes.ok) {
+            const tplData = await tplRes.json();
+            tpl = decodeURIComponent(escape(atob(tplData.content.replace(/\n/g, ''))));
         }
+    } catch (_) {}
+
+    if (!tpl) {
+        alert('post-template.html GitHub repo root mein nahi mili! Pehle use upload karein.');
+        return;
+    }
+
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const bannerSrc = p.bannerImg
+        ? (String(p.bannerImg).startsWith('data:') || String(p.bannerImg).startsWith('http')
+            ? p.bannerImg
+            : `/${String(p.bannerImg).replace(/^\/+/, '')}`)
+        : '';
+    const ogImage = bannerSrc
+        ? (bannerSrc.startsWith('http') || bannerSrc.startsWith('data:') ? bannerSrc : `${SITE_DOMAIN}${bannerSrc}`)
+        : '';
+    const bannerHtml = bannerSrc
+        ? `<img src="${esc(bannerSrc)}" alt="${esc(p.title)}" class="banner-img">`
+        : '';
+
+    // Build Official Links Table
+    const lc = p.linkControls || {};
+    let linkRows = [];
+    if (lc.showAction !== false && p.actionLink) {
+        linkRows.push(`<tr><td>${esc(lc.actionLabel || 'Apply Online')}</td><td style="text-align:right;"><a href="${esc(p.actionLink)}" target="_blank" rel="noopener" class="link-btn btn-apply">Click Here &rarr;</a></td></tr>`);
+    }
+    if (lc.showPdf !== false && p.pdfLink) {
+        linkRows.push(`<tr><td>${esc(lc.pdfLabel || 'Official Notification / PDF')}</td><td style="text-align:right;"><a href="${esc(p.pdfLink)}" target="_blank" rel="noopener" class="link-btn btn-pdf">Download &rarr;</a></td></tr>`);
+    }
+    if (lc.showSite !== false && p.officialSite) {
+        linkRows.push(`<tr><td>${esc(lc.siteLabel || 'Official Website')}</td><td style="text-align:right;"><a href="${esc(p.officialSite)}" target="_blank" rel="noopener" class="link-btn btn-apply">Visit &rarr;</a></td></tr>`);
+    }
+    if (lc.showWa && p.waGroupLink) {
+        linkRows.push(`<tr><td>Join Official WhatsApp Group</td><td style="text-align:right;"><a href="${esc(p.waGroupLink)}" target="_blank" rel="noopener" class="link-btn btn-wa">Join WhatsApp &rarr;</a></td></tr>`);
+    }
+    if (lc.showTg && p.tgChannelLink) {
+        linkRows.push(`<tr><td>Join Official Telegram Channel</td><td style="text-align:right;"><a href="${esc(p.tgChannelLink)}" target="_blank" rel="noopener" class="link-btn btn-tg">Join Telegram &rarr;</a></td></tr>`);
+    }
+    const linksTableHtml = linkRows.length
+        ? `<div class="links-box"><div class="links-box-title">Important Direct Official Links</div><table class="links-table">${linkRows.join('')}</table></div>`
+        : '';
+
+    const htmlDoc = tpl
+        .replace(/\{\{SEO_TITLE\}\}/g, esc(p.seoTitle || p.title))
+        .replace(/\{\{META_DESC\}\}/g, esc(p.metaDesc || p.summary))
+        .replace(/\{\{SEO_TAGS\}\}/g, esc(p.tags || ''))
+        .replace(/\{\{OG_IMAGE\}\}/g, esc(ogImage))
+        .replace(/\{\{CANONICAL_URL\}\}/g, esc(canonicalUrl))
+        .replace(/\{\{MAIN_CAT\}\}/g, esc(p.mainCat || 'Updates'))
+        .replace(/\{\{SUB_CAT\}\}/g, esc(p.subCat || p.mainCat || 'Latest'))
+        .replace(/\{\{POST_DATE\}\}/g, esc(p.date || ''))
+        .replace(/\{\{POST_TITLE\}\}/g, esc(p.title))
+        .replace(/\{\{BANNER_HTML\}\}/g, bannerHtml)
+        .replace(/\{\{POST_CONTENT\}\}/g, p.content || '')
+        .replace(/\{\{LINKS_TABLE_HTML\}\}/g, linksTableHtml);
+
+    let sha = '';
+    const chk = await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}?t=${Date.now()}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}`, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    if (chk.ok) sha = (await chk.json()).sha || '';
+
+    const body = {
+        message: `Publish static slug page: ${ghPath}`,
+        content: btoa(unescape(encodeURIComponent(htmlDoc)))
+    };
+    if (sha) body.sha = sha;
+
+    await fetch(`https://api.github.com/repos/${auth.user}/${auth.repo}/contents/${ghPath}`, {
+        method: 'PUT',
+        headers: {
+            'Authorization': `Bearer ${auth.token}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+    });
+}
 
         async function pushToGitHub(commitMsg, postForShare = null) {
             const auth = JSON.parse(localStorage.getItem('shiv_gh_auth'));

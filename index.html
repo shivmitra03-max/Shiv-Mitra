@@ -807,13 +807,19 @@
     document.querySelectorAll(".nav-item.open").forEach(el => el.classList.remove("open"));
   });
 
-  function getPostHref(post) {
+    function getPostHref(post) {
     const mc = (post.mainCat || "").toLowerCase();
     if (mc === "forms" || mc.includes("form")) return `forms.html?form=${post.id}`;
     if (mc.includes("legal") || Boolean(post.price)) return `legal-formats.html?item=${post.id}`;
     if (post.staticPath) {
       const clean = String(post.staticPath).replace(/^\/+|\/+$/g, "");
-      return `/${clean}/`;
+      if (clean) return `/${clean}/`;
+    }
+    if (post.slug) {
+      const dt = post.date ? new Date(post.date) : new Date();
+      const yyyy = isNaN(dt.getTime()) ? "2026" : dt.getFullYear();
+      const mm = isNaN(dt.getTime()) ? "12" : String(dt.getMonth() + 1).padStart(2, "0");
+      return `/${yyyy}/${mm}/${post.slug}/`;
     }
     return `post.html?id=${post.id}`;
   }
