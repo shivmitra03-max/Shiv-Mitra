@@ -132,7 +132,7 @@
     .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
     #shivLangWidget { position: fixed !important; bottom: 20px !important; left: 20px !important; z-index: 2147483647 !important; display: block !important; font-family: 'Segoe UI', system-ui, sans-serif; }
     .lang-main-btn { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 13px; font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); }
-    .lang-menu-popup { display: none; position: absolute; bottom: 46px; left: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 165px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); overflow: hidden; }
+    .lang-menu-popup { display: none; position: absolute; bottom: 46px; left: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 175px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); overflow: hidden; }
     .lang-option { width: 100%; background: none; border: none; border-bottom: 1px solid #f1f5f9; padding: 10px 14px; text-align: left; font-size: 0.9rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .lang-option:last-child { border-bottom: none; }
     .lang-option:hover, .lang-option.active { background: #eff6ff; color: #1d4ed8; }
@@ -362,18 +362,28 @@
 <div id="google_translate_element" style="display:none;"></div>
 <div id="shivLangWidget" class="notranslate" translate="no">
   <div class="lang-menu-popup" id="langMenuPopup">
-    <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')"><span>English (EN)</span></button>
-    <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')"><span>ગુજરાતી (GU)</span></button>
-    <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')"><span>हिन्दी (HI)</span></button>
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')">
+      <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
+      <span>English (EN)</span>
+    </button>
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')">
+      <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
+      <span>ગુજરાતી (GU)</span>
+    </button>
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')">
+      <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
+      <span>हिन्दी (HI)</span>
+    </button>
   </div>
   <button type="button" class="lang-main-btn" id="langToggleBtn" onclick="toggleLangMenu(event)">
+    <span id="activeLangFlag" style="display:inline-flex; align-items:center;"></span>
     <span id="activeLangCode">GU</span>
     <span style="font-size:0.75rem; color:#475569;">&#9650;</span>
   </button>
 </div>
 
 <script>
-    const SOURCE_LANG = 'gu';
+  const SOURCE_LANG = 'gu';
   const PAGE_CANONICAL = "https://shivmitra.in/2026/12/gpssb-research-and-statistical-assistant-recruitment-2026-09-2026-27/";
   const PAGE_TITLE = document.querySelector('h1.article-title')?.textContent?.trim() || document.title;
 
@@ -533,6 +543,26 @@
     if (popup && widget && !widget.contains(e.target)) popup.style.display = 'none';
   });
 
+  function updateLangButtonUI(lang) {
+    const ukSvg = '<svg width="24" height="16" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
+    const inSvg = '<svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>';
+
+    const map = {
+      en: { flag: ukSvg, code: 'EN' },
+      gu: { flag: inSvg, code: 'GU' },
+      hi: { flag: inSvg, code: 'HI' }
+    };
+    const info = map[lang] || map[SOURCE_LANG];
+    const flagEl = document.getElementById('activeLangFlag');
+    const codeEl = document.getElementById('activeLangCode');
+    if (flagEl) flagEl.innerHTML = info.flag;
+    if (codeEl) codeEl.textContent = info.code;
+
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
   function setGoogTransCookie(lang) {
     const val = (lang === SOURCE_LANG) ? '' : `/${SOURCE_LANG}/${lang}`;
     const host = window.location.hostname;
@@ -566,8 +596,9 @@
     protectSpacingAndBracketsAfterTranslate('#postContainer');
     restoreMissingColonsInDisclaimer('#postContainer');
     localStorage.setItem('shiv_site_lang', lang);
-    document.getElementById('activeLangCode').textContent = lang.toUpperCase();
-    document.getElementById('langMenuPopup').style.display = 'none';
+    updateLangButtonUI(lang);
+    const popup = document.getElementById('langMenuPopup');
+    if (popup) popup.style.display = 'none';
     setGoogTransCookie(lang);
     if (lang === SOURCE_LANG) {
       const selectEl = document.querySelector('.goog-te-combo');
@@ -626,7 +657,7 @@
     restoreMissingColonsInDisclaimer('#postContainer');
 
     const saved = localStorage.getItem('shiv_site_lang') || SOURCE_LANG;
-    document.getElementById('activeLangCode').textContent = saved.toUpperCase();
+    updateLangButtonUI(saved);
     if (saved !== SOURCE_LANG) {
       setGoogTransCookie(saved);
       triggerGoogleTranslateCombo(saved);
