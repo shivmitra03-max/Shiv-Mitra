@@ -132,7 +132,7 @@
     .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
     #shivLangWidget { position: fixed !important; bottom: 20px !important; left: 20px !important; z-index: 2147483647 !important; display: block !important; font-family: 'Segoe UI', system-ui, sans-serif; }
     .lang-main-btn { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 13px; font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); }
-    .lang-menu-popup { display: none; position: absolute; bottom: 46px; left: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 165px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); overflow: hidden; }
+    .lang-menu-popup { display: none; position: absolute; bottom: 46px; left: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 175px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); overflow: hidden; }
     .lang-option { width: 100%; background: none; border: none; border-bottom: 1px solid #f1f5f9; padding: 10px 14px; text-align: left; font-size: 0.9rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .lang-option:last-child { border-bottom: none; }
     .lang-option:hover, .lang-option.active { background: #eff6ff; color: #1d4ed8; }
@@ -557,11 +557,21 @@
 <div id="google_translate_element" style="display:none;"></div>
 <div id="shivLangWidget" class="notranslate" translate="no">
   <div class="lang-menu-popup" id="langMenuPopup">
-    <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')"><span>English (EN)</span></button>
-    <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')"><span>ગુજરાતી (GU)</span></button>
-    <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')"><span>हिन्दी (HI)</span></button>
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')">
+      <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
+      <span>English (EN)</span>
+    </button>
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')">
+      <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
+      <span>ગુજરાતી (GU)</span>
+    </button>
+    <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')">
+      <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
+      <span>हिन्दी (HI)</span>
+    </button>
   </div>
   <button type="button" class="lang-main-btn" id="langToggleBtn" onclick="toggleLangMenu(event)">
+    <span id="activeLangFlag" style="display:inline-flex; align-items:center;"></span>
     <span id="activeLangCode">GU</span>
     <span style="font-size:0.75rem; color:#475569;">&#9650;</span>
   </button>
@@ -571,6 +581,123 @@
   const SOURCE_LANG = 'gu';
   const PAGE_CANONICAL = "https://shivmitra.in/2026/12/gujcet-2027-form-date-fee-late-fee-exam-guide/";
   const PAGE_TITLE = document.querySelector('h1.article-title')?.textContent?.trim() || document.title;
+
+  function applyNotranslateSpacing(containerSelector = '#postContainer') {
+    const root = document.querySelector(containerSelector);
+    if (!root) return;
+    root.querySelectorAll('span.notranslate').forEach(span => {
+      const prevNode = span.previousSibling;
+      const prevText = prevNode ? (prevNode.textContent || '') : '';
+      const trimmedPrev = prevText.replace(/\u00A0+$/, '');
+      span.style.marginLeft = (trimmedPrev && !/\s$/.test(trimmedPrev) && !/[(\[{«“‘\-–—/]$/.test(trimmedPrev)) ? '0.2em' : '0';
+
+      const nextNode = span.nextSibling;
+      const nextText = nextNode ? (nextNode.textContent || '') : '';
+      const trimmedNext = nextText.replace(/^\u00A0+/, '');
+      span.style.marginRight = (/^[,.;?!)\]»”’\-–—/]/.test(trimmedNext) || !trimmedNext) ? '0' : '0.24em';
+    });
+  }
+
+  function keepArticleEnglishUntranslated(containerSelector = '#postContainer') {
+    const containers = document.querySelectorAll(containerSelector);
+    if (!containers.length) return;
+    const tokenRegex = /\([A-Za-z][A-Za-z0-9&+./\-\s]*\)|\b[A-Za-z][A-Za-z0-9&+-]*(?:\.[A-Za-z0-9&+-]+)*\b/g;
+
+    containers.forEach(container => {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !/[A-Za-z]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          const parent = node.parentElement;
+          if (!parent || parent.closest('.notranslate, script, style, textarea, input, select, code, pre')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodesToProcess = [];
+      let current;
+      while ((current = walker.nextNode())) nodesToProcess.push(current);
+
+      nodesToProcess.forEach(textNode => {
+        tokenRegex.lastIndex = 0;
+        const text = textNode.nodeValue;
+        if (!tokenRegex.test(text)) return;
+
+        tokenRegex.lastIndex = 0;
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+
+        while ((match = tokenRegex.exec(text)) !== null) {
+          const matchedText = match[0].trim();
+          if (!matchedText || !/[A-Za-z]/.test(matchedText)) continue;
+          if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+
+          const span = document.createElement('span');
+          span.className = 'notranslate';
+          span.setAttribute('translate', 'no');
+          span.textContent = matchedText;
+          fragment.appendChild(span);
+          lastIndex = match.index + match[0].length;
+        }
+
+        if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+        if (fragment.childNodes.length && textNode.parentNode) textNode.parentNode.replaceChild(fragment, textNode);
+      });
+
+      applyNotranslateSpacing(container.id ? '#' + container.id : containerSelector);
+    });
+  }
+
+  function restoreMissingColonsInDisclaimer(containerSelector = '#postContainer') {
+    const root = document.querySelector(containerSelector);
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script, style, textarea, input, select, code, pre')) continue;
+      const val = node.nodeValue;
+      if (!val) continue;
+      const fixed = val.replace(/\b(Important Disclaimer)\s*:?\s*(?=[\u0A80-\u0AFF\u0900-\u097F\w])/g, '$1: ');
+      if (fixed !== val) node.nodeValue = fixed;
+    }
+  }
+
+  function protectSpacingAndBracketsAfterTranslate(containerSelector = '#postContainer') {
+    const root = document.querySelector(containerSelector);
+    if (!root || root._spacingGuardAttached) return;
+    root._spacingGuardAttached = true;
+
+    let guardRunning = false;
+    const observer = new MutationObserver(() => {
+      if (guardRunning) return;
+      guardRunning = true;
+      try {
+        applyNotranslateSpacing(containerSelector);
+        restoreMissingColonsInDisclaimer(containerSelector);
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest('.notranslate, script, style, textarea, input, select, code, pre')) continue;
+          const val = node.nodeValue;
+          if (!val) continue;
+          const fixed = val
+            .replace(/([0-9\u0A66-\u0A6F\u0966-\u096F]+)([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)/g, '$1 $2')
+            .replace(/([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)([0-9\u0A66-\u0A6F\u0966-\u096F]+)/g, '$1 $2')
+            .replace(/([^\s(\[{])([(\[{])/g, '$1 $2')
+            .replace(/([)\]}])([^\s.,:;?!)\]}»”’\-–—])/g, '$1 $2');
+          if (fixed !== val) node.nodeValue = fixed;
+        }
+      } finally {
+        setTimeout(() => { guardRunning = false; }, 60);
+      }
+    });
+
+    observer.observe(root, { characterData: true, childList: true, subtree: true });
+  }
 
   function wrapTablesForMobileScroll(rootEl) {
     if (!rootEl) return;
@@ -611,14 +738,39 @@
     if (popup && widget && !widget.contains(e.target)) popup.style.display = 'none';
   });
 
+  function updateLangButtonUI(lang) {
+    const ukSvg = '<svg width="24" height="16" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
+    const inSvg = '<svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>';
+
+    const map = {
+      en: { flag: ukSvg, code: 'EN' },
+      gu: { flag: inSvg, code: 'GU' },
+      hi: { flag: inSvg, code: 'HI' }
+    };
+    const info = map[lang] || map[SOURCE_LANG];
+    const flagEl = document.getElementById('activeLangFlag');
+    const codeEl = document.getElementById('activeLangCode');
+    if (flagEl) flagEl.innerHTML = info.flag;
+    if (codeEl) codeEl.textContent = info.code;
+
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
   function setGoogTransCookie(lang) {
     const val = (lang === SOURCE_LANG) ? '' : `/${SOURCE_LANG}/${lang}`;
     const host = window.location.hostname;
     if (val) {
       document.cookie = `googtrans=${val}; path=/`;
-      if (host && host !== 'localhost' && host !== '127.0.0.1') document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
+      if (host && host !== 'localhost' && host !== '127.0.0.1') {
+        document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
+      }
     } else {
       document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      if (host && host !== 'localhost' && host !== '127.0.0.1') {
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
+      }
     }
   }
 
@@ -635,12 +787,22 @@
   }
 
   function changeSiteLanguage(lang) {
+    keepArticleEnglishUntranslated('#postContainer');
+    protectSpacingAndBracketsAfterTranslate('#postContainer');
+    restoreMissingColonsInDisclaimer('#postContainer');
     localStorage.setItem('shiv_site_lang', lang);
-    document.getElementById('activeLangCode').textContent = lang.toUpperCase();
-    document.getElementById('langMenuPopup').style.display = 'none';
+    updateLangButtonUI(lang);
+    const popup = document.getElementById('langMenuPopup');
+    if (popup) popup.style.display = 'none';
     setGoogTransCookie(lang);
     if (lang === SOURCE_LANG) {
-      if (window.location.protocol !== 'file:') window.location.reload();
+      const selectEl = document.querySelector('.goog-te-combo');
+      if (selectEl && selectEl.value !== SOURCE_LANG) {
+        selectEl.value = SOURCE_LANG;
+        selectEl.dispatchEvent(new Event('change'));
+      } else if (window.location.protocol !== 'file:') {
+        window.location.reload();
+      }
     } else {
       triggerGoogleTranslateCombo(lang);
     }
@@ -663,7 +825,6 @@
       const res = await fetch('/posts-index.json?t=' + Date.now());
       const all = await res.json();
       const live = (Array.isArray(all) ? all : []).filter(p => p.status === 'live' || !p.status);
-
       const postHref = (p) => p.staticPath ? `/${String(p.staticPath).replace(/^\/+|\/+$/g, '')}/` : `/post.html?id=${p.id}`;
 
       const jobs = live.filter(p => p.mainCat === 'Jobs' || p.mainCat === 'Call Letter' || p.mainCat === 'Sarkari Yojana');
@@ -686,8 +847,16 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     wrapTablesForMobileScroll(document.getElementById('articleBodyContent'));
+    keepArticleEnglishUntranslated('#postContainer');
+    protectSpacingAndBracketsAfterTranslate('#postContainer');
+    restoreMissingColonsInDisclaimer('#postContainer');
+
     const saved = localStorage.getItem('shiv_site_lang') || SOURCE_LANG;
-    document.getElementById('activeLangCode').textContent = saved.toUpperCase();
+    updateLangButtonUI(saved);
+    if (saved !== SOURCE_LANG) {
+      setGoogTransCookie(saved);
+      triggerGoogleTranslateCombo(saved);
+    }
     hydrateSidebarAndConfig();
   });
 </script>
