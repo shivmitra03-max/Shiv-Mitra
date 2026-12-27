@@ -1451,6 +1451,8 @@ function getYearMonthPrefix(dateStr) {
 
         async function writeStaticPostHtml(auth, p) {
             if (!p || !p.staticPath || p.status === 'draft') return;
+            const catLower = String(p.mainCat || '').toLowerCase();
+            if (catLower === 'forms' || catLower.includes('legal') || Boolean(p.price)) return;
             const relDir = String(p.staticPath).replace(/^\/+|\/+$/g, '');
             const ghPath = `${relDir}/index.html`;
             const canonicalUrl = `${SITE_DOMAIN}/${relDir}/`;
@@ -1651,9 +1653,9 @@ function getYearMonthPrefix(dateStr) {
     const tags = document.getElementById('pSeoTags')?.value.trim() || "";
     const metaDesc = document.getElementById('pMetaDesc')?.value.trim() || summary;
 
-    const cleanSlug = existingPost?.slug || toCleanSlug(rawSlug || title, editId || Date.now());
+    const cleanSlug = toCleanSlug(rawSlug || existingPost?.slug || title, editId || Date.now());
     const ymPrefix = getYearMonthPrefix(existingPost?.date || today);
-    const staticPath = existingPost?.staticPath || (editId ? "" : `${ymPrefix}/${cleanSlug}/`);
+    const staticPath = existingPost?.staticPath || `${ymPrefix}/${cleanSlug}/`;
 
     return {
         id: editId ? Number(editId) : Date.now(),
@@ -3230,9 +3232,9 @@ function getYearMonthPrefix(dateStr) {
         ? `Step-by-step guide for ${title} (${summaryParts.join(" | ")}).`
         : `Step-by-step guide for ${title} on ShivMitra.in.`);
 
-    const cleanSlug = existingPost?.slug || toCleanSlug(slug || title, editId || Date.now());
+    const cleanSlug = toCleanSlug(slug || existingPost?.slug || title, editId || Date.now());
     const ymPrefix = getYearMonthPrefix(existingPost?.date || today);
-    const staticPath = existingPost?.staticPath || (editId ? "" : `${ymPrefix}/${cleanSlug}/`);
+    const staticPath = existingPost?.staticPath || `${ymPrefix}/${cleanSlug}/`;
 
     return {
         id: editId ? Number(editId) : Date.now(),
