@@ -179,14 +179,83 @@
     .post-content .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 14px 0; border-radius: 8px; }
     .post-content .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-    .links-box { margin-top: 26px; border: 2px solid var(--navy); border-radius: 7px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
-    .links-box-title { background: var(--red); color: #fff; text-align: center; font-weight: 800; font-size: 1.08rem; padding: 10px; }
-    .links-table { width: 100%; border-collapse: collapse; }
-    .links-table td { border-bottom: 1px solid var(--border); padding: 12px 15px; font-weight: 700; font-size: 0.95rem; }
-    .links-table tr { break-inside: avoid; page-break-inside: avoid; }
-    .links-table tr:last-child td { border-bottom: none; }
-    .links-table td:last-child { text-align: right; width: 42%; background: #f8fafc; white-space: nowrap; }
-
+    .links-box {
+  margin-top: 26px;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.links-box-title {
+  background: linear-gradient(90deg, #eff6ff 0%, #ecfeff 100%);
+  color: #0f172a;
+  text-align: left;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0f2942;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 12px;
+}
+.links-box-title::before {
+  content: "🔗 ";
+}
+.links-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1.5px solid #334155;
+}
+.links-table th {
+  border: 1.5px solid #334155;
+  padding: 11px 14px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #0f172a;
+  background: #ffffff;
+}
+.links-table td {
+  border: 1.5px solid #334155;
+  padding: 12px 14px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #0f172a;
+  background: #ffffff !important;
+  width: 50%;
+  white-space: normal !important;
+}
+.links-table a,
+.links-table .link-btn {
+  display: inline;
+  padding: 0;
+  background: none !important;
+  color: #dc2626 !important;
+  font-style: italic;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 0;
+  font-size: 0.98rem;
+}
+.links-table tr:nth-child(even) a,
+.links-table tr:nth-child(even) .link-btn {
+  color: #0d9488 !important;
+}
+.links-table a:hover,
+.links-table .link-btn:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .links-table th,
+  .links-table td {
+    padding: 10px 8px;
+    font-size: 0.88rem;
+  }
+}
     .link-btn { display: inline-block; padding: 8px 16px; border-radius: 5px; color: #fff; text-decoration: none; font-weight: 800; font-size: 0.88rem; }
     .btn-apply { background: var(--green); }
     .btn-pdf { background: var(--blue); }
@@ -470,7 +539,7 @@
         <div class="sm-author-avatar" aria-hidden="true">S</div>
         <div class="sm-author-meta">
           <div class="sm-author-byline">Written by <span>ShivMitra.in Editorial Desk</span></div>
-          <div class="sm-author-role">Shiv Online Center &amp; Shiv Shakti Online · Updated: 30 Dec 2026</div>
+          <div class="sm-author-role">Shiv Online Center · Updated: 30 Dec 2026</div>
           <p class="sm-author-bio">
             <strong>ShivMitra.in</strong> એ ગુજરાત, હિન્દી અને અંગ્રેજીમાં સરકારી ભરતી, કોલ લેટર, પરિણામ, સરકારી યોજનાઓ અને ડાઉનલોડેબલ ફોર્મ્સની સચોટ માહિતી આપતું ડિજિટલ પોર્ટલ છે. અમારી ટીમ દરેક અપડેટ સંબંધિત સત્તાવાર જાહેરાત, નોટિફિકેશન PDF અને પોર્ટલ સાથે ચકાસીને પ્રકાશિત કરે છે.
           </p>
@@ -478,12 +547,6 @@
             <a href="/index.html#sarkari-jobs" class="sm-author-badge">Gujarat &amp; Central Jobs</a>
             <a href="/index.html#sarkari-yojana" class="sm-author-badge">Sarkari Yojana</a>
             <a href="/forms.html" class="sm-author-badge">Free Forms PDF</a>
-          </div>
-          <div class="sm-author-links">
-            <a href="/index.html">Visit Website</a>
-            <a href="/info.html?page=about">About Desk</a>
-            <a href="/info.html?page=contact">Contact Us</a>
-          </div>
         </div>
       </div>
 
@@ -602,7 +665,18 @@
 
     tocBox.style.display = 'block';
   }
-
+  function upgradeLinksTableToGrid() {
+  document.querySelectorAll('.links-table').forEach(tbl => {
+    if (!tbl.querySelector('th')) {
+      const thead = document.createElement('thead');
+      thead.innerHTML = '<tr><th>Description</th><th>Link</th></tr>';
+      tbl.insertBefore(thead, tbl.firstChild);
+    }
+    tbl.querySelectorAll('a.link-btn').forEach(btn => {
+      btn.textContent = 'Click Here';
+    });
+  });
+}
   function applyNotranslateSpacing(containerSelector = '#postContainer') {
     const root = document.querySelector(containerSelector);
     if (!root) return;
@@ -903,8 +977,9 @@
     } catch (_) {}
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function () {
     buildAutoTableOfContents();
+    upgradeLinksTableToGrid();
     wrapTablesForMobileScroll(document.getElementById('articleBodyContent'));
     keepArticleEnglishUntranslated('#postContainer');
     protectSpacingAndBracketsAfterTranslate('#postContainer');
