@@ -397,13 +397,13 @@
   const PAGE_CANONICAL = "https://shivmitra.in/2026/12/rrb-level-1-recruitment-2026-cen-10-2026-indicative-notice/";
   const PAGE_TITLE = document.querySelector('h1.article-title')?.textContent?.trim() || document.title;
 
-  function buildAutoTableOfContents() {
+   function buildAutoTableOfContents() {
     const body = document.getElementById('articleBodyContent');
     const tocBox = document.getElementById('autoTocBox');
     const tocList = document.getElementById('autoTocList');
     if (!body || !tocBox || !tocList) return;
 
-    const headings = Array.from(body.querySelectorAll('h2'));
+    const headings = Array.from(body.querySelectorAll('h2, h3'));
     if (headings.length < 2) {
       tocBox.style.display = 'none';
       return;
@@ -417,7 +417,6 @@
 
     tocBox.style.display = 'block';
   }
-
   function applyNotranslateSpacing(containerSelector = '#postContainer') {
     const root = document.querySelector(containerSelector);
     if (!root) return;
