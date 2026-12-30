@@ -12,6 +12,11 @@
   <meta property="og:image" id="ogImage" content="https://shivmitra.in/uploads/banner-1798268663798-1798268663798.webp" />
   <meta property="og:type" content="article" />
   <link rel="canonical" id="canonicalLink" href="https://shivmitra.in/2026/12/jk-bank-po-admit-card-2026-prelims-call-letter/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMZLEDKLKV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -29,8 +34,13 @@
       --orange: #c2410c; --red: #b91c1c; --bg: #f1f5f9;
       --card: #ffffff; --border: #cbd5e1; --text: #1e293b;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); line-height: 1.65; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
+    }
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); line-height: 1.7; }
 
     .top-header { background: var(--navy); color: #fff; padding: 14px 20px; border-bottom: 3px solid #38bdf8; }
     .header-inner { max-width: 1140px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
@@ -56,12 +66,93 @@
     .date-tag { font-size: 0.85rem; color: #475569; font-weight: 600; }
 
     h1.article-title { font-size: 1.6rem; color: #0f172a; line-height: 1.35; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--navy); word-wrap: break-word; }
-    .banner-img, .featured-img { width: 100%; max-height: 380px; object-fit: contain; background: #f8fafc; border-radius: 6px; margin-bottom: 18px; border: 1px solid var(--border); display: block; }
+    .banner-img, .featured-img { width: 100%; max-height: 380px; object-fit: contain; background: #f8fafc; border-radius: 6px; margin-bottom: 18px; border: 1px solid var(--border); display: block; break-inside: avoid; page-break-inside: avoid; }
+
+    /* Card Table of Contents */
+    .sm-toc {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sm-toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sm-toc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .sm-toc-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sm-toc-title { font-size: 1.05rem; font-weight: 800; color: #0f172a; line-height: 1.25; }
+    .sm-toc-sub { font-size: 0.82rem; color: #64748b; margin-top: 2px; }
+    .sm-toc-toggle {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sm-toc-toggle:hover { background: var(--blue); }
+    .sm-toc-list { display: flex; flex-direction: column; list-style: none; padding: 4px 0 0; margin: 0; }
+    .sm-toc-list.collapsed { display: none; }
+    .sm-toc-list li { border-bottom: 1px solid #f1f5f9; }
+    .sm-toc-list li:last-child { border-bottom: none; }
+    .sm-toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 6px;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sm-toc-list a:hover { background: #f8fafc; color: var(--blue); }
+    .sm-toc-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sm-toc-label { flex: 1; min-width: 0; }
+    .sm-toc-arrow { color: #94a3b8; font-size: 1.05rem; font-weight: 700; flex-shrink: 0; }
 
     .post-content { min-width: 0; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
-    .post-content .note-box { background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308; padding: 13px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.96rem; }
+    .post-content .note-box { background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308; padding: 13px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.96rem; break-inside: avoid; page-break-inside: avoid; }
     .post-content p { margin-bottom: 14px; font-size: 0.98rem; }
-    .post-content h2, .post-content h3 { background: var(--navy); color: #fff; padding: 9px 14px; font-size: 1.05rem; border-radius: 5px 5px 0 0; margin-top: 22px; margin-bottom: 0; }
+    .post-content h2, .post-content h3 { background: var(--navy); color: #fff; padding: 9px 14px; font-size: 1.05rem; border-radius: 5px 5px 0 0; margin-top: 22px; margin-bottom: 0; break-after: avoid; page-break-after: avoid; }
     .post-content ul, .post-content ol { padding-left: 20px; margin-bottom: 14px; }
 
     .article-box span.notranslate { display: inline; white-space: normal; }
@@ -74,44 +165,66 @@
       margin-bottom: 18px;
       border: 1px solid var(--border);
       border-radius: 0 0 5px 5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-    .table-scroll-box table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 0 !important;
-      font-size: 0.92rem;
-    }
-    .table-scroll-box th, .table-scroll-box td {
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
+    .table-scroll-box table { width: 100%; border-collapse: collapse; margin-bottom: 0 !important; font-size: 0.92rem; }
+    .table-scroll-box th, .table-scroll-box td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
     .table-scroll-box th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+    .table-scroll-box tr { break-inside: avoid; page-break-inside: avoid; }
     .table-scroll-box tr:nth-child(even) { background: #f8fafc; }
     .table-scroll-box.wide-table th, .table-scroll-box.wide-table td { white-space: nowrap; }
 
-    .post-content .inline-media img { max-width: 100%; height: auto; border-radius: 6px; margin: 12px 0; border: 1px solid var(--border); }
+    .post-content .inline-media img { max-width: 100%; height: auto; border-radius: 6px; margin: 12px 0; border: 1px solid var(--border); break-inside: avoid; page-break-inside: avoid; }
     .post-content .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 14px 0; border-radius: 8px; }
     .post-content .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-    .links-box { margin-top: 26px; border: 2px solid var(--navy); border-radius: 7px; overflow: hidden; }
-    .links-box-title { background: var(--red); color: #fff; text-align: center; font-weight: 800; font-size: 1.08rem; padding: 10px; }
-    .links-table { width: 100%; border-collapse: collapse; }
-    .links-table td { border-bottom: 1px solid var(--border); padding: 12px 15px; font-weight: 700; font-size: 0.95rem; }
-    .links-table tr:last-child td { border-bottom: none; }
-    .links-table td:last-child { text-align: right; width: 42%; background: #f8fafc; }
-
-    .link-btn { display: inline-block; padding: 8px 16px; border-radius: 5px; color: #fff; text-decoration: none; font-weight: 800; font-size: 0.88rem; }
-    .btn-apply { background: var(--green); }
-    .btn-pdf { background: var(--blue); }
-    .btn-wa { background: #16a34a; }
-    .btn-tg { background: #0284c7; }
+    /* === LINKS TABLE (Description | Link + Center Click Here) === */
+    .links-box { margin-top: 26px; border: none; border-radius: 0; overflow: visible; break-inside: avoid; page-break-inside: avoid; }
+    .links-box-title { background: linear-gradient(90deg, #eff6ff 0%, #ecfeff 100%); color: #0f172a; text-align: left; font-weight: 800; font-size: 1.05rem; padding: 10px 16px; border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); border-radius: 0 10px 10px 0; margin-bottom: 12px; }
+    .links-box-title::before { content: "🔗 "; }
+    .links-table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1.5px solid #334155; }
+    .links-table th { background: #0f2942 !important; color: #ffffff !important; font-size: 1.04rem !important; font-weight: 900 !important; letter-spacing: 0.3px; padding: 12px 14px !important; text-align: center !important; border: 1.5px solid #0f2942 !important; }
+    .links-table td, .links-table td:last-child { border: 1.5px solid #334155; padding: 12px 14px !important; text-align: center !important; vertical-align: middle !important; font-weight: 700; font-size: 0.96rem; color: #0f172a; background: #ffffff !important; width: 50% !important; white-space: normal !important; }
+    .links-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .links-table tr:nth-child(even) td { background: #f8fafc !important; }
+    .links-table tr:last-child td { border-bottom: 1.5px solid #334155; }
+    .links-table a, .links-table .link-btn { display: inline-block !important; margin: 0 auto !important; padding: 5px 12px !important; background: #fef2f2 !important; color: #b91c1c !important; border: 1px solid #fecaca !important; border-radius: 5px !important; font-style: italic; font-weight: 900; font-size: 0.94rem; text-decoration: none !important; }
+    .links-table tr:nth-child(even) a, .links-table tr:nth-child(even) .link-btn { background: #f0fdfa !important; color: #0f766e !important; border-color: #99f6e4 !important; }
+    .links-table a:hover, .links-table .link-btn:hover { text-decoration: underline !important; }
+    @media (max-width: 600px) { .links-table th, .links-table td { padding: 10px 8px !important; font-size: 0.88rem; } }
 
     .share-strip { margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .share-btn { padding: 8px 15px; border-radius: 5px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; }
     .wa-bg { background: #16a34a; }
     .tg-bg { background: #0284c7; }
+
+    /* === AUTHOR CARD + PREV/NEXT (No overlap, full-width Gujarati) === */
+    .sm-author-card { display: block !important; width: 100% !important; max-width: 100% !important; overflow: hidden !important; margin-top: 22px; background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 10px; padding: 18px 20px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); break-inside: avoid; page-break-inside: avoid; }
+    .sm-author-top { display: flex !important; flex-direction: row !important; align-items: flex-start !important; gap: 14px !important; width: 100% !important; }
+    .sm-author-avatar { width: 58px; height: 58px; border-radius: 12px; background: var(--navy); color: #38bdf8; font-size: 1.5rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sm-author-meta { display: block !important; flex: 1 1 auto !important; width: 100% !important; min-width: 0 !important; }
+    .sm-author-byline, .sm-author-role, .sm-author-bio { display: block !important; width: 100% !important; max-width: 100% !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; }
+    .sm-author-byline { font-size: 1.05rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .sm-author-byline span { color: var(--red); }
+    .sm-author-role { font-size: 0.84rem; font-weight: 700; color: #475569; margin-bottom: 8px; }
+    .sm-author-bio { font-size: 0.93rem; line-height: 1.75; color: #1e293b; margin-bottom: 10px; }
+    .sm-author-badges { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin-bottom: 10px; }
+    .sm-author-badge { background: var(--blue); color: #ffffff; font-size: 0.78rem; font-weight: 700; padding: 6px 12px !important; border-radius: 6px !important; text-decoration: none; white-space: nowrap !important; }
+    .sm-author-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.88rem; font-weight: 700; }
+    .sm-author-links a { color: var(--blue); text-decoration: none; }
+    .sm-author-links a:hover { text-decoration: underline; }
+    .sm-author-posts { display: block !important; clear: both !important; width: 100% !important; margin-top: 16px !important; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .sm-author-posts-title { font-size: 0.92rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .sm-author-posts ul { list-style: disc; padding-left: 20px; margin: 0; }
+    .sm-author-posts li { margin: 5px 0; font-size: 0.9rem; }
+    .sm-author-posts a { color: var(--red); text-decoration: none; font-weight: 600; }
+    .sm-author-posts a:hover { text-decoration: underline; }
+    .sm-post-nav { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; break-inside: avoid; page-break-inside: avoid; }
+    .sm-post-nav a { background: #1e4b7a; color: #ffffff; text-decoration: none; padding: 12px 14px; border-radius: 6px; font-size: 0.88rem; font-weight: 700; line-height: 1.45; display: block; }
+    .sm-post-nav a:hover { background: var(--navy); }
+    .sm-post-nav a.next-post { text-align: right; }
+    @media (max-width: 640px) { .sm-author-top { flex-direction: column !important; } .sm-post-nav { grid-template-columns: 1fr; } .sm-post-nav a.next-post { text-align: left; } }
 
     aside { min-width: 0; }
     .side-widget { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
@@ -126,11 +239,20 @@
     .footer-social { margin: 12px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .footer-social a { padding: 6px 14px; border-radius: 5px; color: #fff; font-size: 0.84rem; margin: 0; }
 
+    @media print {
+      body { background: #fff !important; }
+      .top-header, aside, #shivLangWidget, .share-strip, .sm-toc, footer { display: none !important; }
+      .container { display: block !important; margin: 0 !important; padding: 0 !important; }
+      .article-box { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .table-scroll-box { overflow: visible !important; }
+      .links-table td:last-child { white-space: normal !important; }
+    }
+
     /* Floating Auto-Translate Switcher */
     .goog-te-banner-frame.skiptranslate, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
     body { top: 0px !important; }
     .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
-    #shivLangWidget { position: fixed !important; bottom: 20px !important; left: 20px !important; z-index: 2147483647 !important; display: block !important; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #shivLangWidget { position: fixed !important; bottom: 20px !important; left: 20px !important; z-index: 2147483647 !important; display: block !important; font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif; }
     .lang-main-btn { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 13px; font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); }
     .lang-menu-popup { display: none; position: absolute; bottom: 46px; left: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 175px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); overflow: hidden; }
     .lang-option { width: 100%; background: none; border: none; border-bottom: 1px solid #f1f5f9; padding: 10px 14px; text-align: left; font-size: 0.9rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -166,6 +288,21 @@
 
     <h1 class="article-title">J&amp;K Bank PO Admit Card 2026 Out: Download Prelims Call Letter (343 Posts)</h1>
     <img src="/uploads/banner-1798268663798-1798268663798.webp" alt="J&amp;K Bank PO Admit Card 2026 Out: Download Prelims Call Letter (343 Posts)" class="banner-img">
+
+    <nav class="sm-toc" id="autoTocBox" aria-label="Table of Contents" style="display:none;">
+      <div class="sm-toc-head">
+        <div class="sm-toc-left">
+          <span class="sm-toc-icon" aria-hidden="true">&#9776;</span>
+          <div>
+            <div class="sm-toc-title">Table of Contents</div>
+            <div class="sm-toc-sub">Quickly navigate to the information you need</div>
+          </div>
+        </div>
+        <button type="button" class="sm-toc-toggle" id="tocToggleBtn" onclick="toggleTocList()" aria-expanded="true">Hide &#9662;</button>
+      </div>
+      <ul class="sm-toc-list" id="autoTocList"></ul>
+    </nav>
+
     <div class="post-content" id="articleBodyContent"><div class="note-box">
   <strong>કોલ લેટર અપડેટ:</strong> જમ્મુ એન્ડ કાશ્મીર બેંક (J&amp;K Bank) દ્વારા પ્રોબેશનરી ઓફિસર (PO) ની 343 જગ્યાઓ માટે પ્રિલિમ્સ કોલ લેટર (Admit Card 2026) 24 ડિસેમ્બર 2026ના રોજ જાહેર કરવામાં આવ્યું છે.
 </div>
@@ -267,7 +404,7 @@
 <div style="background:#eff6ff; border-left:4px solid #1d4ed8; padding:12px 15px; border-radius:6px; margin-top:16px; color:#1e3a8a;"><strong>&#128161; Shiv Online Tip:</strong> કોલ લેટર ડાઉનલોડ કરતી વખતે રજિસ્ટ્રેશન નંબર/રોલ નંબર અને જન્મતારીખ (DD-MM-YY) કાળજીપૂર્વક તપાસો; પરીક્ષા કેન્દ્ર પર મૂળ ફોટો ઓળખપત્ર, તેની ઝેરોક્ષ અને તાજેતરનો ફોટો સાથે રાખો.</div></div>
     <div class="links-box"><div class="links-box-title">Important Direct Official Links</div><table class="links-table"><tr><td>Download Admin Card</td><td style="text-align:right;"><a href="https://ibpsreg.ibps.in/jkbvpocto26/opecla_dec26/login.php?appid=43d5a36aa0ffc1f3e938d0654d854f1a" target="_blank" rel="noopener" class="link-btn btn-apply">Click Here &rarr;</a></td></tr><tr><td>Join Official WhatsApp Group</td><td style="text-align:right;"><a href="https://chat.whatsapp.com/KMiqssEiVss67Deqw2Wcr0?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" class="link-btn btn-wa">Join WhatsApp &rarr;</a></td></tr><tr><td>Join Official Telegram Channel</td><td style="text-align:right;"><a href="https://t.me/+4Wt4gq7K_UszMzA1" target="_blank" rel="noopener" class="link-btn btn-tg">Join Telegram &rarr;</a></td></tr></table></div>
 
-    <div style="margin-top:20px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155;">
+    <div style="margin-top:20px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155; break-inside:avoid; page-break-inside:avoid;">
       <strong>&#9888; Important Disclaimer<span class="notranslate" translate="no">:</span></strong> <span class="notranslate" translate="no">Shiv Online Center</span> <span class="notranslate" translate="no">(ShivMitra.in)</span> પર આપેલી તમામ માહિતી સરકારી જાહેરાત અને સત્તાવાર પોર્ટલ પર આધારિત છે. કોઈ પણ અરજી કરતા કે ફી ભરતા પહેલા સરકારની સત્તાવાર વેબસાઈટ પર નિયમો અને છેલ્લી તારીખની ખરાઈ અવશ્ય કરવી.
     </div>
 
@@ -281,6 +418,38 @@
       <button type="button" onclick="shareStaticWhatsApp()" class="share-btn wa-bg">WhatsApp Share</button>
       <a id="tgShareLink" href="#" target="_blank" rel="nofollow noopener noreferrer" class="share-btn tg-bg">Telegram</a>
     </div>
+
+    <section class="sm-author-card" id="editorialCredibilityBox" aria-label="Author Information">
+      <div class="sm-author-top">
+        <div class="sm-author-avatar" aria-hidden="true">S</div>
+        <div class="sm-author-meta">
+          <div class="sm-author-byline">Written by <span>ShivMitra.in Editorial Desk</span></div>
+          <div class="sm-author-role">Shiv Online Center &amp; Shiv Shakti Online · Updated: 27 Dec 2026</div>
+          <p class="sm-author-bio">
+            <strong>ShivMitra.in</strong> એ ગુજરાત, હિન્દી અને અંગ્રેજીમાં સરકારી ભરતી, કોલ લેટર, પરિણામ, સરકારી યોજનાઓ અને ડાઉનલોડેબલ ફોર્મ્સની સચોટ માહિતી આપતું ડિજિટલ પોર્ટલ છે. અમારી ટીમ દરેક અપડેટ સંબંધિત સત્તાવાર જાહેરાત, નોટિફિકેશન PDF અને પોર્ટલ સાથે ચકાસીને પ્રકાશિત કરે છે.
+          </p>
+          <div class="sm-author-badges">
+            <a href="/index.html#sarkari-jobs" class="sm-author-badge">Gujarat &amp; Central Jobs</a>
+            <a href="/index.html#sarkari-yojana" class="sm-author-badge">Sarkari Yojana</a>
+            <a href="/forms.html" class="sm-author-badge">Free Forms PDF</a>
+          </div>
+          <div class="sm-author-links">
+            <a href="/index.html">Visit Website</a>
+            <a href="/info.html?page=about">About Desk</a>
+            <a href="/info.html?page=contact">Contact Us</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm-author-posts">
+        <div class="sm-author-posts-title">Other posts by ShivMitra.in</div>
+        <ul id="authorOtherPostsList">
+          <li><a href="/index.html">Loading recent updates...</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="sm-post-nav" id="postPrevNextNav" aria-label="Previous and Next Posts" style="display:none;"></nav>
   </main>
 
   <aside>
@@ -348,6 +517,58 @@
   const SOURCE_LANG = 'gu';
   const PAGE_CANONICAL = "https://shivmitra.in/2026/12/jk-bank-po-admit-card-2026-prelims-call-letter/";
   const PAGE_TITLE = document.querySelector('h1.article-title')?.textContent?.trim() || document.title;
+
+  function toggleTocList() {
+    const list = document.getElementById('autoTocList');
+    const btn = document.getElementById('tocToggleBtn');
+    if (!list || !btn) return;
+    const isHidden = list.classList.toggle('collapsed');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+    btn.innerHTML = isHidden ? 'Show &#9656;' : 'Hide &#9662;';
+  }
+
+  function buildAutoTableOfContents() {
+    const body = document.getElementById('articleBodyContent');
+    const tocBox = document.getElementById('autoTocBox');
+    const tocList = document.getElementById('autoTocList');
+    if (!body || !tocBox || !tocList) return;
+
+    const headings = Array.from(body.querySelectorAll('h2, h3'));
+    if (headings.length < 2) {
+      tocBox.style.display = 'none';
+      return;
+    }
+
+    tocList.innerHTML = headings.map((h, i) => {
+      if (!h.id) h.id = `section-${i + 1}`;
+      const rawText = h.textContent.trim();
+      const cleanLabel = rawText.replace(/^\d+[\).\s-]+/, '').trim() || rawText;
+      return `
+        <li>
+          <a href="#${h.id}">
+            <span class="sm-toc-num">${i + 1}</span>
+            <span class="sm-toc-label">${cleanLabel}</span>
+            <span class="sm-toc-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+        </li>
+      `;
+    }).join('');
+
+    tocBox.style.display = 'block';
+  }
+
+  function upgradeLinksTableToGrid() {
+    document.querySelectorAll('.links-table').forEach(tbl => {
+      if (!tbl.querySelector('th')) {
+        const thead = document.createElement('thead');
+        thead.innerHTML = '<tr><th>Description</th><th>Link</th></tr>';
+        tbl.insertBefore(thead, tbl.firstChild);
+      }
+      tbl.querySelectorAll('a.link-btn').forEach(btn => {
+        btn.textContent = 'Click Here';
+      });
+    });
+  }
 
   function applyNotranslateSpacing(containerSelector = '#postContainer') {
     const root = document.querySelector(containerSelector);
@@ -593,26 +814,65 @@
       const all = await res.json();
       const live = (Array.isArray(all) ? all : []).filter(p => p.status === 'live' || !p.status);
       const postHref = (p) => p.staticPath ? `/${String(p.staticPath).replace(/^\/+|\/+$/g, '')}/` : `/post.html?id=${p.id}`;
+      const seenHrefs = new Set([PAGE_CANONICAL]);
+
+      const pickUnique = (items, limit, hrefFn = postHref) => {
+        const out = [];
+        for (const p of items) {
+          const href = hrefFn(p);
+          if (!href || seenHrefs.has(href)) continue;
+          seenHrefs.add(href);
+          out.push({ p, href });
+          if (out.length >= limit) break;
+        }
+        return out;
+      };
 
       const jobs = live.filter(p => p.mainCat === 'Jobs' || p.mainCat === 'Call Letter' || p.mainCat === 'Sarkari Yojana');
+      const jobRows = pickUnique(jobs.length ? jobs : live, 6);
       document.getElementById('sidebarLatest').innerHTML =
-        (jobs.length ? jobs : live).slice(0, 6).map(p => `<li><a href="${postHref(p)}">&#9656; ${p.title}</a></li>`).join('') || '<li>No jobs available</li>';
+        jobRows.map(({ p, href }) => `<li><a href="${href}">&#9656; ${p.title}</a></li>`).join('') || '<li>No jobs available</li>';
 
       const services = live.filter(p => p.mainCat === 'Online Service Details' || (p.subCat || '').toLowerCase().includes('service'));
+      const serviceRows = pickUnique(services, 5);
       document.getElementById('sidebarServices').innerHTML =
-        services.slice(0, 5).map(p => `<li><a href="${postHref(p)}">&#9656; ${p.title}</a></li>`).join('') || '<li>No service guides yet</li>';
+        serviceRows.map(({ p, href }) => `<li><a href="${href}">&#9656; ${p.title}</a></li>`).join('') || '<li>No service guides yet</li>';
 
       const forms = live.filter(p => p.mainCat === 'Forms' || (p.subCat || '').toLowerCase().includes('form'));
+      const formRows = pickUnique(forms, 5, f => `/forms.html?form=${f.id}`);
       document.getElementById('sidebarForms').innerHTML =
-        forms.slice(0, 5).map(f => `<li><a href="/forms.html?form=${f.id}">&#9656; ${f.title}</a></li>`).join('') || '<li>No forms uploaded yet</li>';
+        formRows.map(({ p, href }) => `<li><a href="${href}">&#9656; ${p.title}</a></li>`).join('') || '<li>No forms uploaded yet</li>';
 
-      const related = live.filter(p => p.mainCat !== 'Forms' && p.mainCat !== 'Legal Format' && PAGE_CANONICAL && !PAGE_CANONICAL.includes(postHref(p))).slice(0, 4);
+      const relatedPool = live.filter(p => p.mainCat !== 'Forms' && p.mainCat !== 'Legal Format');
+      const relatedRows = pickUnique(relatedPool, 4);
       document.getElementById('relatedUpdatesList').innerHTML =
-        related.map(r => `<li><a href="${postHref(r)}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">&#9656; ${r.title}</a></li>`).join('') || '<li><a href="/index.html">View All Updates</a></li>';
+        relatedRows.map(({ p, href }) => `<li><a href="${href}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">&#9656; ${p.title}</a></li>`).join('') || '<li><a href="/index.html">View All Updates</a></li>';
+
+      const authorPosts = pickUnique(relatedPool, 5);
+      const authorListEl = document.getElementById('authorOtherPostsList');
+      if (authorListEl && authorPosts.length) {
+        authorListEl.innerHTML = authorPosts.map(({ p, href }) => `<li><a href="${href}">${p.title}</a></li>`).join('');
+      }
+
+      const currentIdx = live.findIndex(p => PAGE_CANONICAL && PAGE_CANONICAL.includes(postHref(p)));
+      const navEl = document.getElementById('postPrevNextNav');
+      if (navEl && currentIdx !== -1) {
+        const prevPost = live[currentIdx + 1];
+        const nextPost = live[currentIdx - 1];
+        const parts = [];
+        if (prevPost) parts.push(`<a href="${postHref(prevPost)}">&larr; ${prevPost.title}</a>`);
+        if (nextPost) parts.push(`<a class="next-post" href="${postHref(nextPost)}">${nextPost.title} &rarr;</a>`);
+        if (parts.length) {
+          navEl.innerHTML = parts.join('');
+          navEl.style.display = 'grid';
+        }
+      }
     } catch (_) {}
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    buildAutoTableOfContents();
+    upgradeLinksTableToGrid();
     wrapTablesForMobileScroll(document.getElementById('articleBodyContent'));
     keepArticleEnglishUntranslated('#postContainer');
     protectSpacingAndBracketsAfterTranslate('#postContainer');
