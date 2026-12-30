@@ -68,20 +68,86 @@
     h1.article-title { font-size: 1.6rem; color: #0f172a; line-height: 1.35; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--navy); word-wrap: break-word; }
     .banner-img, .featured-img { width: 100%; max-height: 380px; object-fit: contain; background: #f8fafc; border-radius: 6px; margin-bottom: 18px; border: 1px solid var(--border); display: block; break-inside: avoid; page-break-inside: avoid; }
 
+    /* Card Table of Contents */
     .sm-toc {
-      background: #f8fafc;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-left: 4px solid var(--navy);
-      border-radius: 6px;
-      padding: 12px 15px;
+      border-radius: 10px;
+      padding: 16px 18px;
       margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .sm-toc-title { font-size: 0.92rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-    .sm-toc-list { display: flex; flex-wrap: wrap; gap: 8px 14px; list-style: none; padding: 0; margin: 0; }
-    .sm-toc-list a { font-size: 0.88rem; font-weight: 700; color: var(--blue); text-decoration: none; }
-    .sm-toc-list a:hover { text-decoration: underline; }
+    .sm-toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sm-toc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .sm-toc-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sm-toc-title { font-size: 1.05rem; font-weight: 800; color: #0f172a; line-height: 1.25; }
+    .sm-toc-sub { font-size: 0.82rem; color: #64748b; margin-top: 2px; }
+    .sm-toc-toggle {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sm-toc-toggle:hover { background: var(--blue); }
+    .sm-toc-list { display: flex; flex-direction: column; list-style: none; padding: 4px 0 0; margin: 0; }
+    .sm-toc-list.collapsed { display: none; }
+    .sm-toc-list li { border-bottom: 1px solid #f1f5f9; }
+    .sm-toc-list li:last-child { border-bottom: none; }
+    .sm-toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 6px;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sm-toc-list a:hover { background: #f8fafc; color: var(--blue); }
+    .sm-toc-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sm-toc-label { flex: 1; min-width: 0; }
+    .sm-toc-arrow { color: #94a3b8; font-size: 1.05rem; font-weight: 700; flex-shrink: 0; }
 
     .post-content { min-width: 0; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
     .post-content .note-box { background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308; padding: 13px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.96rem; break-inside: avoid; page-break-inside: avoid; }
@@ -127,23 +193,88 @@
     .btn-wa { background: #16a34a; }
     .btn-tg { background: #0284c7; }
 
-    .sm-author-box {
-      margin-top: 20px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--blue);
-      border-radius: 6px;
-      padding: 13px 16px;
-      font-size: 0.9rem;
-      color: #1e293b;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
     .share-strip { margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .share-btn { padding: 8px 15px; border-radius: 5px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; }
     .wa-bg { background: #16a34a; }
     .tg-bg { background: #0284c7; }
+
+    /* Author Card + Prev/Next */
+    .sm-author-card {
+      margin-top: 22px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sm-author-top { display: flex; align-items: flex-start; gap: 14px; }
+    .sm-author-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #38bdf8;
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sm-author-meta { flex: 1; min-width: 0; }
+    .sm-author-byline { font-size: 1.05rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .sm-author-byline span { color: var(--red); }
+    .sm-author-role { font-size: 0.84rem; font-weight: 700; color: #475569; margin-bottom: 8px; }
+    .sm-author-bio { font-size: 0.93rem; line-height: 1.75; color: #1e293b; margin-bottom: 10px; }
+    .sm-author-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .sm-author-badge {
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .sm-author-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.88rem; font-weight: 700; }
+    .sm-author-links a { color: var(--blue); text-decoration: none; }
+    .sm-author-links a:hover { text-decoration: underline; }
+    .sm-author-posts { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .sm-author-posts-title { font-size: 0.92rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .sm-author-posts ul { list-style: disc; padding-left: 20px; margin: 0; }
+    .sm-author-posts li { margin: 5px 0; font-size: 0.9rem; }
+    .sm-author-posts a { color: var(--red); text-decoration: none; font-weight: 600; }
+    .sm-author-posts a:hover { text-decoration: underline; }
+
+    .sm-post-nav {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sm-post-nav a {
+      background: #1e4b7a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.45;
+      display: block;
+    }
+    .sm-post-nav a:hover { background: var(--navy); }
+    .sm-post-nav a.next-post { text-align: right; }
+    @media (max-width: 640px) {
+      .sm-author-top { flex-direction: column; }
+      .sm-post-nav { grid-template-columns: 1fr; }
+      .sm-post-nav a.next-post { text-align: left; }
+    }
 
     aside { min-width: 0; }
     .side-widget { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
@@ -209,19 +340,23 @@
     {{BANNER_HTML}}
 
     <nav class="sm-toc" id="autoTocBox" aria-label="Table of Contents" style="display:none;">
-      <div class="sm-toc-title">&#128209; આ લેખમાં શું છે (Table of Contents)</div>
+      <div class="sm-toc-head">
+        <div class="sm-toc-left">
+          <span class="sm-toc-icon" aria-hidden="true">&#9776;</span>
+          <div>
+            <div class="sm-toc-title">Table of Contents</div>
+            <div class="sm-toc-sub">Quickly navigate to the information you need</div>
+          </div>
+        </div>
+        <button type="button" class="sm-toc-toggle" id="tocToggleBtn" onclick="toggleTocList()" aria-expanded="true">Hide &#9662;</button>
+      </div>
       <ul class="sm-toc-list" id="autoTocList"></ul>
     </nav>
 
     <div class="post-content" id="articleBodyContent">{{POST_CONTENT}}</div>
     {{LINKS_TABLE_HTML}}
 
-    <div class="sm-author-box" id="editorialCredibilityBox">
-      <strong>&#9997; Editorial &amp; Verification Note:</strong>
-      <span class="notranslate" translate="no">ShivMitra Editorial Desk</span> (<span class="notranslate" translate="no">Shiv Online Center</span>) દ્વારા આ માહિતી સંબંધિત સત્તાવાર જાહેરાત/પોર્ટલ સાથે ચકાસીને તૈયાર કરવામાં આવી છે. છેલ્લું અપડેટ: <strong>{{POST_DATE}}</strong>.
-    </div>
-
-    <div style="margin-top:16px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155; break-inside:avoid; page-break-inside:avoid;">
+    <div style="margin-top:20px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155; break-inside:avoid; page-break-inside:avoid;">
       <strong>&#9888; Important Disclaimer<span class="notranslate" translate="no">:</span></strong> <span class="notranslate" translate="no">Shiv Online Center</span> <span class="notranslate" translate="no">(ShivMitra.in)</span> પર આપેલી તમામ માહિતી સરકારી જાહેરાત અને સત્તાવાર પોર્ટલ પર આધારિત છે. કોઈ પણ અરજી કરતા કે ફી ભરતા પહેલા સરકારની સત્તાવાર વેબસાઈટ પર નિયમો અને છેલ્લી તારીખની ખરાઈ અવશ્ય કરવી.
     </div>
 
@@ -235,6 +370,38 @@
       <button type="button" onclick="shareStaticWhatsApp()" class="share-btn wa-bg">WhatsApp Share</button>
       <a id="tgShareLink" href="#" target="_blank" rel="nofollow noopener noreferrer" class="share-btn tg-bg">Telegram</a>
     </div>
+
+    <section class="sm-author-card" id="editorialCredibilityBox" aria-label="Author Information">
+      <div class="sm-author-top">
+        <div class="sm-author-avatar" aria-hidden="true">S</div>
+        <div class="sm-author-meta">
+          <div class="sm-author-byline">Written by <span>ShivMitra.in Editorial Desk</span></div>
+          <div class="sm-author-role">Shiv Online Center &amp; Shiv Shakti Online · Updated: {{POST_DATE}}</div>
+          <p class="sm-author-bio">
+            <strong>ShivMitra.in</strong> એ ગુજરાત, હિન્દી અને અંગ્રેજીમાં સરકારી ભરતી, કોલ લેટર, પરિણામ, સરકારી યોજનાઓ અને ડાઉનલોડેબલ ફોર્મ્સની સચોટ માહિતી આપતું ડિજિટલ પોર્ટલ છે. અમારી ટીમ દરેક અપડેટ સંબંધિત સત્તાવાર જાહેરાત, નોટિફિકેશન PDF અને પોર્ટલ સાથે ચકાસીને પ્રકાશિત કરે છે.
+          </p>
+          <div class="sm-author-badges">
+            <a href="/index.html#sarkari-jobs" class="sm-author-badge">Gujarat &amp; Central Jobs</a>
+            <a href="/index.html#sarkari-yojana" class="sm-author-badge">Sarkari Yojana</a>
+            <a href="/forms.html" class="sm-author-badge">Free Forms PDF</a>
+          </div>
+          <div class="sm-author-links">
+            <a href="/index.html">Visit Website</a>
+            <a href="/info.html?page=about">About Desk</a>
+            <a href="/info.html?page=contact">Contact Us</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm-author-posts">
+        <div class="sm-author-posts-title">Other posts by ShivMitra.in</div>
+        <ul id="authorOtherPostsList">
+          <li><a href="/index.html">Loading recent updates...</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="sm-post-nav" id="postPrevNextNav" aria-label="Previous and Next Posts" style="display:none;"></nav>
   </main>
 
   <aside>
@@ -303,7 +470,16 @@
   const PAGE_CANONICAL = "{{CANONICAL_URL}}";
   const PAGE_TITLE = document.querySelector('h1.article-title')?.textContent?.trim() || document.title;
 
-   function buildAutoTableOfContents() {
+  function toggleTocList() {
+    const list = document.getElementById('autoTocList');
+    const btn = document.getElementById('tocToggleBtn');
+    if (!list || !btn) return;
+    const isHidden = list.classList.toggle('collapsed');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+    btn.innerHTML = isHidden ? 'Show &#9656;' : 'Hide &#9662;';
+  }
+
+  function buildAutoTableOfContents() {
     const body = document.getElementById('articleBodyContent');
     const tocBox = document.getElementById('autoTocBox');
     const tocList = document.getElementById('autoTocList');
@@ -317,12 +493,22 @@
 
     tocList.innerHTML = headings.map((h, i) => {
       if (!h.id) h.id = `section-${i + 1}`;
-      const label = h.textContent.trim();
-      return `<li><a href="#${h.id}">${label}</a></li>`;
+      const rawText = h.textContent.trim();
+      const cleanLabel = rawText.replace(/^\d+[\).\s-]+/, '').trim() || rawText;
+      return `
+        <li>
+          <a href="#${h.id}">
+            <span class="sm-toc-num">${i + 1}</span>
+            <span class="sm-toc-label">${cleanLabel}</span>
+            <span class="sm-toc-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+        </li>
+      `;
     }).join('');
 
     tocBox.style.display = 'block';
   }
+
   function applyNotranslateSpacing(containerSelector = '#postContainer') {
     const root = document.querySelector(containerSelector);
     if (!root) return;
@@ -600,6 +786,26 @@
       const relatedRows = pickUnique(relatedPool, 4);
       document.getElementById('relatedUpdatesList').innerHTML =
         relatedRows.map(({ p, href }) => `<li><a href="${href}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">&#9656; ${p.title}</a></li>`).join('') || '<li><a href="/index.html">View All Updates</a></li>';
+
+      const authorPosts = pickUnique(relatedPool, 5);
+      const authorListEl = document.getElementById('authorOtherPostsList');
+      if (authorListEl && authorPosts.length) {
+        authorListEl.innerHTML = authorPosts.map(({ p, href }) => `<li><a href="${href}">${p.title}</a></li>`).join('');
+      }
+
+      const currentIdx = live.findIndex(p => PAGE_CANONICAL && PAGE_CANONICAL.includes(postHref(p)));
+      const navEl = document.getElementById('postPrevNextNav');
+      if (navEl && currentIdx !== -1) {
+        const prevPost = live[currentIdx + 1];
+        const nextPost = live[currentIdx - 1];
+        const parts = [];
+        if (prevPost) parts.push(`<a href="${postHref(prevPost)}">&larr; ${prevPost.title}</a>`);
+        if (nextPost) parts.push(`<a class="next-post" href="${postHref(nextPost)}">${nextPost.title} &rarr;</a>`);
+        if (parts.length) {
+          navEl.innerHTML = parts.join('');
+          navEl.style.display = 'grid';
+        }
+      }
     } catch (_) {}
   }
 
