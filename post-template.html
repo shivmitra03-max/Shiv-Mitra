@@ -12,6 +12,11 @@
   <meta property="og:image" id="ogImage" content="{{OG_IMAGE}}" />
   <meta property="og:type" content="article" />
   <link rel="canonical" id="canonicalLink" href="{{CANONICAL_URL}}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMZLEDKLKV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -29,8 +34,13 @@
       --orange: #c2410c; --red: #b91c1c; --bg: #f1f5f9;
       --card: #ffffff; --border: #cbd5e1; --text: #1e293b;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); line-height: 1.65; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
+    }
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); line-height: 1.7; }
 
     .top-header { background: var(--navy); color: #fff; padding: 14px 20px; border-bottom: 3px solid #38bdf8; }
     .header-inner { max-width: 1140px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
@@ -56,12 +66,27 @@
     .date-tag { font-size: 0.85rem; color: #475569; font-weight: 600; }
 
     h1.article-title { font-size: 1.6rem; color: #0f172a; line-height: 1.35; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--navy); word-wrap: break-word; }
-    .banner-img, .featured-img { width: 100%; max-height: 380px; object-fit: contain; background: #f8fafc; border-radius: 6px; margin-bottom: 18px; border: 1px solid var(--border); display: block; }
+    .banner-img, .featured-img { width: 100%; max-height: 380px; object-fit: contain; background: #f8fafc; border-radius: 6px; margin-bottom: 18px; border: 1px solid var(--border); display: block; break-inside: avoid; page-break-inside: avoid; }
+
+    .sm-toc {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sm-toc-title { font-size: 0.92rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .sm-toc-list { display: flex; flex-wrap: wrap; gap: 8px 14px; list-style: none; padding: 0; margin: 0; }
+    .sm-toc-list a { font-size: 0.88rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+    .sm-toc-list a:hover { text-decoration: underline; }
 
     .post-content { min-width: 0; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
-    .post-content .note-box { background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308; padding: 13px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.96rem; }
+    .post-content .note-box { background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308; padding: 13px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.96rem; break-inside: avoid; page-break-inside: avoid; }
     .post-content p { margin-bottom: 14px; font-size: 0.98rem; }
-    .post-content h2, .post-content h3 { background: var(--navy); color: #fff; padding: 9px 14px; font-size: 1.05rem; border-radius: 5px 5px 0 0; margin-top: 22px; margin-bottom: 0; }
+    .post-content h2, .post-content h3 { background: var(--navy); color: #fff; padding: 9px 14px; font-size: 1.05rem; border-radius: 5px 5px 0 0; margin-top: 22px; margin-bottom: 0; break-after: avoid; page-break-after: avoid; }
     .post-content ul, .post-content ol { padding-left: 20px; margin-bottom: 14px; }
 
     .article-box span.notranslate { display: inline; white-space: normal; }
@@ -74,39 +99,46 @@
       margin-bottom: 18px;
       border: 1px solid var(--border);
       border-radius: 0 0 5px 5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-    .table-scroll-box table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 0 !important;
-      font-size: 0.92rem;
-    }
-    .table-scroll-box th, .table-scroll-box td {
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
+    .table-scroll-box table { width: 100%; border-collapse: collapse; margin-bottom: 0 !important; font-size: 0.92rem; }
+    .table-scroll-box th, .table-scroll-box td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
     .table-scroll-box th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+    .table-scroll-box tr { break-inside: avoid; page-break-inside: avoid; }
     .table-scroll-box tr:nth-child(even) { background: #f8fafc; }
     .table-scroll-box.wide-table th, .table-scroll-box.wide-table td { white-space: nowrap; }
 
-    .post-content .inline-media img { max-width: 100%; height: auto; border-radius: 6px; margin: 12px 0; border: 1px solid var(--border); }
+    .post-content .inline-media img { max-width: 100%; height: auto; border-radius: 6px; margin: 12px 0; border: 1px solid var(--border); break-inside: avoid; page-break-inside: avoid; }
     .post-content .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 14px 0; border-radius: 8px; }
     .post-content .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-    .links-box { margin-top: 26px; border: 2px solid var(--navy); border-radius: 7px; overflow: hidden; }
+    .links-box { margin-top: 26px; border: 2px solid var(--navy); border-radius: 7px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
     .links-box-title { background: var(--red); color: #fff; text-align: center; font-weight: 800; font-size: 1.08rem; padding: 10px; }
     .links-table { width: 100%; border-collapse: collapse; }
     .links-table td { border-bottom: 1px solid var(--border); padding: 12px 15px; font-weight: 700; font-size: 0.95rem; }
+    .links-table tr { break-inside: avoid; page-break-inside: avoid; }
     .links-table tr:last-child td { border-bottom: none; }
-    .links-table td:last-child { text-align: right; width: 42%; background: #f8fafc; }
+    .links-table td:last-child { text-align: right; width: 42%; background: #f8fafc; white-space: nowrap; }
 
     .link-btn { display: inline-block; padding: 8px 16px; border-radius: 5px; color: #fff; text-decoration: none; font-weight: 800; font-size: 0.88rem; }
     .btn-apply { background: var(--green); }
     .btn-pdf { background: var(--blue); }
     .btn-wa { background: #16a34a; }
     .btn-tg { background: #0284c7; }
+
+    .sm-author-box {
+      margin-top: 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
 
     .share-strip { margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .share-btn { padding: 8px 15px; border-radius: 5px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; }
@@ -126,11 +158,20 @@
     .footer-social { margin: 12px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .footer-social a { padding: 6px 14px; border-radius: 5px; color: #fff; font-size: 0.84rem; margin: 0; }
 
+    @media print {
+      body { background: #fff !important; }
+      .top-header, aside, #shivLangWidget, .share-strip, .sm-toc, footer { display: none !important; }
+      .container { display: block !important; margin: 0 !important; padding: 0 !important; }
+      .article-box { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .table-scroll-box { overflow: visible !important; }
+      .links-table td:last-child { white-space: normal !important; }
+    }
+
     /* Floating Auto-Translate Switcher */
     .goog-te-banner-frame.skiptranslate, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
     body { top: 0px !important; }
     .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
-    #shivLangWidget { position: fixed !important; bottom: 20px !important; left: 20px !important; z-index: 2147483647 !important; display: block !important; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #shivLangWidget { position: fixed !important; bottom: 20px !important; left: 20px !important; z-index: 2147483647 !important; display: block !important; font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif; }
     .lang-main-btn { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 13px; font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); }
     .lang-menu-popup { display: none; position: absolute; bottom: 46px; left: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 175px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); overflow: hidden; }
     .lang-option { width: 100%; background: none; border: none; border-bottom: 1px solid #f1f5f9; padding: 10px 14px; text-align: left; font-size: 0.9rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -166,10 +207,21 @@
 
     <h1 class="article-title">{{POST_TITLE}}</h1>
     {{BANNER_HTML}}
+
+    <nav class="sm-toc" id="autoTocBox" aria-label="Table of Contents" style="display:none;">
+      <div class="sm-toc-title">&#128209; આ લેખમાં શું છે (Table of Contents)</div>
+      <ul class="sm-toc-list" id="autoTocList"></ul>
+    </nav>
+
     <div class="post-content" id="articleBodyContent">{{POST_CONTENT}}</div>
     {{LINKS_TABLE_HTML}}
 
-    <div style="margin-top:20px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155;">
+    <div class="sm-author-box" id="editorialCredibilityBox">
+      <strong>&#9997; Editorial &amp; Verification Note:</strong>
+      <span class="notranslate" translate="no">ShivMitra Editorial Desk</span> (<span class="notranslate" translate="no">Shiv Online Center</span>) દ્વારા આ માહિતી સંબંધિત સત્તાવાર જાહેરાત/પોર્ટલ સાથે ચકાસીને તૈયાર કરવામાં આવી છે. છેલ્લું અપડેટ: <strong>{{POST_DATE}}</strong>.
+    </div>
+
+    <div style="margin-top:16px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0f2942; border-radius:6px; padding:12px 15px; font-size:0.86rem; color:#334155; break-inside:avoid; page-break-inside:avoid;">
       <strong>&#9888; Important Disclaimer<span class="notranslate" translate="no">:</span></strong> <span class="notranslate" translate="no">Shiv Online Center</span> <span class="notranslate" translate="no">(ShivMitra.in)</span> પર આપેલી તમામ માહિતી સરકારી જાહેરાત અને સત્તાવાર પોર્ટલ પર આધારિત છે. કોઈ પણ અરજી કરતા કે ફી ભરતા પહેલા સરકારની સત્તાવાર વેબસાઈટ પર નિયમો અને છેલ્લી તારીખની ખરાઈ અવશ્ય કરવી.
     </div>
 
@@ -250,6 +302,27 @@
   const SOURCE_LANG = 'gu';
   const PAGE_CANONICAL = "{{CANONICAL_URL}}";
   const PAGE_TITLE = document.querySelector('h1.article-title')?.textContent?.trim() || document.title;
+
+  function buildAutoTableOfContents() {
+    const body = document.getElementById('articleBodyContent');
+    const tocBox = document.getElementById('autoTocBox');
+    const tocList = document.getElementById('autoTocList');
+    if (!body || !tocBox || !tocList) return;
+
+    const headings = Array.from(body.querySelectorAll('h2'));
+    if (headings.length < 2) {
+      tocBox.style.display = 'none';
+      return;
+    }
+
+    tocList.innerHTML = headings.map((h, i) => {
+      if (!h.id) h.id = `section-${i + 1}`;
+      const label = h.textContent.trim();
+      return `<li><a href="#${h.id}">${label}</a></li>`;
+    }).join('');
+
+    tocBox.style.display = 'block';
+  }
 
   function applyNotranslateSpacing(containerSelector = '#postContainer') {
     const root = document.querySelector(containerSelector);
@@ -495,26 +568,44 @@
       const all = await res.json();
       const live = (Array.isArray(all) ? all : []).filter(p => p.status === 'live' || !p.status);
       const postHref = (p) => p.staticPath ? `/${String(p.staticPath).replace(/^\/+|\/+$/g, '')}/` : `/post.html?id=${p.id}`;
+      const seenHrefs = new Set([PAGE_CANONICAL]);
+
+      const pickUnique = (items, limit, hrefFn = postHref) => {
+        const out = [];
+        for (const p of items) {
+          const href = hrefFn(p);
+          if (!href || seenHrefs.has(href)) continue;
+          seenHrefs.add(href);
+          out.push({ p, href });
+          if (out.length >= limit) break;
+        }
+        return out;
+      };
 
       const jobs = live.filter(p => p.mainCat === 'Jobs' || p.mainCat === 'Call Letter' || p.mainCat === 'Sarkari Yojana');
+      const jobRows = pickUnique(jobs.length ? jobs : live, 6);
       document.getElementById('sidebarLatest').innerHTML =
-        (jobs.length ? jobs : live).slice(0, 6).map(p => `<li><a href="${postHref(p)}">&#9656; ${p.title}</a></li>`).join('') || '<li>No jobs available</li>';
+        jobRows.map(({ p, href }) => `<li><a href="${href}">&#9656; ${p.title}</a></li>`).join('') || '<li>No jobs available</li>';
 
       const services = live.filter(p => p.mainCat === 'Online Service Details' || (p.subCat || '').toLowerCase().includes('service'));
+      const serviceRows = pickUnique(services, 5);
       document.getElementById('sidebarServices').innerHTML =
-        services.slice(0, 5).map(p => `<li><a href="${postHref(p)}">&#9656; ${p.title}</a></li>`).join('') || '<li>No service guides yet</li>';
+        serviceRows.map(({ p, href }) => `<li><a href="${href}">&#9656; ${p.title}</a></li>`).join('') || '<li>No service guides yet</li>';
 
       const forms = live.filter(p => p.mainCat === 'Forms' || (p.subCat || '').toLowerCase().includes('form'));
+      const formRows = pickUnique(forms, 5, f => `/forms.html?form=${f.id}`);
       document.getElementById('sidebarForms').innerHTML =
-        forms.slice(0, 5).map(f => `<li><a href="/forms.html?form=${f.id}">&#9656; ${f.title}</a></li>`).join('') || '<li>No forms uploaded yet</li>';
+        formRows.map(({ p, href }) => `<li><a href="${href}">&#9656; ${p.title}</a></li>`).join('') || '<li>No forms uploaded yet</li>';
 
-      const related = live.filter(p => p.mainCat !== 'Forms' && p.mainCat !== 'Legal Format' && PAGE_CANONICAL && !PAGE_CANONICAL.includes(postHref(p))).slice(0, 4);
+      const relatedPool = live.filter(p => p.mainCat !== 'Forms' && p.mainCat !== 'Legal Format');
+      const relatedRows = pickUnique(relatedPool, 4);
       document.getElementById('relatedUpdatesList').innerHTML =
-        related.map(r => `<li><a href="${postHref(r)}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">&#9656; ${r.title}</a></li>`).join('') || '<li><a href="/index.html">View All Updates</a></li>';
+        relatedRows.map(({ p, href }) => `<li><a href="${href}" style="color:#1d4ed8; font-weight:700; text-decoration:none;">&#9656; ${p.title}</a></li>`).join('') || '<li><a href="/index.html">View All Updates</a></li>';
     } catch (_) {}
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    buildAutoTableOfContents();
     wrapTablesForMobileScroll(document.getElementById('articleBodyContent'));
     keepArticleEnglishUntranslated('#postContainer');
     protectSpacingAndBracketsAfterTranslate('#postContainer');
