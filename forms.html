@@ -896,12 +896,22 @@
       .lang-option:hover, .lang-option.active { background: #eff6ff; color: #1d4ed8; }
     </style>
 
-    <div id="google_translate_element" style="display:none;"></div>
+       <div id="google_translate_element" style="display:none;"></div>
+
     <div id="shivLangWidget" class="notranslate" translate="no">
       <div class="lang-menu-popup" id="langMenuPopup">
-        <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')"><span>English (EN)</span></button>
-        <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')"><span>ગુજરાતી (GU)</span></button>
-        <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')"><span>हिन्दी (HI)</span></button>
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')">
+          <span class="lang-flag-en" aria-hidden="true"></span>
+          <span>English (EN)</span>
+        </button>
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')">
+          <span class="lang-flag-in" aria-hidden="true"></span>
+          <span>ગુજરાતી (GU)</span>
+        </button>
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')">
+          <span class="lang-flag-in" aria-hidden="true"></span>
+          <span>हिन्दी (HI)</span>
+        </button>
       </div>
       <button type="button" class="lang-main-btn" id="langToggleBtn" onclick="toggleLangMenu(event)">
         <span id="activeLangFlag" style="display:inline-flex; align-items:center;"></span>
@@ -909,7 +919,6 @@
         <span style="font-size:0.75rem; color:#475569;">&#9650;</span>
       </button>
     </div>
-
     <script>
       function googleTranslateElementInit() {
         new google.translate.TranslateElement({ pageLanguage: SOURCE_LANG, includedLanguages: 'en,gu,hi', autoDisplay: false }, 'google_translate_element');
@@ -924,11 +933,27 @@
         const popup = document.getElementById('langMenuPopup');
         if (popup && widget && !widget.contains(e.target)) popup.style.display = 'none';
       });
-      function updateLangButtonUI(lang) {
-        const map = { en: 'EN', gu: 'GU', hi: 'HI' };
+            function updateLangButtonUI(lang) {
+        const ukSvg = '<svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
+        const inSvg = '<svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>';
+
+        document.querySelectorAll('.lang-flag-en').forEach(el => { el.innerHTML = ukSvg; });
+        document.querySelectorAll('.lang-flag-in').forEach(el => { el.innerHTML = inSvg; });
+
+        const map = {
+          en: { flag: ukSvg, code: 'EN' },
+          gu: { flag: inSvg, code: 'GU' },
+          hi: { flag: inSvg, code: 'HI' }
+        };
+        const info = map[lang] || map.en;
+        const flagEl = document.getElementById('activeLangFlag');
         const codeEl = document.getElementById('activeLangCode');
-        if (codeEl) codeEl.textContent = map[lang] || 'EN';
-        document.querySelectorAll('.lang-option').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+        if (flagEl) flagEl.innerHTML = info.flag;
+        if (codeEl) codeEl.textContent = info.code;
+
+        document.querySelectorAll('.lang-option').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
       }
       function setGoogTransCookie(lang) {
         const val = lang === SOURCE_LANG ? '' : `/${SOURCE_LANG}/${lang}`;
