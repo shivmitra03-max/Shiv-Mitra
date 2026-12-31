@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <title>All Government & Bank Forms Directory (Free PDF Download) - ShivMitra.in</title>
     <meta name="description" content="Download free printable Government and Bank forms in PDF format on ShivMitra.in — Aadhaar Card, PAN Form 49A, Ration Card, Income & Caste Certificate, Bank Account Opening, KYC & Loan forms.">
     <meta name="keywords" content="Sarkari Forms PDF, Bank KYC Form PDF, SBI Account Opening Form, Bank Loan Form, PAN Card Form 49A, Aadhaar Update Form, Income Certificate Form Gujarat, ShivMitra.in">
@@ -21,43 +22,62 @@
       }
     </script>
 
-    <!-- SEO & Google Rich Snippet FAQ Schema -->
+    <!-- SEO Structured Data: CollectionPage + BreadcrumbList + FAQPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "Are all Government and Bank forms on ShivMitra.in completely free to download?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, all government application forms and bank KYC, account opening, and loan forms listed in the ShivMitra.in Forms Directory are free to access in printable format."
-          }
+          "@type": "CollectionPage",
+          "@id": "https://shivmitra.in/forms.html#webpage",
+          "url": "https://shivmitra.in/forms.html",
+          "name": "All Government & Bank Forms Directory - ShivMitra.in",
+          "description": "Free printable Government and Bank forms directory in PDF format on ShivMitra.in.",
+          "isPartOf": { "@id": "https://shivmitra.in/#website" }
         },
         {
-          "@type": "Question",
-          "name": "Which documents are required with Bank Account Opening, Re-KYC, and Loan forms?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For Bank Account Opening, Re-KYC, or Loan forms, applicants generally need self-attested copies of Aadhaar Card, PAN Card (or Form 60), passport-size photographs, address proof, and applicable bank KYC details."
-          }
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shivmitra.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Forms Directory", "item": "https://shivmitra.in/forms.html" }
+          ]
         },
         {
-          "@type": "Question",
-          "name": "How should I print and fill out downloaded government or bank PDF forms?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Print the form on clean A4-size white paper, fill all details in CAPITAL BLOCK LETTERS using a black or blue ballpoint pen, avoid overwriting, and attach self-attested supporting documents."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where do I submit Income, Caste, or Non-Creamy Layer certificate forms in Gujarat?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Completed certificate forms along with Talati/Mamlatdar verification documents, ration card, and income/caste proofs can be submitted at your nearest Jan Seva Kendra, Mamlatdar Office, or Gram Panchayat Digital Seva portal."
-          }
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Are all Government and Bank forms on ShivMitra.in completely free to download?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, all government application forms and bank KYC, account opening, and loan forms listed in the ShivMitra.in Forms Directory are free to access in printable format."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which documents are required with Bank Account Opening, Re-KYC, and Loan forms?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For Bank Account Opening, Re-KYC, or Loan forms, applicants generally need self-attested copies of Aadhaar Card, PAN Card (or Form 60), passport-size photographs, address proof, and applicable bank KYC details."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How should I print and fill out downloaded government or bank PDF forms?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Print the form on clean A4-size white paper, fill all details in CAPITAL BLOCK LETTERS using a black or blue ballpoint pen, avoid overwriting, and attach self-attested supporting documents."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where do I submit Income, Caste, or Non-Creamy Layer certificate forms in Gujarat?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Completed certificate forms along with Talati/Mamlatdar verification documents, ration card, and income/caste proofs can be submitted at your nearest Jan Seva Kendra, Mamlatdar Office, or Gram Panchayat Digital Seva portal."
+              }
+            }
+          ]
         }
       ]
     }
@@ -65,9 +85,8 @@
 
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: #f1f5f9; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; }
+        body { background: #f1f5f9; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; top: 0px !important; }
 
-        /* Clean Top Header */
         .site-header {
             background: #ffffff; color: #0f172a; padding: 12px 28px;
             display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -79,24 +98,13 @@
             text-decoration: none; letter-spacing: -0.4px; white-space: nowrap;
         }
         .brand span { color: #1d4ed8; }
-        .nav-links {
-            display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
-        }
+        .nav-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
         .nav-links a {
             color: #334155; text-decoration: none; font-size: 0.88rem; font-weight: 600;
             padding: 6px 2px; transition: color 0.16s ease;
         }
-        .nav-links a:hover, .nav-links a.active {
-            color: #1d4ed8; font-weight: 700;
-        }
-        .header-actions {
-            display: flex; gap: 10px; align-items: center;
-        }
-        .btn-nav-outline {
-            color: #0f2942; text-decoration: none; font-size: 0.84rem; font-weight: 700;
-            padding: 7px 13px; border-radius: 7px; border: 1px solid #cbd5e1; background: #ffffff;
-        }
-        .btn-nav-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+        .nav-links a:hover, .nav-links a.active { color: #1d4ed8; font-weight: 700; }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
         .btn-nav-solid {
             color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 700;
             padding: 8px 14px; border-radius: 7px; background: #ea580c;
@@ -111,7 +119,6 @@
         }
         .menu-toggle-btn:hover { background: #f1f5f9; }
 
-        /* Clean Hero Banner */
         .hero {
             background: linear-gradient(120deg, #0f2942 0%, #1e3a8a 55%, #0d9488 100%);
             color: white; padding: 34px 20px 38px; text-align: center;
@@ -119,13 +126,8 @@
         .hero h1 { font-size: 1.72rem; font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
         .hero p { font-size: 0.9rem; color: #e2e8f0; max-width: 680px; margin: 0 auto 20px; line-height: 1.5; }
 
-        /* Single Search Bar */
-        .filter-bar-wrap {
-            max-width: 680px; margin: 0 auto;
-        }
-        .search-input-box {
-            position: relative; display: flex; align-items: center; width: 100%;
-        }
+        .filter-bar-wrap { max-width: 680px; margin: 0 auto; }
+        .search-input-box { position: relative; display: flex; align-items: center; width: 100%; }
         .search-icon-svg {
             position: absolute; left: 15px; width: 18px; height: 18px;
             color: #64748b; pointer-events: none; flex-shrink: 0;
@@ -136,21 +138,14 @@
             background: white; color: #0f172a; font-weight: 500;
         }
 
-        /* Main Container */
         .container { max-width: 1080px; width: 100%; margin: 22px auto 44px; padding: 0 18px; flex: 1; }
-        .container span.notranslate {
-            display: inline;
-            white-space: normal;
-        }
+        .container span.notranslate { display: inline; white-space: normal; }
 
-        /* Single-Line Section Filter with Pop-Up Dropdowns */
         .quick-chips-bar {
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
         }
-        .chips-group {
-            display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-        }
+        .chips-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .q-chip {
             background: white; border: 1px solid #cbd5e1; color: #334155;
             padding: 8px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
@@ -160,21 +155,15 @@
         .q-chip:hover { border-color: #1d4ed8; color: #1e40af; }
         .q-chip.active { background: #0f2942; color: white; border-color: #0f2942; }
 
-        .dd-wrap {
-            position: relative; display: inline-block;
-        }
-        .dd-caret {
-            font-size: 0.72rem; opacity: 0.9;
-        }
+        .dd-wrap { position: relative; display: inline-block; }
+        .dd-caret { font-size: 0.72rem; opacity: 0.9; }
         .dd-menu {
             display: none; position: absolute; top: calc(100% + 6px); left: 0;
             min-width: 265px; background: #ffffff; border: 1px solid #cbd5e1;
             border-radius: 10px; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.2);
             z-index: 950; overflow: hidden; padding: 4px 0;
         }
-        .dd-wrap.open .dd-menu {
-            display: block;
-        }
+        .dd-wrap.open .dd-menu { display: block; }
         .dd-item {
             width: 100%; background: transparent; border: none; border-bottom: 1px solid #f1f5f9;
             padding: 10px 14px; text-align: left; font-size: 0.83rem; font-weight: 600;
@@ -189,10 +178,8 @@
             font-size: 0.82rem; font-weight: 800; white-space: nowrap;
         }
 
-        /* AdSense Dynamic Slot Box */
         .ad-slot-wrap { display: none; margin: 16px 0; text-align: center; overflow: hidden; }
 
-        /* Forms Table */
         .table-card {
             background: white; border-radius: 10px; overflow: hidden;
             box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;
@@ -202,13 +189,7 @@
         th { padding: 13px 16px; text-align: left; font-size: 0.85rem; font-weight: 700; }
         td { padding: 13px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: middle; }
         tr:hover td { background: #f8fafc; }
-
-        .desc-text {
-            font-size: 0.85rem; color: #334155; line-height: 1.52;
-        }
-        .desktop-dl-link {
-            display: none;
-        }
+        .desc-text { font-size: 0.85rem; color: #334155; line-height: 1.52; }
 
         .btn-download {
             background: #16a34a; color: white; text-decoration: none; padding: 8px 14px;
@@ -217,60 +198,40 @@
         }
         .btn-download:hover { background: #15803d; }
 
-        /* Pagination Controls */
         .pagination-bar {
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 12px; margin-top: 16px; padding: 10px 14px;
             background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
-        .pagination-info {
-            font-size: 0.85rem; font-weight: 600; color: #475569;
-        }
-        .pagination-buttons {
-            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-        }
+        .pagination-info { font-size: 0.85rem; font-weight: 600; color: #475569; }
+        .pagination-buttons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .page-btn {
             min-width: 34px; height: 34px; padding: 0 10px;
             border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
             border-radius: 6px; cursor: pointer; font-size: 0.84rem; font-weight: 700;
-            transition: all 0.15s ease;
         }
-        .page-btn:hover:not(:disabled) {
-            background: #f1f5f9; border-color: #94a3b8;
-        }
-        .page-btn.active {
-            border-color: #16a34a; color: #16a34a; background: #f0fdf4;
-        }
-        .page-btn:disabled {
-            opacity: 0.45; cursor: not-allowed;
-        }
+        .page-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+        .page-btn.active { border-color: #16a34a; color: #16a34a; background: #f0fdf4; }
+        .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* High-Value Editorial Guide & Checklist Section */
-        .guide-section {
+        .guide-section, .faq-card {
             background: white; border-radius: 12px; padding: 26px 28px; margin-top: 24px;
             border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
         }
-        .guide-section h2 {
-            color: #0f2942; font-size: 1.25rem; font-weight: 800; margin-bottom: 10px;
+        .guide-section h2, .faq-card h2 {
+            color: #0f2942; font-size: 1.25rem; font-weight: 800; margin-bottom: 12px;
             padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
         }
-        .guide-section p {
-            color: #334155; font-size: 0.92rem; line-height: 1.65; margin-bottom: 14px;
-        }
-        .guide-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 18px 0;
-        }
-        .guide-box {
-            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px;
-        }
+        .guide-section p { color: #334155; font-size: 0.92rem; line-height: 1.65; margin-bottom: 14px; }
+        .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 18px 0; }
+        .guide-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
         .guide-box.bank-box { border-left: 4px solid #1d4ed8; background: #eff6ff; }
         .guide-box.govt-box { border-left: 4px solid #0d9488; background: #f0fdfa; }
         .guide-box h3 { font-size: 1rem; color: #0f2942; margin-bottom: 10px; font-weight: 800; }
         .guide-box ul { padding-left: 18px; color: #1e293b; font-size: 0.88rem; line-height: 1.6; }
         .guide-box li { margin-bottom: 6px; }
 
-        /* Collapsible Arrow Checklist Box */
         .collapsible-banner {
             background: #fefce8; border: 1px solid #fde047; border-left: 5px solid #eab308;
             border-radius: 8px; margin-top: 14px; overflow: hidden;
@@ -280,27 +241,11 @@
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
             cursor: pointer; text-align: left; color: #854d0e; font-weight: 800; font-size: 0.95rem;
         }
-        .collapsible-arrow {
-            font-size: 1rem; transition: transform 0.2s ease; flex-shrink: 0;
-        }
-        .collapsible-trigger[aria-expanded="true"] .collapsible-arrow {
-            transform: rotate(90deg);
-        }
-        .collapsible-content {
-            padding: 0 18px 16px; border-top: 1px solid rgba(202, 138, 4, 0.25);
-        }
-        .collapsible-content ol {
-            padding-left: 18px; color: #334155; font-size: 0.88rem; line-height: 1.6; margin-top: 10px;
-        }
+        .collapsible-arrow { font-size: 1rem; transition: transform 0.2s ease; flex-shrink: 0; }
+        .collapsible-trigger[aria-expanded="true"] .collapsible-arrow { transform: rotate(90deg); }
+        .collapsible-content { padding: 0 18px 16px; border-top: 1px solid rgba(202, 138, 4, 0.25); }
+        .collapsible-content ol { padding-left: 18px; color: #334155; font-size: 0.88rem; line-height: 1.6; margin-top: 10px; }
 
-        /* FAQ Accordion */
-        .faq-card {
-            background: white; border-radius: 12px; padding: 24px 28px; margin-top: 22px;
-            border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-        }
-        .faq-card h2 {
-            color: #0f2942; font-size: 1.2rem; font-weight: 800; margin-bottom: 14px;
-        }
         details.faq-item {
             border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px;
             background: #f8fafc; overflow: hidden;
@@ -313,11 +258,10 @@
         details.faq-item summary::after { content: "+"; font-size: 1.2rem; color: #0d9488; font-weight: 800; }
         details.faq-item[open] summary::after { content: "−"; }
         details.faq-item p {
-            padding: 0 16px 14px; font-size: 0.88rem; color: #334155; line-height: 1.6;
-            border-top: 1px solid #e2e8f0; padding-top: 10px; background: white;
+            padding: 10px 16px 14px; font-size: 0.88rem; color: #334155; line-height: 1.6;
+            border-top: 1px solid #e2e8f0; background: white;
         }
 
-        /* Footer */
         footer {
             background: #0b1f33; color: #cbd5e1; text-align: center;
             padding: 22px 16px; font-size: 0.82rem; margin-top: auto;
@@ -328,10 +272,7 @@
         .footer-social { margin: 12px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
         .footer-social a { padding: 6px 14px; border-radius: 5px; color: #fff; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
 
-        @media (max-width: 850px) {
-            .guide-grid { grid-template-columns: 1fr; }
-        }
-        /* Mobile (<= 768px) */
+        @media (max-width: 850px) { .guide-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
             .site-header { padding: 12px 16px; flex-wrap: wrap; }
             .menu-toggle-btn { display: inline-flex; }
@@ -340,15 +281,9 @@
                 gap: 4px; padding-top: 10px; margin-top: 6px; border-top: 1px solid #e2e8f0;
             }
             .nav-links.open { display: flex; }
-            .nav-links a {
-                padding: 10px 12px; border-radius: 8px; font-size: 0.92rem;
-            }
-            .nav-links a.active {
-                background: #1d4ed8; color: #ffffff;
-            }
-            .nav-links a:hover:not(.active) {
-                background: #f1f5f9;
-            }
+            .nav-links a { padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; }
+            .nav-links a.active { background: #1d4ed8; color: #ffffff; }
+            .nav-links a:hover:not(.active) { background: #f1f5f9; }
             .header-actions { display: none; }
 
             .hero { padding: 26px 16px 30px; }
@@ -356,7 +291,6 @@
             .hero p { font-size: 0.84rem; margin-bottom: 14px; }
 
             .quick-chips-bar { flex-direction: column; align-items: stretch; gap: 10px; }
-            .chips-group { flex-wrap: wrap; gap: 7px; }
             .q-chip { padding: 7px 12px; font-size: 0.78rem; }
             .dd-menu { min-width: 230px; }
             .count-pill { align-self: flex-start; }
@@ -385,7 +319,6 @@
         </nav>
 
         <div class="header-actions">
-            <a href="index.html" class="btn-nav-outline">Home</a>
             <a href="forms.html" class="btn-nav-solid">Forms</a>
         </div>
 
@@ -415,10 +348,8 @@
     </section>
 
     <main class="container" id="formsMainContainer">
-        <!-- AdSense Header Slot (Auto-loads from ads.json) -->
         <div id="adHeaderContainer" class="ad-slot-wrap"></div>
 
-        <!-- Single-Line Section Filter: All Forms | Government Forms ▾ | Bank Forms ▾ -->
         <div class="quick-chips-bar">
             <div class="chips-group" id="quickCategoryChips">
                 <button type="button" class="q-chip active" data-cat="ALL" onclick="selectAllForms()">All Forms</button>
@@ -438,8 +369,8 @@
                         <button type="button" class="dd-item" data-section="GOV" data-sub="Driving Licence & RTO Forms" onclick="pickSectionOrSubCat('GOV', 'Driving Licence & RTO Forms')">Driving Licence & RTO Forms</button>
                         <button type="button" class="dd-item" data-section="GOV" data-sub="Passport Forms" onclick="pickSectionOrSubCat('GOV', 'Passport Forms')">Passport Forms</button>
                         <button type="button" class="dd-item" data-section="GOV" data-sub="Voter ID Forms" onclick="pickSectionOrSubCat('GOV', 'Voter ID Forms')">Voter ID Forms</button>
-                       <button type="button" class="dd-item" data-section="GOV" data-sub="Scholarship Forms" onclick="pickSectionOrSubCat('GOV', 'Scholarship Forms')">Scholarship Forms</button>
-<button type="button" class="dd-item" data-section="GOV" data-sub="Pension Forms" onclick="pickSectionOrSubCat('GOV', 'Pension Forms')">Pension Forms</button>
+                        <button type="button" class="dd-item" data-section="GOV" data-sub="Scholarship Forms" onclick="pickSectionOrSubCat('GOV', 'Scholarship Forms')">Scholarship Forms</button>
+                        <button type="button" class="dd-item" data-section="GOV" data-sub="Pension Forms" onclick="pickSectionOrSubCat('GOV', 'Pension Forms')">Pension Forms</button>
                         <button type="button" class="dd-item" data-section="GOV" data-sub="Other Forms" onclick="pickSectionOrSubCat('GOV', 'Other Forms')">Other Forms</button>
                     </div>
                 </div>
@@ -449,13 +380,13 @@
                         <span>Bank Forms</span>
                         <span class="dd-caret">&#9662;</span>
                     </button>
-                   <div class="dd-menu" role="menu">
+                    <div class="dd-menu" role="menu">
                         <button type="button" class="dd-item" data-section="BANK" data-sub="" onclick="pickSectionOrSubCat('BANK', '')">All Bank Categories</button>
                         <button type="button" class="dd-item" data-section="BANK" data-sub="Account Opening Forms" onclick="pickSectionOrSubCat('BANK', 'Account Opening Forms')">Account Opening Forms</button>
-                        <button type="button" class="dd-item" data-section="BANK" data-sub="KYC &amp; Account Update Forms" onclick="pickSectionOrSubCat('BANK', 'KYC &amp; Account Update Forms')">KYC &amp; Account Update Forms</button>
-                        <button type="button" class="dd-item" data-section="BANK" data-sub="Deposit &amp; Investment Forms" onclick="pickSectionOrSubCat('BANK', 'Deposit &amp; Investment Forms')">Deposit &amp; Investment Forms</button>
-                        <button type="button" class="dd-item" data-section="BANK" data-sub="Loan &amp; Credit Forms" onclick="pickSectionOrSubCat('BANK', 'Loan &amp; Credit Forms')">Loan &amp; Credit Forms</button>
-                        <button type="button" class="dd-item" data-section="BANK" data-sub="Digital &amp; Card Services" onclick="pickSectionOrSubCat('BANK', 'Digital &amp; Card Services')">Digital &amp; Card Services</button>
+                        <button type="button" class="dd-item" data-section="BANK" data-sub="KYC & Account Update Forms" onclick="pickSectionOrSubCat('BANK', 'KYC & Account Update Forms')">KYC & Account Update Forms</button>
+                        <button type="button" class="dd-item" data-section="BANK" data-sub="Deposit & Investment Forms" onclick="pickSectionOrSubCat('BANK', 'Deposit & Investment Forms')">Deposit & Investment Forms</button>
+                        <button type="button" class="dd-item" data-section="BANK" data-sub="Loan & Credit Forms" onclick="pickSectionOrSubCat('BANK', 'Loan & Credit Forms')">Loan & Credit Forms</button>
+                        <button type="button" class="dd-item" data-section="BANK" data-sub="Digital & Card Services" onclick="pickSectionOrSubCat('BANK', 'Digital & Card Services')">Digital & Card Services</button>
                     </div>
                 </div>
             </div>
@@ -463,7 +394,6 @@
             <span class="count-pill" id="formsCountBadge">All Forms (0)</span>
         </div>
 
-        <!-- Forms Directory Table -->
         <div class="table-card" id="formsDirectoryTableCard">
             <table>
                 <thead>
@@ -479,16 +409,13 @@
             </table>
         </div>
 
-        <!-- Automatic 10-Forms Pagination Bar -->
         <div id="formsPaginationBar" class="pagination-bar" aria-label="Forms Pagination">
             <div id="paginationInfo" class="pagination-info"></div>
             <div id="paginationButtons" class="pagination-buttons"></div>
         </div>
 
-        <!-- AdSense In-Article Slot (Auto-loads from ads.json) -->
         <div id="adArticleContainer" class="ad-slot-wrap"></div>
 
-        <!-- HIGH-VALUE RESOURCE GUIDE & DOCUMENT CHECKLIST -->
         <section class="guide-section" id="guide-details">
             <h2>Complete Guide: Government & Bank Forms</h2>
             <p>
@@ -515,7 +442,6 @@
                 </div>
             </div>
 
-            <!-- Collapsible Arrow Checklist (Collapsed by default) -->
             <div class="collapsible-banner">
                 <button
                     type="button"
@@ -538,7 +464,6 @@
             </div>
         </section>
 
-        <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
         <section class="faq-card">
             <h2>Frequently Asked Questions (FAQs) — Forms Directory</h2>
 
@@ -608,6 +533,21 @@
 
         const BANK_CATS = ["bank account, kyc & loan forms", "bank forms", "kyc forms", "loan forms"];
 
+        function escapeHtml(str) {
+            return String(str ?? "").replace(/[&<>"']/g, ch => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[ch]));
+        }
+
+        function sanitizeUrl(url) {
+            const raw = String(url || "").trim();
+            if (!raw || raw === "#") return "#";
+            if (/^(https?:\/\/|\/|\.\/|\.\.\/|[a-z0-9_-]+\/)/i.test(raw)) {
+                return raw;
+            }
+            return "#";
+        }
+
         function applyNotranslateSpacing(containerSelector = '#formsMainContainer') {
             const root = document.querySelector(containerSelector);
             if (!root) return;
@@ -616,22 +556,12 @@
                 const prevNode = span.previousSibling;
                 const prevText = prevNode ? (prevNode.textContent || '') : '';
                 const trimmedPrev = prevText.replace(/\u00A0+$/, '');
-
-                if (trimmedPrev && !/\s$/.test(trimmedPrev) && !/[(\[{«“‘\-–—/]$/.test(trimmedPrev)) {
-                    span.style.marginLeft = '0.2em';
-                } else {
-                    span.style.marginLeft = '0';
-                }
+                span.style.marginLeft = (trimmedPrev && !/\s$/.test(trimmedPrev) && !/[(\[{«“‘\-–—/]$/.test(trimmedPrev)) ? '0.2em' : '0';
 
                 const nextNode = span.nextSibling;
                 const nextText = nextNode ? (nextNode.textContent || '') : '';
                 const trimmedNext = nextText.replace(/^\u00A0+/, '');
-
-                if (/^[,.:;?!)\]»”’\-–—/]/.test(trimmedNext) || !trimmedNext) {
-                    span.style.marginRight = '0';
-                } else {
-                    span.style.marginRight = '0.24em';
-                }
+                span.style.marginRight = (/^[,.:;?!)\]»”’\-–—/]/.test(trimmedNext) || !trimmedNext) ? '0' : '0.24em';
             });
         }
 
@@ -641,45 +571,31 @@
             root._spacingGuardAttached = true;
 
             let guardRunning = false;
-
             const observer = new MutationObserver(() => {
                 if (guardRunning) return;
                 guardRunning = true;
-
                 try {
                     applyNotranslateSpacing(containerSelector);
-
                     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
                     let node;
                     while ((node = walker.nextNode())) {
                         const parent = node.parentElement;
                         if (!parent || parent.closest('.notranslate, script, style, textarea, input, select, code, pre')) continue;
-
                         const val = node.nodeValue;
                         if (!val) continue;
-
                         let fixed = val
                             .replace(/([0-9\u0A66-\u0A6F\u0966-\u096F]+)([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)/g, '$1 $2')
                             .replace(/([A-Za-z\u0A80-\u0AFF\u0900-\u097F]+)([0-9\u0A66-\u0A6F\u0966-\u096F]+)/g, '$1 $2')
                             .replace(/([^\s(\[{])([(\[{])/g, '$1 $2')
                             .replace(/([)\]}])([^\s.,:;?!)\]}»”’\-–—])/g, '$1 $2');
-
-                        if (fixed !== val) {
-                            node.nodeValue = fixed;
-                        }
+                        if (fixed !== val) node.nodeValue = fixed;
                     }
                 } finally {
-                    setTimeout(() => {
-                        guardRunning = false;
-                    }, 60);
+                    setTimeout(() => { guardRunning = false; }, 60);
                 }
             });
 
-            observer.observe(root, {
-                characterData: true,
-                childList: true,
-                subtree: true
-            });
+            observer.observe(root, { characterData: true, childList: true, subtree: true });
         }
 
         function forceRetranslateCurrentLang() {
@@ -709,23 +625,16 @@
         }
 
         function toggleSectionDd(wrapId, event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             const target = document.getElementById(wrapId);
             if (!target) return;
             const wasOpen = target.classList.contains('open');
             closeAllSectionDds();
-            if (!wasOpen) {
-                target.classList.add('open');
-            }
+            if (!wasOpen) target.classList.add('open');
         }
 
         document.addEventListener('click', function (e) {
-            if (!e.target.closest('.dd-wrap')) {
-                closeAllSectionDds();
-            }
+            if (!e.target.closest('.dd-wrap')) closeAllSectionDds();
         });
 
         function highlightActiveDdItem(sectionType, subVal) {
@@ -772,7 +681,7 @@
             setActiveChip(activeFilterGroup);
             highlightActiveDdItem(sectionType, activeSubCat);
             closeAllSectionDds();
-            filterAndRenderForms();
+            if (allForms.length > 0) filterAndRenderForms();
         }
 
         function renderPaginationControls(totalItems, totalPages) {
@@ -790,18 +699,12 @@
             const endIdx = Math.min(currentFormPage * FORMS_PER_PAGE, totalItems);
             infoEl.textContent = `Showing ${startIdx}-${endIdx} of ${totalItems} entries`;
 
-            if (totalPages <= 1) {
-                btnsEl.innerHTML = "";
-                return;
-            }
+            if (totalPages <= 1) { btnsEl.innerHTML = ""; return; }
 
             let html = `<button type="button" class="page-btn" onclick="goToFormPage(${currentFormPage - 1})" ${currentFormPage === 1 ? "disabled" : ""}>&lt;</button>`;
-
             for (let p = 1; p <= totalPages; p++) {
-                const activeClass = p === currentFormPage ? "active" : "";
-                html += `<button type="button" class="page-btn ${activeClass}" onclick="goToFormPage(${p})">${p}</button>`;
+                html += `<button type="button" class="page-btn ${p === currentFormPage ? "active" : ""}" onclick="goToFormPage(${p})">${p}</button>`;
             }
-
             html += `<button type="button" class="page-btn" onclick="goToFormPage(${currentFormPage + 1})" ${currentFormPage === totalPages ? "disabled" : ""}>&gt;</button>`;
             btnsEl.innerHTML = html;
         }
@@ -821,12 +724,12 @@
                 const cfg = await res.json();
                 if (cfg.waGroupLink) {
                     document.querySelectorAll('#topWaGroupLink, #footerWaGroupLink, #footerWaLink, a[href*="chat.whatsapp.com"], a[href*="whatsapp.com/channel"]').forEach(a => {
-                        a.href = cfg.waGroupLink;
+                        a.href = sanitizeUrl(cfg.waGroupLink);
                     });
                 }
                 if (cfg.tgChannelLink) {
                     document.querySelectorAll('#topTgLink, #footerTgLink, a[href*="t.me"]').forEach(a => {
-                        if (!a.href.includes('t.me/share/url')) a.href = cfg.tgChannelLink;
+                        if (!a.href.includes('t.me/share/url')) a.href = sanitizeUrl(cfg.tgChannelLink);
                     });
                 }
                 if (cfg.headerAd && cfg.headerAd.trim()) {
@@ -845,6 +748,7 @@
         async function loadFormsDirectory() {
             loadAdSlotsConfig();
             protectSpacingAndBracketsAfterTranslate("#formsMainContainer");
+
             const urlParams = new URLSearchParams(window.location.search);
             const preselectedCat = urlParams.get('cat');
             highlightedFormId = urlParams.get('form') || "";
@@ -855,9 +759,9 @@
                 );
                 if (matchedItem) {
                     pickSectionOrSubCat(matchedItem.dataset.section, matchedItem.dataset.sub);
-                } else if (preselectedCat.toUpperCase() === "GROUP:GOV" || preselectedCat.toUpperCase() === "GOV") {
+                } else if (["GROUP:GOV", "GOV"].includes(preselectedCat.toUpperCase())) {
                     pickSectionOrSubCat("GOV", "");
-                } else if (preselectedCat.toUpperCase() === "GROUP:BANK" || preselectedCat.toUpperCase() === "BANK") {
+                } else if (["GROUP:BANK", "BANK"].includes(preselectedCat.toUpperCase())) {
                     pickSectionOrSubCat("BANK", "");
                 }
             }
@@ -885,13 +789,9 @@
             let filtered = allForms.filter(f => {
                 const sec = classifyFormSection(f);
                 let matchCat = true;
-                if (activeSubCat) {
-                    matchCat = (f.subCat || '').toLowerCase() === activeSubCat.toLowerCase();
-                } else if (activeFilterGroup === 'GROUP:GOV') {
-                    matchCat = sec === 'GOV';
-                } else if (activeFilterGroup === 'GROUP:BANK') {
-                    matchCat = sec === 'BANK';
-                }
+                if (activeSubCat) matchCat = (f.subCat || '').toLowerCase() === activeSubCat.toLowerCase();
+                else if (activeFilterGroup === 'GROUP:GOV') matchCat = sec === 'GOV';
+                else if (activeFilterGroup === 'GROUP:BANK') matchCat = sec === 'BANK';
 
                 const matchText = !query ||
                     (f.title || '').toLowerCase().includes(query) ||
@@ -915,7 +815,7 @@
                     : activeFilterGroup === 'GROUP:BANK'
                         ? `Bank Forms (${filtered.length})`
                         : `All Forms (${filtered.length})`;
-            document.getElementById('formsCountBadge').innerText = badgeLabel;
+            document.getElementById('formsCountBadge').textContent = badgeLabel;
 
             const tbody = document.getElementById('formsTableBody');
             if (filtered.length === 0) {
@@ -926,19 +826,16 @@
 
             const totalItems = filtered.length;
             const totalPages = Math.max(1, Math.ceil(totalItems / FORMS_PER_PAGE));
-            if (currentFormPage > totalPages) {
-                currentFormPage = totalPages;
-            }
+            if (currentFormPage > totalPages) currentFormPage = totalPages;
 
             const startIndex = (currentFormPage - 1) * FORMS_PER_PAGE;
             const pagedForms = filtered.slice(startIndex, startIndex + FORMS_PER_PAGE);
-
             renderPaginationControls(totalItems, totalPages);
 
             tbody.innerHTML = pagedForms.map(f => {
-                const dlUrl = f.pdfLink || f.actionLink || "#";
-                const fmt = f.fileType || "PDF";
-                const sizeInfo = f.fileSize ? ` • ${f.fileSize}` : "";
+                const dlUrl = sanitizeUrl(f.pdfLink || f.actionLink || "#");
+                const fmt = escapeHtml(f.fileType || "PDF");
+                const sizeInfo = f.fileSize ? ` • ${escapeHtml(f.fileSize)}` : "";
                 const isTarget = highlightedFormId && String(f.id) === String(highlightedFormId);
                 const rowStyle = isTarget ? 'style="background:#f0fdf4; outline:2px solid #16a34a;"' : '';
 
@@ -952,18 +849,18 @@
                 const docsText = (f.reqDocs || "").trim();
 
                 const descText = (rawVigat && docsText)
-                    ? `${rawVigat} | Required Docs: ${docsText}`
-                    : (rawVigat || (docsText ? `Required Docs: ${docsText}` : `Printable ${fmt}${sizeInfo} application format under ${f.subCat || 'General Form'}.`));
+                    ? `${escapeHtml(rawVigat)} | Required Docs: ${escapeHtml(docsText)}`
+                    : (rawVigat ? escapeHtml(rawVigat) : (docsText ? `Required Docs: ${escapeHtml(docsText)}` : `Printable ${fmt}${sizeInfo} application format under ${escapeHtml(f.subCat || 'General Form')}.`));
+
+                const safeId = escapeHtml(f.id);
+                const safeTitle = escapeHtml(f.title);
 
                 return `
-                    <tr id="form-row-${f.id}" ${rowStyle}>
-                        <td><strong>${f.title}</strong>${isTarget ? ' <span class="notranslate" translate="no" style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
-                        <td>
-                            <div class="desc-text">${descText}</div>
-                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="desktop-dl-link">&#11015; Download PDF</a>
-                        </td>
+                    <tr id="form-row-${safeId}" ${rowStyle}>
+                        <td><strong>${safeTitle}</strong>${isTarget ? ' <span class="notranslate" translate="no" style="background:#16a34a;color:#fff;font-size:0.7rem;padding:2px 6px;border-radius:4px;margin-left:6px;">Selected</span>' : ''}</td>
+                        <td><div class="desc-text">${descText}</div></td>
                         <td style="text-align:right; white-space:nowrap;">
-                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" download class="btn-download notranslate" translate="no">&#11015; Download</a>
+                            <a href="${dlUrl}" target="_blank" rel="nofollow noopener noreferrer" class="btn-download notranslate" translate="no">&#11015; Download</a>
                         </td>
                     </tr>
                 `;
@@ -989,88 +886,23 @@
 
     <!-- Floating Auto-Translate Switcher (EN / GU / HI) -->
     <style>
-      .goog-te-banner-frame.skiptranslate,
-      iframe.skiptranslate,
-      #goog-gt-tt,
-      .goog-te-balloon-frame {
-        display: none !important;
-      }
-      body { top: 0px !important; }
+      .goog-te-banner-frame.skiptranslate, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
       .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
-
-      #shivLangWidget {
-        position: fixed !important;
-        bottom: 20px !important;
-        left: 20px !important;
-        z-index: 2147483647 !important;
-        display: block !important;
-        font-family: 'Segoe UI', system-ui, sans-serif;
-      }
-      .lang-main-btn {
-        background: #ffffff;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        padding: 8px 13px;
-        font-size: 0.92rem;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-      }
-      .lang-main-btn:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25); }
-      .lang-menu-popup {
-        display: none;
-        position: absolute;
-        bottom: 46px;
-        left: 0;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        min-width: 165px;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
-        overflow: hidden;
-      }
-      .lang-option {
-        width: 100%;
-        background: none;
-        border: none;
-        border-bottom: 1px solid #f1f5f9;
-        padding: 10px 14px;
-        text-align: left;
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: #1e293b;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-      }
+      #shivLangWidget { position: fixed !important; bottom: 20px !important; left: 20px !important; z-index: 2147483647 !important; display: block !important; font-family: 'Segoe UI', system-ui, sans-serif; }
+      .lang-main-btn { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 13px; font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); }
+      .lang-menu-popup { display: none; position: absolute; bottom: 46px; left: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 165px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22); overflow: hidden; }
+      .lang-option { width: 100%; background: none; border: none; border-bottom: 1px solid #f1f5f9; padding: 10px 14px; text-align: left; font-size: 0.9rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 10px; cursor: pointer; }
       .lang-option:last-child { border-bottom: none; }
       .lang-option:hover, .lang-option.active { background: #eff6ff; color: #1d4ed8; }
     </style>
 
     <div id="google_translate_element" style="display:none;"></div>
-
-    <div id="shivLangWidget" class="notranslate" translate="no" style="position:fixed !important; bottom:20px !important; left:20px !important; z-index:2147483647 !important; display:block !important;">
+    <div id="shivLangWidget" class="notranslate" translate="no">
       <div class="lang-menu-popup" id="langMenuPopup">
-        <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')">
-          <svg width="22" height="15" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
-          <span>English (EN)</span>
-        </button>
-        <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')">
-          <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
-          <span>ગુજરાતી (GU)</span>
-        </button>
-        <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')">
-          <svg width="22" height="15" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3); flex-shrink:0;"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>
-          <span>हिन्दी (HI)</span>
-        </button>
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="en" onclick="changeSiteLanguage('en')"><span>English (EN)</span></button>
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="gu" onclick="changeSiteLanguage('gu')"><span>ગુજરાતી (GU)</span></button>
+        <button type="button" class="lang-option notranslate" translate="no" data-lang="hi" onclick="changeSiteLanguage('hi')"><span>हिन्दी (HI)</span></button>
       </div>
-
       <button type="button" class="lang-main-btn" id="langToggleBtn" onclick="toggleLangMenu(event)">
         <span id="activeLangFlag" style="display:inline-flex; align-items:center;"></span>
         <span id="activeLangCode">EN</span>
@@ -1080,120 +912,65 @@
 
     <script>
       function googleTranslateElementInit() {
-        new google.translate.TranslateElement({
-          pageLanguage: SOURCE_LANG,
-          includedLanguages: 'en,gu,hi',
-          autoDisplay: false
-        }, 'google_translate_element');
+        new google.translate.TranslateElement({ pageLanguage: SOURCE_LANG, includedLanguages: 'en,gu,hi', autoDisplay: false }, 'google_translate_element');
       }
-
       function toggleLangMenu(e) {
-        if (e) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
+        if (e) { e.preventDefault(); e.stopPropagation(); }
         const popup = document.getElementById('langMenuPopup');
-        if (popup) {
-          popup.style.display = (popup.style.display === 'block') ? 'none' : 'block';
-        }
+        if (popup) popup.style.display = (popup.style.display === 'block') ? 'none' : 'block';
       }
-
       document.addEventListener('click', function (e) {
         const widget = document.getElementById('shivLangWidget');
         const popup = document.getElementById('langMenuPopup');
-        if (popup && widget && !widget.contains(e.target)) {
-          popup.style.display = 'none';
-        }
+        if (popup && widget && !widget.contains(e.target)) popup.style.display = 'none';
       });
-
       function updateLangButtonUI(lang) {
-        const ukSvg = '<svg width="24" height="16" viewBox="0 0 60 30" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>';
-        const inSvg = '<svg width="24" height="16" viewBox="0 0 30 20" style="border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.3);"><rect width="30" height="6.67" y="0" fill="#FF9933"/><rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="30" height="6.67" y="13.33" fill="#138808"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#000080" stroke-width="0.9"/></svg>';
-
-        const map = {
-          en: { flag: ukSvg, code: 'EN' },
-          gu: { flag: inSvg, code: 'GU' },
-          hi: { flag: inSvg, code: 'HI' }
-        };
-        const info = map[lang] || map.en;
-        const flagEl = document.getElementById('activeLangFlag');
+        const map = { en: 'EN', gu: 'GU', hi: 'HI' };
         const codeEl = document.getElementById('activeLangCode');
-        if (flagEl) flagEl.innerHTML = info.flag;
-        if (codeEl) codeEl.textContent = info.code;
-
-        document.querySelectorAll('.lang-option').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.lang === lang);
-        });
+        if (codeEl) codeEl.textContent = map[lang] || 'EN';
+        document.querySelectorAll('.lang-option').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
       }
-
       function setGoogTransCookie(lang) {
         const val = lang === SOURCE_LANG ? '' : `/${SOURCE_LANG}/${lang}`;
         const host = window.location.hostname;
         if (val) {
           document.cookie = `googtrans=${val}; path=/`;
-          if (host && host !== 'localhost' && host !== '127.0.0.1') {
-            document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
-          }
+          if (host && host !== 'localhost' && host !== '127.0.0.1') document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
         } else {
           document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-          if (host && host !== 'localhost' && host !== '127.0.0.1') {
-            document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
-          }
+          if (host && host !== 'localhost' && host !== '127.0.0.1') document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
         }
       }
-
       function triggerGoogleTranslateCombo(lang, retries = 10) {
         const selectEl = document.querySelector('.goog-te-combo');
-        if (selectEl) {
-          selectEl.value = lang;
-          selectEl.dispatchEvent(new Event('change'));
-        } else if (retries > 0) {
-          setTimeout(() => triggerGoogleTranslateCombo(lang, retries - 1), 300);
-        } else if (window.location.protocol !== 'file:') {
-          window.location.reload();
-        }
+        if (selectEl) { selectEl.value = lang; selectEl.dispatchEvent(new Event('change')); }
+        else if (retries > 0) setTimeout(() => triggerGoogleTranslateCombo(lang, retries - 1), 300);
+        else if (window.location.protocol !== 'file:') window.location.reload();
       }
-
       function reapplySavedLanguageIfNeeded(retries = 10) {
         const saved = localStorage.getItem('shiv_site_lang') || 'en';
         updateLangButtonUI(saved);
-        if (saved !== SOURCE_LANG) {
-          setGoogTransCookie(saved);
-          triggerGoogleTranslateCombo(saved, retries);
-        }
+        if (saved !== SOURCE_LANG) { setGoogTransCookie(saved); triggerGoogleTranslateCombo(saved, retries); }
       }
-
       function changeSiteLanguage(lang) {
         protectSpacingAndBracketsAfterTranslate("#formsMainContainer");
         localStorage.setItem('shiv_site_lang', lang);
         updateLangButtonUI(lang);
         const popup = document.getElementById('langMenuPopup');
         if (popup) popup.style.display = 'none';
-
         setGoogTransCookie(lang);
         if (lang === SOURCE_LANG) {
           const selectEl = document.querySelector('.goog-te-combo');
-          if (selectEl && selectEl.value !== SOURCE_LANG) {
-            selectEl.value = SOURCE_LANG;
-            selectEl.dispatchEvent(new Event('change'));
-          } else if (window.location.protocol !== 'file:') {
-            window.location.reload();
-          }
-        } else {
-          triggerGoogleTranslateCombo(lang);
-        }
+          if (selectEl && selectEl.value !== SOURCE_LANG) { selectEl.value = SOURCE_LANG; selectEl.dispatchEvent(new Event('change')); }
+          else if (window.location.protocol !== 'file:') window.location.reload();
+        } else triggerGoogleTranslateCombo(lang);
       }
-
       document.addEventListener('DOMContentLoaded', function () {
         const widget = document.getElementById('shivLangWidget');
-        if (widget) {
-          widget.classList.add('notranslate');
-          widget.setAttribute('translate', 'no');
-        }
+        if (widget) { widget.classList.add('notranslate'); widget.setAttribute('translate', 'no'); }
         reapplySavedLanguageIfNeeded(12);
       });
     </script>
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
 </body>
 </html>
